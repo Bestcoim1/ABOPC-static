@@ -1,0 +1,286 @@
+/* Form nhu cầu, hội thoại và cấu hình gợi ý */
+
+.hop-ghi-chu-ai {
+  margin-top: 20px;
+}
+
+/* 2 cột: form 300px bên trái, khung chat bên phải */
+.bo-cuc-ai {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 24px;
+  align-items: start;
+  margin-top: 8px;
+}
+
+/* Form nhu cầu */
+.hop-nhu-cau {
+  padding: 20px;
+  background-color: #ffffff;
+  border: 1px solid #3a2f2b;
+}
+.hop-nhu-cau h2 {
+  margin-bottom: 16px;
+  font-size: 17px;
+  font-weight: 700;
+  border-left: 6px solid #c92525;
+  padding-left: 10px;
+}
+.nhom-chon {
+  margin-bottom: 16px;
+  padding: 0;
+  border: none;
+}
+.nhom-chon label {
+  display: block;
+  padding: 5px 0;
+  font-size: 14px;
+}
+.nhom-chon input {
+  margin-right: 6px;
+}
+.nut-rong {
+  width: 100%;
+}
+
+/* Khung chat: đầu khung - danh sách tin - gợi ý nhanh - ô nhập */
+.khung-chat {
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  border: 1px solid #3a2f2b;
+}
+.dau-chat {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  color: #ffffff;
+  background-color: #1c1512;
+}
+.dau-chat strong {
+  display: block;
+  font-size: 15px;
+}
+.tinh-trang-chat {
+  font-size: 12px;
+  color: #9fe0b4;
+}
+.dau-chat .nut-vien {
+  min-height: 34px;
+  padding: 6px 12px;
+}
+
+/* Danh sách tin nhắn cuộn riêng, cao tối đa 620px */
+.ds-tin {
+  height: 620px;
+  padding: 20px 18px;
+  overflow-y: auto;
+  background-color: #fffbf5;
+}
+.tin {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 18px;
+}
+.ten-gui {
+  margin-bottom: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #6d625b;
+}
+.bong-bong {
+  max-width: 88%;
+  padding: 12px 14px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.bong-bong p + p,
+.bong-bong .the-goi-y + p {
+  margin-top: 10px;
+}
+/* Tin của trợ lý: nằm trái, nền trắng viền sẫm */
+.tin-ai .bong-bong {
+  background-color: #ffffff;
+  border: 1px solid #3a2f2b;
+}
+/* Tin của người dùng: nằm phải, nền đỏ chữ trắng */
+.tin-nguoi {
+  align-items: flex-end;
+}
+.tin-nguoi .bong-bong {
+  color: #ffffff;
+  background-color: #c92525;
+}
+/* "Trợ lý đang soạn câu trả lời..." */
+.dang-soan .bong-bong {
+  font-style: italic;
+  color: #6d625b;
+}
+
+/* Thẻ cấu hình gợi ý bên trong tin nhắn */
+.the-goi-y {
+  margin-top: 12px;
+  padding: 14px;
+  background-color: #fefaf4;
+  border: 1px solid #e8e3e0;
+  border-left: 4px solid #c92525;
+}
+.ten-goi-y {
+  margin-bottom: 10px;
+  font-size: 15px;
+  font-weight: 700;
+}
+.bang-goi-y {
+  width: 100%;
+  font-size: 13px;
+  border-collapse: collapse;
+}
+.bang-goi-y th,
+.bang-goi-y td {
+  padding: 7px 8px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid #e8e3e0;
+}
+.bang-goi-y th {
+  font-size: 12px;
+  font-weight: 600;
+  color: #6d625b;
+}
+.bang-goi-y td:first-child {
+  width: 100px;
+  color: #6d625b;
+}
+.bang-goi-y td:last-child,
+.bang-goi-y th:last-child {
+  width: 120px;
+  text-align: right;
+  white-space: nowrap;
+}
+.bang-goi-y a {
+  font-weight: 600;
+}
+.bang-goi-y a:hover {
+  color: #b52020;
+  text-decoration: underline;
+}
+.nhan-chua-co {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 6px;
+  font-size: 11px;
+  color: #6d625b;
+  background-color: #f1ebe5;
+  border-radius: 3px;
+}
+.tong-goi-y {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-top: 10px;
+  font-size: 13px;
+}
+.tong-goi-y strong {
+  font-size: 15px;
+  color: #b52020;
+}
+
+/* Kết quả kiểm tra nhanh: nhãn chữ "Vừa" xanh, "Lưu ý" vàng */
+.ds-kiem-tra {
+  margin-top: 12px;
+  list-style: none;
+  font-size: 13px;
+}
+.ds-kiem-tra li {
+  margin-bottom: 6px;
+}
+.nhan-dat,
+.nhan-luu-y {
+  display: inline-block;
+  min-width: 48px;
+  margin-right: 6px;
+  padding: 0 6px;
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+  border-radius: 3px;
+}
+.nhan-dat {
+  color: #1e7a3c;
+  background-color: #e6f5ea;
+}
+.nhan-luu-y {
+  color: #6e4a00;
+  background-color: #fff3cf;
+}
+.the-goi-y .hang-nut-trai {
+  margin-top: 12px;
+}
+.the-goi-y .hang-nut-trai .nut {
+  margin-bottom: 6px;
+}
+/* .nut-nho đặt màu chữ tối, nên nút đỏ ở đây phải ghi lại chữ trắng */
+.the-goi-y .nut-do {
+  color: #ffffff;
+}
+
+/* Câu hỏi gợi ý nhanh */
+.goi-y-nhanh {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 12px 18px 4px;
+  border-top: 1px solid #e8e3e0;
+}
+.goi-y-nhanh .the-chu {
+  margin: 0 8px 8px 0;
+}
+
+/* Ô nhập + nút Gửi trên cùng một hàng */
+.o-gui-tin {
+  display: flex;
+  padding: 8px 18px 0;
+}
+.o-gui-tin .o-nhap {
+  flex: 1;
+  min-width: 0;
+  margin-right: 8px;
+}
+.chu-cuoi-chat {
+  padding: 8px 18px 14px;
+  font-size: 12px;
+  color: #6d625b;
+}
+
+@media (max-width: 1023px) {
+  .bo-cuc-ai {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ds-tin {
+    height: 520px;
+  }
+}
+
+@media (max-width: 639px) {
+  .bong-bong {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  .bang-goi-y td:first-child {
+    width: 74px;
+  }
+  .bang-goi-y td:last-child,
+  .bang-goi-y th:last-child {
+    width: 92px;
+  }
+  .ds-tin {
+    height: 460px;
+    padding: 14px 12px;
+  }
+  .o-gui-tin,
+  .goi-y-nhanh,
+  .chu-cuoi-chat {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}

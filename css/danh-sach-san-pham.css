@@ -1,0 +1,268 @@
+/* Danh mục, bộ lọc và kết quả trên ba trang danh sách */
+
+/* ================= TRANG DANH SÁCH ================= */
+
+/* Các nút nhóm sản phẩm ở trên cùng */
+.thanh-nhom {
+  display: flex;
+  overflow-x: auto;
+  margin-bottom: 28px;
+  padding-bottom: 4px;
+}
+.nut-nhom {
+  flex-shrink: 0;
+  margin-right: 8px;
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  background-color: #ffffff;
+  border: 1px solid #e8e3e0;
+  border-radius: 3px;
+}
+.nut-nhom:hover {
+  border-color: #b52020;
+}
+.nut-nhom.dang-chon {
+  color: #ffffff;
+  background-color: #dc2626;
+  border-color: #dc2626;
+}
+
+/* Bố cục 2 cột: bộ lọc | sản phẩm */
+.trang-danh-sach {
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  gap: 32px;
+  margin-top: 36px;
+}
+
+/* ----- Cột bộ lọc ----- */
+.bo-loc {
+  padding-right: 24px;
+  font-size: 14px;
+  border-right: 1px solid #e8e3e0;
+}
+.bo-loc h3 {
+  margin: 28px 0 12px;
+  font-size: 18px;
+  font-weight: 600;
+}
+.bo-loc h3:first-child {
+  margin-top: 0;
+}
+.muc-loc {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 40px;
+  margin-bottom: 4px;
+  padding: 0 12px;
+  color: #6d625b;
+  border-radius: 4px;
+}
+.muc-loc span:last-child {
+  font-size: 12px;
+}
+.muc-loc:hover {
+  color: #1c1512;
+  background-color: #fdf3ea;
+}
+.muc-loc.dang-chon {
+  font-weight: 600;
+  color: #b91c1c;
+  background-color: #fbe9e9;
+}
+
+.hai-o {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.hai-o label {
+  font-size: 12px;
+  font-weight: 500;
+  color: #6d625b;
+}
+.hai-o .o-nhap {
+  margin-top: 4px;
+  font-size: 14px;
+}
+
+/* Một dòng có ô tick (checkbox) */
+.o-chon {
+  display: flex;
+  align-items: center;
+  min-height: 30px;
+  cursor: pointer;
+}
+.o-chon input {
+  width: 16px;
+  height: 16px;
+  margin-right: 12px;
+  accent-color: #c92525;   /* tô màu đỏ cho ô tick */
+}
+.o-chon span {
+  flex: 1;
+}
+.o-chon .so {
+  flex: none;
+  font-size: 12px;
+  color: #6d625b;
+}
+.con-hang-loc {
+  margin-top: 16px;
+}
+.nut-ap-dung {
+  width: 100%;
+  margin-top: 20px;
+}
+.xoa-loc {
+  display: block;
+  margin-top: 12px;
+  font-size: 13px;
+  text-align: center;
+  color: #b52020;
+}
+.xoa-loc:hover {
+  text-decoration: underline;
+}
+
+/* ----- Cột sản phẩm ----- */
+.thanh-tren {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  font-size: 14px;
+  color: #6d625b;
+  border-bottom: 1px solid #e8e3e0;
+}
+.thanh-tren strong {
+  color: #1c1512;
+}
+.o-chon-sap-xep {
+  height: 44px;
+  margin-left: 8px;
+  padding: 0 12px;
+  background-color: #ffffff;
+  border: 1px solid #e8e3e0;
+  border-radius: 4px;
+}
+.dang-hien {
+  margin: 20px 0;
+  font-size: 12px;
+  color: #6d625b;
+}
+.cot-sanpham .luoi-sanpham {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+.khong-co {
+  grid-column: 1 / -1;
+  padding: 64px 16px;
+  text-align: center;
+  color: #6d625b;
+}
+
+/* Thông báo khi lọc không ra sản phẩm nào (JavaScript chèn vào) */
+/* Hộp "không có sản phẩm" ở cột phải (không tìm thấy / lọc quá chặt / danh mục trống) */
+.hop-khong-ket-qua {
+  max-width: 560px;
+  padding: 48px 16px;
+}
+.hop-khong-ket-qua h2 {
+  margin-bottom: 8px;
+  font-size: 22px;
+  font-weight: 700;
+}
+.hop-khong-ket-qua .goi-y {
+  margin-bottom: 20px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+/* Khung thu gọn phần lọc (thẻ <details>). Trên máy tính luôn mở và ẩn dòng tiêu đề. */
+.loc-them > summary {
+  display: none;
+}
+
+@media (max-width: 1279px) {
+  .cot-sanpham .luoi-sanpham {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 1023px) {
+  /* Bộ lọc nằm trên, sản phẩm nằm dưới */
+  .trang-danh-sach {
+    grid-template-columns: 1fr;
+  }
+  .bo-loc {
+    padding-right: 0;
+    padding-bottom: 24px;
+    border-right: none;
+    border-bottom: 1px solid #e8e3e0;
+  }
+  .danh-sach-muc {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .muc-loc {
+    margin-right: 6px;
+    border: 1px solid #e8e3e0;
+  }
+  .muc-loc span:last-child {
+    margin-left: 8px;
+  }
+}
+
+@media (max-width: 639px) {
+  .cot-sanpham .luoi-sanpham {
+    grid-template-columns: 1fr 1fr;
+  }
+  /* min-width: 0 để hàng vuốt ngang bên trong không đẩy cột rộng ra ngoài màn hình */
+  .bo-loc,
+  .cot-sanpham {
+    min-width: 0;
+  }
+  /* Danh mục: một hàng vuốt ngang thay vì 4 hàng */
+  .danh-sach-muc {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 6px;
+  }
+  .muc-loc {
+    flex-shrink: 0;
+  }
+  /* Dòng "Lọc theo giá, ..." để bấm mở / đóng phần lọc */
+  .loc-them > summary {
+    display: block;
+    margin-top: 16px;
+    padding: 12px 14px;
+    font-size: 14px;
+    font-weight: 600;
+    background-color: #ffffff;
+    border: 1px solid #3a2f2b;
+    border-radius: 3px;
+    cursor: pointer;
+  }
+  .loc-them > summary::after {
+    content: " +";
+    float: right;
+  }
+  .loc-them[open] > summary::after {
+    content: " −";
+  }
+  .loc-them > summary span {
+    color: #b52020;
+  }
+  .loc-them form {
+    padding-top: 8px;
+  }
+  .thanh-tren {
+    display: block;
+  }
+  .thanh-tren label {
+    display: block;
+    margin-top: 8px;
+  }
+}

@@ -1,0 +1,435 @@
+/* Danh sách bài, thẻ bài viết và form đăng thành phẩm */
+
+/* Tiêu đề khu: chữ bên trái, liên kết bên phải */
+.tieu-de-khu-cd {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin: 48px 0 18px;
+}
+.tieu-de-khu-cd h2 {
+  font-size: 26px;
+  font-weight: 700;
+  border-left: 6px solid #c92525;   /* vạch đỏ trước tiêu đề */
+  padding-left: 12px;
+}
+.tieu-de-khu-cd p {
+  width: 100%;
+  margin-top: 8px;
+  font-size: 14px;
+  color: #6d625b;
+}
+
+/* Tiêu đề nhỏ trong hộp */
+.tieu-de-nho {
+  margin-bottom: 12px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* Nhãn chủ đề nhỏ: "Mini-ITX", "Độc lạ" */
+.hang-nhan {
+  display: flex;
+  flex-wrap: wrap;
+}
+.nhan-bai {
+  margin: 0 6px 6px 0;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #b52020;
+  background-color: #fdf3ea;
+  border: 1px solid #f1c9c2;
+  border-radius: 3px;
+}
+
+/* Chữ cái đại diện thay cho ảnh người dùng: "PA" trong ô vuông đỏ sẫm */
+.chu-cai {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  margin-right: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 32px;
+  text-align: center;
+  color: #ffffff;
+  background-color: #3a2f2b;
+}
+
+/* Tên tác giả + ngày */
+.tac-gia {
+  display: flex;
+  align-items: center;
+  margin: 8px 0;
+  font-size: 13px;
+  color: #6d625b;
+}
+.tac-gia strong {
+  margin-right: 4px;
+  color: #1c1512;
+}
+
+/* Điểm đánh giá: sao là ký tự ★, sao chưa đạt có màu xám */
+.diem-bai {
+  font-size: 13px;
+  color: #6d625b;
+}
+.diem-bai strong {
+  margin: 0 2px;
+  color: #1c1512;
+}
+.sao {
+  letter-spacing: 1px;
+  color: #e0a100;
+}
+.sao-xam {
+  color: #ddd5cf;
+}
+
+
+/* ============ 2. TRANG CỘNG ĐỒNG ============ */
+
+/* Tiêu đề phần mở đầu được rộng hơn để không bị rớt 1 chữ xuống dòng */
+.mo-dau-trai h1 {
+  max-width: none;
+}
+
+/* 2 cột: danh sách bài rộng, cột phụ 300px (Grid) */
+.bo-cuc-cong-dong {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 28px;
+  align-items: start;
+  margin-top: 28px;
+}
+.vung-trang > .bo-cuc-cong-dong:first-child {
+  margin-top: 0;
+}
+
+/* Thanh lọc: các thẻ chủ đề bên trái, ô sắp xếp bên phải */
+.thanh-loc-bai {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+.cac-the-loc {
+  display: flex;
+  flex-wrap: wrap;
+}
+.the-loc {
+  margin: 0 8px 8px 0;
+  padding: 7px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  background-color: #ffffff;
+  border: 1px solid #e8e3e0;
+  border-radius: 3px;
+}
+.the-loc small {
+  margin-left: 4px;
+  font-weight: 400;
+  color: #6d625b;
+}
+.the-loc:hover {
+  color: #b52020;
+  border-color: #b52020;
+}
+/* Chủ đề đang chọn: nền đen chữ trắng */
+.the-loc.dang-chon {
+  color: #ffffff;
+  background-color: #1c1512;
+  border-color: #1c1512;
+}
+.the-loc.dang-chon small {
+  color: #d8cfc8;
+}
+.o-sap-xep {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+.o-sap-xep label {
+  margin-right: 8px;
+  white-space: nowrap;
+  color: #6d625b;
+}
+.o-sap-xep .o-nhap {
+  width: 190px;
+  height: 38px;
+}
+
+/* Lưới bài đăng: 2 cột ở trang Cộng đồng, 3 cột ở mục "Bài khác" */
+.luoi-bai {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.luoi-bai.ba-cot {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+/* Thẻ bài đăng: ảnh trên, chữ dưới */
+.the-bai {
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  border: 1px solid #3a2f2b;
+}
+.the-bai:hover {
+  box-shadow: 5px 5px 0 #c92525;   /* bóng đặc lệch 5px, không mờ */
+}
+.the-bai-anh {
+  display: block;
+  height: 260px;
+  background-color: #f7f0e7;
+  border-bottom: 1px solid #3a2f2b;
+}
+.the-bai-anh img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;      /* ảnh lấp đầy khung, cắt bớt phần thừa */
+}
+.the-bai-chu {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 16px;
+}
+.the-bai h3 {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.the-bai h3 a:hover {
+  color: #b52020;
+}
+.tom-tat {
+  flex: 1;
+  margin-bottom: 10px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #6d625b;
+}
+/* Hàng dưới cùng của thẻ: nút Thích bên trái, số bình luận bên phải */
+.the-bai-duoi {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  padding-top: 12px;
+  font-size: 13px;
+  border-top: 1px solid #e8e3e0;
+}
+.the-bai-duoi a:hover {
+  color: #b52020;
+  text-decoration: underline;
+}
+.the-bai-duoi .nut-xoa-bai {
+  font-size: 13px;
+  color: #b52020;
+  background: none;
+  border: none;
+}
+
+/* Nút Thích: viền xám, khi đã thích thì nền đỏ (JavaScript thêm class da-thich) */
+.nut-thich {
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  background-color: #ffffff;
+  border: 1px solid #e8e3e0;
+  border-radius: 3px;
+}
+.nut-thich b {
+  margin-left: 4px;
+}
+.nut-thich:hover {
+  color: #b52020;
+  border-color: #b52020;
+}
+.nut-thich.da-thich,
+.nut-thich-lon.da-thich {
+  color: #ffffff;
+  background-color: #c92525;
+  border-color: #c92525;
+}
+.nut-thich-lon b {
+  margin-left: 6px;
+}
+/* Nút Thích lớn ở trang bài viết dùng giao diện nút viền khi chưa bấm */
+.nut-thich-lon {
+  color: #1c1512;
+  background-color: #ffffff;
+  border-color: #3a2f2b;
+}
+.nut-thich-lon:hover {
+  color: #ffffff;
+  background-color: #c92525;
+}
+
+/* Bài do chính người dùng đăng: chờ duyệt */
+.the-bai.bai-cua-ban {
+  border-style: dashed;
+}
+.nhan-cho-duyet {
+  margin: 0 6px 6px 0;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #6e4a00;
+  background-color: #fff8e6;
+  border: 1px solid #f0d68f;
+  border-radius: 3px;
+}
+
+/* Cột phụ bên phải */
+.hop-phu {
+  margin-bottom: 20px;
+  padding: 18px;
+  background-color: #ffffff;
+  border: 1px solid #3a2f2b;
+}
+.hop-phu h2 {
+  margin-bottom: 12px;
+  font-size: 16px;
+  font-weight: 700;
+}
+.hop-phu ol {
+  padding-left: 18px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #4a403b;
+}
+.hop-phu p {
+  margin-bottom: 14px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #6d625b;
+}
+.hop-phu .nut {
+  width: 100%;
+  margin-bottom: 12px;
+}
+/* Hộp phụ nền hồng nhạt, vạch đỏ bên trái */
+.hop-phu-do {
+  background-color: #fdf3ea;
+  border-left: 6px solid #c92525;
+}
+
+/* Danh sách thành viên: chữ cái đại diện + tên + số liệu */
+.ds-thanh-vien {
+  list-style: none;
+}
+.ds-thanh-vien li {
+  display: flex;
+  align-items: center;
+  padding: 8px 0;
+  font-size: 12px;
+  color: #6d625b;
+  border-bottom: 1px solid #e8e3e0;
+}
+.ds-thanh-vien li:last-child {
+  border-bottom: none;
+}
+.ds-thanh-vien strong {
+  display: block;
+  font-size: 13px;
+  color: #1c1512;
+}
+
+
+/* ============ 3. FORM ĐĂNG THÀNH PHẨM ============ */
+
+.form-dang-bai {
+  display: grid;
+  grid-template-columns: 320px 1fr;   /* cột ảnh 320px, cột chữ còn lại */
+  gap: 28px;
+  padding: 24px;
+  background-color: #ffffff;
+  border: 1px solid #3a2f2b;
+}
+
+/* Khung xem trước ảnh */
+.xem-truoc {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 320px;
+  margin-bottom: 12px;
+  font-size: 14px;
+  text-align: center;
+  color: #6d625b;
+  background-color: #f7f0e7;
+  border: 1px dashed #b5aca6;
+}
+.xem-truoc small {
+  font-size: 12px;
+}
+.xem-truoc img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;    /* hiện đủ ảnh, không cắt */
+}
+.o-file {
+  width: 100%;
+  font-size: 13px;
+}
+
+.dem-chu {
+  margin-top: 4px;
+  font-size: 12px;
+  text-align: right;
+  color: #6d625b;
+}
+
+.form-dang-bai .nut[type="submit"] {
+  margin-top: 14px;
+  min-width: 160px;
+}
+/* Ô bị lỗi: viền đỏ */
+.o-nhap.loi,
+.xem-truoc.loi {
+  border-color: #c92525;
+}
+
+@media (max-width: 1023px) {
+  .bo-cuc-cong-dong {
+    grid-template-columns: 1fr;
+  }
+  .luoi-bai.ba-cot {
+    grid-template-columns: 1fr 1fr;
+  }
+  .form-dang-bai {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 639px) {
+  .luoi-bai,
+  .luoi-bai.ba-cot {
+    grid-template-columns: 1fr;
+  }
+  .the-bai-anh {
+    height: 220px;
+  }
+  .o-sap-xep .o-nhap {
+    width: 100%;
+  }
+  .o-sap-xep {
+    width: 100%;
+  }
+  .tieu-de-khu-cd h2 {
+    font-size: 22px;
+  }
+  .form-dang-bai {
+    padding: 16px;
+  }
+}

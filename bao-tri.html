@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đang bảo trì | ABOPC</title>
+  <link rel="icon" href="images/brand/abo-logo.svg">
+  <link rel="stylesheet" href="css/chung.css">
+  <style>
+    /* ================= TRANG BẢO TRÌ (bao-tri.html) ================= */
+    .trang-bao-tri {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 72px 0;
+      text-align: center;
+    }
+    .trang-bao-tri h1 {
+      margin: 8px 0 12px;
+      font-size: 32px;
+      font-weight: 800;
+    }
+    .mo-ta-bao-tri {
+      max-width: 520px;
+      margin: 0 auto 32px;
+      font-size: 15px;
+      color: #6d625b;
+    }
+    .luoi-bao-tri {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 32px;
+      text-align: left;
+    }
+    .o-bao-tri {
+      padding: 20px;
+      background-color: #ffffff;
+      border: 1px solid #3a2f2b;
+      border-radius: 0;
+    }
+    .o-bao-tri h2 {
+      margin-bottom: 4px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .o-bao-tri p {
+      font-size: 13px;
+      color: #6d625b;
+    }
+
+    @media (max-width: 639px) {
+      .luoi-bao-tri {
+        grid-template-columns: 1fr;
+      }
+      .trang-bao-tri {
+        padding: 48px 0;
+      }
+      .trang-bao-tri h1 {
+        font-size: 26px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="bo-qua" href="#noi-dung">Đến nội dung chính</a>
+
+  <!-- TRANG BẢO TRÌ (lỗi 503: máy chủ tạm ngừng phục vụ)
+       Khi bảo trì, mọi trang khác đều không vào được, nên trang này đứng một mình:
+       đầu trang gọn chỉ có logo, không có menu, không cần JavaScript. -->
+  <header class="dau-trang gon">
+    <div class="khung">
+      <div class="dau-trang-tren">
+        <span class="logo">
+          <img src="images/brand/abo-logo.svg" alt="ABOPC">
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="noi-dung gon" id="noi-dung">
+    <div class="khung">
+      <div class="trang-bao-tri">
+        <p class="chu-nho-do">Lỗi 503 · Tạm ngừng phục vụ</p>
+        <h1>Website đang bảo trì</h1>
+        <p class="mo-ta-bao-tri">ABOPC đang nâng cấp hệ thống để phục vụ bạn tốt hơn. Dự kiến hoạt động lại lúc <strong>22:00 ngày 14/12/2026</strong>.</p>
+
+        <!-- 3 ô thông tin: dùng Grid 3 cột, điện thoại còn 1 cột -->
+        <div class="luoi-bao-tri">
+          <div class="o-bao-tri">
+            <h2>Đơn đã đặt</h2>
+            <p>Vẫn được đóng gói và giao bình thường.</p>
+          </div>
+          <div class="o-bao-tri">
+            <h2>Giỏ hàng của bạn</h2>
+            <p>Được lưu trên máy bạn, không bị mất.</p>
+          </div>
+          <div class="o-bao-tri">
+            <h2>Cần hỗ trợ gấp</h2>
+            <p>Email hotro@abopc.vn (địa chỉ minh hoạ).</p>
+          </div>
+        </div>
+
+        <div class="hang-nut">
+          <!-- Liên kết về trang chủ: nếu đã bảo trì xong thì trang chủ sẽ mở được -->
+          <a class="nut nut-do" href="index.html">Thử vào lại trang chủ</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="chan-trang-gon">
+    ABOPC · Đồ án · Dữ liệu và giao dịch mô phỏng
+  </footer>
+</body>
+</html>

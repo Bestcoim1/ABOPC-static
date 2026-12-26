@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đơn hàng của khách | ABOPC</title>
+  <link rel="icon" href="../images/brand/abo-logo.svg">
+  <link rel="stylesheet" href="../css/chung.css">
+  <link rel="stylesheet" href="../css/don-hang.css">
+</head>
+<body>
+  <a class="bo-qua" href="#noi-dung">Đến nội dung chính</a>
+
+  <!-- Đầu trang gọn: chỉ có logo, giúp người mua tập trung vào việc đặt hàng -->
+  <header class="dau-trang gon">
+    <div class="khung">
+      <div class="dau-trang-tren">
+        <a class="logo" href="../index.html">
+          <img src="../images/brand/abo-logo.svg" alt="ABOPC - về trang chủ">
+</a>
+        <a class="nut-icon" href="../san-pham/danh-sach-san-pham.html">Tiếp tục mua sắm</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="noi-dung gon" id="noi-dung">
+    <div class="khung vung-trang">
+      <div class="hop-trang hop-giua">
+        <p class="chu-nho-do">Tra cứu đơn khách</p>
+        <h1 class="tieu-de-trang">Xem đơn hàng của bạn</h1>
+        <form class="form-tra-cuu" id="form-tra-cuu" action="#" method="get" novalidate>
+          <h2>Gửi lại liên kết tra cứu</h2>
+          <p class="mo-ta-nho">Nhập mã đơn và email đã dùng khi đặt hàng không đăng nhập.</p>
+          <div class="dong-form">
+            <label class="nhan-o" for="ma-don">Mã đơn hàng</label>
+            <input class="o-nhap" id="ma-don" name="ma-don" type="text" required placeholder="Ví dụ: ABO-123456">
+            <p class="bao-loi"></p>
+          </div>
+          <div class="dong-form">
+            <label class="nhan-o" for="email-don">Email đặt hàng</label>
+            <input class="o-nhap" id="email-don" name="email" type="email" required placeholder="ban@example.com">
+            <p class="bao-loi"></p>
+          </div>
+          <button class="nut nut-do" type="submit">Xem đơn hàng</button>
+        </form>
+
+        <!-- Kết quả tra cứu (JavaScript điền) -->
+        <div class="ket-qua-tra-cuu" id="ket-qua-tra-cuu" hidden></div>
+      </div>
+      <p class="duoi-giua"><a href="tra-cuu-don.html">Tra cứu đơn khác</a> · <a href="../index.html">Quay lại cửa hàng</a> · Không chia sẻ thông tin tra cứu với người khác.</p>
+    </div>
+  </main>
+
+  <footer class="chan-trang-gon">
+    <a href="../thong-tin/gioi-thieu.html">ABOPC · Về cửa hàng</a>
+    Đồ án · Giao dịch mô phỏng, không phải giao dịch bán hàng thật
+  </footer>
+
+  <!-- JavaScript (viết với sự hỗ trợ của AI, xem ghi chú đầu mỗi file trong thư mục js/) -->
+  <script src="../js/du-lieu-san-pham.js"></script>
+  <script src="../js/chung.js"></script>
+  <script src="../js/don-hang.js"></script>
+</body>
+</html>

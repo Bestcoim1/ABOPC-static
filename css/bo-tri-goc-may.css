@@ -1,0 +1,261 @@
+/* Bố trí góc máy. Vị trí và kích thước đồ vật tính theo mặt bàn. */
+
+/* ================= BỐ TRÍ GÓC MÁY ================= */
+
+.dau-goc-may {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+.hop-diem {
+  padding: 12px 20px;
+  text-align: right;
+  background-color: #ffffff;
+  border: 1px solid #3a2f2b;
+  border-radius: 0;
+}
+.hop-diem p {
+  font-size: 12px;
+  color: #6d625b;
+}
+.hop-diem strong {
+  font-size: 24px;
+  color: #17663a;
+}
+
+.goc-may-hai-cot {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 24px;
+  align-items: start;
+  margin-top: 28px;
+}
+.hop-mat-bang {
+  padding: 20px;
+  background-color: #ffffff;
+  border: 1px solid #3a2f2b;
+  border-radius: 0;
+}
+.hop-mat-bang h2 {
+  margin-bottom: 16px;
+  font-size: 16px;
+  font-weight: 700;
+}
+.hop-mat-bang h2 span {
+  font-size: 12px;
+  font-weight: 400;
+  color: #6d625b;
+}
+
+/* Mặt bàn: nền kẻ ô vuông (mỗi ô = 10cm) */
+.mat-ban {
+  position: relative;
+  width: 100%;
+  height: 320px;           /* JavaScript tính lại theo tỉ lệ rộng / sâu của bàn */
+  background-color: #fbf6f0;
+  background-image: linear-gradient(#efe6dc 1px, transparent 1px),
+    linear-gradient(90deg, #efe6dc 1px, transparent 1px);
+  background-size: 7.14% 16.66%;
+  border: 2px solid #c9b8a8;
+  border-radius: 4px;
+  overflow: hidden;        /* đồ vật tràn ra ngoài bàn sẽ bị cắt */
+}
+
+/* Đồ vật trên bàn: vị trí và kích thước tính bằng % (bàn mặc định 140 × 60 cm) */
+.do-vat {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+  border: 1px solid;
+  border-radius: 3px;
+}
+.man-hinh {
+  left: 28.2%;
+  top: 6%;
+  width: 43.6%;
+  height: 16%;
+  color: #ffffff;
+  background-color: #2b2522;
+  border-color: #1c1512;
+}
+.vo-may {
+  left: 80.9%;
+  top: 10%;
+  width: 17.1%;
+  height: 78.3%;
+  color: #ffffff;
+  background-color: #6d625b;
+  border-color: #4a413b;
+}
+.ban-phim {
+  left: 25%;
+  top: 62%;
+  width: 31.4%;
+  height: 23.3%;
+  background-color: #e7dfd6;
+  border-color: #b9aa9b;
+}
+.lot-chuot {
+  left: 60%;
+  top: 52%;
+  width: 18%;
+  height: 38%;
+  color: #6d625b;
+  align-items: flex-start;
+  padding-top: 4px;
+  background-color: #f1e1d6;
+  border-color: #dac4b3;
+}
+.chuot {
+  left: 72%;
+  top: 62%;
+  width: 4.3%;
+  height: 18%;
+  font-size: 0;            /* quá nhỏ, ẩn chữ */
+  background-color: #b9aa9b;
+  border-color: #8c7b6c;
+  border-radius: 8px;
+}
+.do-vat.loi {
+  outline: 3px solid #b52020;
+}
+.ghi-chu-mat-bang {
+  margin-top: 8px;
+  font-size: 12px;
+  text-align: center;
+  color: #6d625b;
+}
+.nhan-xet {
+  margin-top: 12px;
+  padding: 10px 12px;
+  font-size: 13px;
+  color: #17663a;
+  background-color: #eef7f1;
+  border-radius: 4px;
+}
+.nhan-xet.canh-bao {
+  color: #805300;
+  background-color: #fff7e3;
+}
+.thanh-khong-gian {
+  margin-top: 16px;
+  font-size: 13px;
+}
+.thanh-khong-gian p {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.thanh-nen {
+  height: 8px;
+  background-color: #eee6de;
+  border-radius: 4px;
+}
+.thanh-mau {
+  width: 43%;
+  height: 8px;
+  background-color: #17663a;
+  border-radius: 4px;
+}
+
+/* Cột lựa chọn */
+.hop-lua-chon fieldset {
+  margin-bottom: 12px;
+  padding: 16px;
+  background-color: #ffffff;
+  border: 1px solid #3a2f2b;
+  border-radius: 0;
+}
+.hop-lua-chon legend {
+  padding: 0 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.hang-radio {
+  display: flex;
+  flex-wrap: wrap;
+}
+.o-radio {
+  display: flex;
+  align-items: center;
+  margin: 0 8px 8px 0;
+  padding: 8px 12px;
+  font-size: 13px;
+  border: 1px solid #e8e3e0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.o-radio:hover {
+  border-color: #b52020;
+}
+.o-radio input {
+  margin-right: 8px;
+  accent-color: #c92525;
+}
+.luoi-radio {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.o-radio-anh {
+  margin: 0;
+}
+.o-radio-anh img {
+  width: 32px;
+  height: 32px;
+  margin-right: 8px;
+}
+.o-radio-anh small {
+  display: block;
+  font-size: 11px;
+  color: #6d625b;
+}
+.nhan-phu {
+  margin: 4px 0 8px;
+  font-size: 12px;
+  color: #6d625b;
+}
+.hop-tong-goc-may {
+  padding: 16px;
+  background-color: #fdf3ea;
+  border: 1px solid #f1c9c2;
+  border-radius: 0;
+}
+.hop-tong-goc-may p {
+  font-size: 13px;
+}
+.hop-tong-goc-may strong {
+  display: block;
+  margin: 4px 0;
+  font-size: 22px;
+}
+
+@media (max-width: 1023px) {
+  .goc-may-hai-cot {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 639px) {
+  .dau-goc-may {
+    display: block;
+  }
+  .hop-diem {
+    margin-top: 16px;
+    text-align: left;
+  }
+  .mat-ban {
+    height: 180px;
+  }
+  .do-vat {
+    font-size: 9px;
+  }
+  .luoi-radio {
+    grid-template-columns: 1fr;
+  }
+}

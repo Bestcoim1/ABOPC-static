@@ -1,0 +1,70 @@
+/* Ưu đãi và khuyến mãi */
+
+.mo-dau-trai .dem-nguoc {
+  display: flex;
+  align-items: center;
+  margin-top: 20px;
+  font-size: 13px;
+}
+
+/* Ưu đãi trong tuần: ảnh trái + chữ phải */
+.uu-dai-tuan {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-bottom: 56px;
+  overflow: hidden;
+  background: linear-gradient(90deg, #fdf3ea, #fcece6);
+  border: 1px solid #3a2f2b;
+  border-radius: 0;
+}
+.uu-dai-anh {
+  position: relative;
+  height: 320px;
+  padding: 40px;
+  background-color: #ffffff;
+}
+.uu-dai-anh img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.uu-dai-chu {
+  padding: 48px;
+}
+.uu-dai-chu h2 {
+  margin-bottom: 12px;
+  font-size: 30px;
+  font-weight: 700;
+}
+.uu-dai-chu p {
+  margin-bottom: 16px;
+  font-size: 14px;
+  color: #6d625b;
+}
+.uu-dai-chu .gia-lon strong {
+  font-size: 32px;
+  font-weight: 700;
+  color: #dc2626;
+}
+.uu-dai-chu .gia-lon del {
+  margin-left: 8px;
+  font-size: 16px;
+  color: #6d625b;
+}
+.tieu-de-khuyen-mai {
+  margin-bottom: 24px;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+@media (max-width: 1023px) {
+  .uu-dai-tuan {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 639px) {
+  .uu-dai-chu {
+    padding: 24px;
+  }
+}

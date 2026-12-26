@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Khách hàng | Quản trị ABOPC</title>
+  <link rel="icon" href="../images/brand/abo-logo.svg">
+  <link rel="stylesheet" href="../css/chung.css">
+  <link rel="stylesheet" href="../css/quan-tri.css">
+</head>
+<body class="nen-quan-tri">
+  <a class="bo-qua" href="#noi-dung">Bỏ qua, đến nội dung</a>
+
+  <div class="khung-quan-tri">
+    <!-- CỘT TRÁI: logo + menu + người đang đăng nhập -->
+    <div class="cot-menu">
+      <a class="logo-quan-tri" href="tong-quan.html"><img src="../images/brand/abo-logo.svg" alt="ABOPC" width="90" height="36"></a>
+      <p class="chu-nho">QUẢN TRỊ CỬA HÀNG</p>
+      <nav aria-label="Menu quản trị">
+        <a class="menu-quan-tri" href="tong-quan.html">Tổng quan</a>
+        <a class="menu-quan-tri" href="quan-ly-don-hang.html">Đơn hàng</a>
+        <a class="menu-quan-tri" href="san-pham-va-kho.html">Sản phẩm &amp; kho</a>
+        <a class="menu-quan-tri dang-xem" href="khach-hang.html" aria-current="page">Khách hàng</a>
+        <a class="menu-quan-tri" href="ma-giam-gia.html">Mã giảm giá</a>
+        <a class="menu-quan-tri" href="danh-gia.html">Đánh giá</a>
+      </nav>
+      <div class="hop-nguoi-dung">
+        <div>
+          <p class="ten-nguoi-dung">Quản trị viên</p>
+          <p class="chu-mo" id="email-quan-tri">admin@abopc.vn</p>
+        </div>
+      </div>
+      <a class="ve-cua-hang" href="dang-nhap-quan-tri.html" data-dang-xuat>Đăng xuất</a>
+      <a class="ve-cua-hang" href="../index.html">Về cửa hàng</a>
+    </div>
+
+    <!-- CỘT PHẢI: nội dung -->
+    <main class="cot-quan-tri" id="noi-dung">
+      <p class="duong-dan-quan-tri">Quản trị / <strong>Khách hàng</strong></p>
+      <div class="ghi-chu-demo">Đây là trang minh họa cho đồ án: dữ liệu đọc từ trình duyệt (localStorage) và file js/du-lieu-san-pham.js, không có máy chủ thật.</div>
+      <h1 class="tieu-de-quan-tri">Khách hàng</h1>
+      <div class="luoi-the-so ba-cot">
+        <div class="the-so"><p>Tổng khách hàng</p><strong>128</strong><span class="chu-mo">số liệu mẫu</span></div>
+        <div class="the-so"><p>Khách mới tháng này</p><strong>14</strong><span class="chu-mo">tăng 3 so với tháng trước</span></div>
+        <div class="the-so"><p>Khách VIP</p><strong>23</strong><span class="chu-mo">mua từ 30.000.000 ₫</span></div>
+      </div>
+      <div class="hop-quan-tri">
+        <div class="thanh-loc">
+          <label class="an-di" for="tim-khach">Tìm khách hàng</label>
+          <input class="o-nhap o-tim-bang" id="tim-khach" type="search" placeholder="Tìm theo tên, email, số điện thoại" data-loc-bang="bang-khach">
+          <p class="chu-mo">Khách đặt hàng trên trình duyệt này sẽ được thêm vào cuối bảng</p>
+        </div>
+        <div class="cuon-ngang">
+          <table class="bang-quan-tri" id="bang-khach">
+            <thead><tr><th>Khách hàng</th><th>Số điện thoại</th><th>Tỉnh / thành</th><th>Số đơn</th><th>Tổng chi tiêu</th><th>Hạng</th></tr></thead>
+            <tbody id="bang-khach-hang">
+              <tr>
+                <td><strong>Nguyễn Minh Anh</strong><br><span class="chu-mo">minhanh@gmail.com</span></td>
+                <td>0912 345 678</td>
+                <td>Hà Nội</td>
+                <td>7</td>
+                <td>48.920.000 ₫</td>
+                <td><span class="nhan-trang-thai vip">VIP</span></td>
+              </tr>
+              <tr>
+                <td><strong>Trần Quốc Huy</strong><br><span class="chu-mo">quochuy@gmail.com</span></td>
+                <td>0987 112 233</td>
+                <td>TP. Hồ Chí Minh</td>
+                <td>4</td>
+                <td>61.300.000 ₫</td>
+                <td><span class="nhan-trang-thai vip">VIP</span></td>
+              </tr>
+              <tr>
+                <td><strong>Lê Thu Trang</strong><br><span class="chu-mo">thutrang@yahoo.com</span></td>
+                <td>0935 667 788</td>
+                <td>Đà Nẵng</td>
+                <td>3</td>
+                <td>12.470.000 ₫</td>
+                <td><span class="nhan-trang-thai">Thân thiết</span></td>
+              </tr>
+              <tr>
+                <td><strong>Phạm Đức Long</strong><br><span class="chu-mo">duclong@gmail.com</span></td>
+                <td>0868 909 101</td>
+                <td>Hải Phòng</td>
+                <td>2</td>
+                <td>9.180.000 ₫</td>
+                <td><span class="nhan-trang-thai">Thân thiết</span></td>
+              </tr>
+              <tr>
+                <td><strong>Hoàng Bảo Ngọc</strong><br><span class="chu-mo">baongoc@outlook.com</span></td>
+                <td>0779 202 303</td>
+                <td>Cần Thơ</td>
+                <td>1</td>
+                <td>3.310.000 ₫</td>
+                <td><span class="nhan-trang-thai moi">Mới</span></td>
+              </tr>
+              <tr>
+                <td><strong>Vũ Gia Khánh</strong><br><span class="chu-mo">giakhanh@gmail.com</span></td>
+                <td>0903 404 505</td>
+                <td>Hà Nội</td>
+                <td>1</td>
+                <td>25.500.000 ₫</td>
+                <td><span class="nhan-trang-thai moi">Mới</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- JavaScript (viết với sự hỗ trợ của AI) -->
+  <script src="../js/du-lieu-san-pham.js"></script>
+  <script src="../js/chung.js"></script>
+  <script src="../js/quan-tri.js"></script>
+</body>
+</html>

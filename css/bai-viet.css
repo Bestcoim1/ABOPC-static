@@ -1,0 +1,233 @@
+/* Chi tiết bài viết, bình luận và chấm điểm */
+
+/* ============ 4. TRANG BÀI VIẾT ============ */
+
+/* Ảnh lớn bên trái, thông tin bên phải */
+.bai-viet {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: start;
+}
+.bai-viet-anh {
+  background-color: #f7f0e7;
+  border: 1px solid #3a2f2b;
+}
+.bai-viet-anh img {
+  width: 100%;
+  max-height: 640px;
+  object-fit: contain;
+}
+.tom-tat-lon {
+  margin-top: 14px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #4a403b;
+}
+.bai-viet-chu .tieu-de-nho {
+  margin-top: 24px;
+}
+
+/* Bảng cấu hình: cột tên linh kiện nền be */
+.bang-cau-hinh {
+  width: 100%;
+  font-size: 14px;
+  border-collapse: collapse;
+  border: 1px solid #3a2f2b;
+}
+.bang-cau-hinh th,
+.bang-cau-hinh td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid #e8e3e0;
+}
+.bang-cau-hinh th {
+  width: 140px;
+  font-weight: 600;
+  background-color: #f7f0e7;
+}
+
+/* Hộp nội dung + bình luận */
+.hop-noi-dung {
+  margin-bottom: 20px;
+  padding: 22px;
+  background-color: #ffffff;
+  border: 1px solid #3a2f2b;
+}
+.hop-noi-dung > p {
+  margin-bottom: 12px;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+/* Một bình luận: chữ cái đại diện bên trái, nội dung bên phải */
+.binh-luan {
+  display: flex;
+  padding: 14px 0;
+  border-bottom: 1px solid #e8e3e0;
+}
+.binh-luan p {
+  font-size: 14px;
+  line-height: 1.6;
+}
+.ten-bl {
+  margin-bottom: 2px;
+}
+.ten-bl span {
+  margin-left: 6px;
+  font-size: 12px;
+  color: #6d625b;
+}
+/* Trả lời của chủ bài: thụt vào trong, có vạch đỏ */
+.binh-luan-tra-loi {
+  margin-left: 40px;
+  padding-left: 12px;
+  border-left: 3px solid #c92525;
+}
+.ten-bl .nhan-chu-bai {
+  padding: 1px 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: #c92525;
+  border-radius: 3px;
+}
+.form-binh-luan {
+  margin-top: 18px;
+}
+.form-binh-luan .nut {
+  margin-top: 10px;
+}
+
+/* Điểm trung bình chữ to */
+.diem-to {
+  font-size: 14px;
+  color: #6d625b;
+}
+.diem-to strong {
+  font-size: 40px;
+  font-weight: 700;
+  color: #1c1512;
+}
+/* Bảng phân bố điểm: "5 sao [=======   ] 41" */
+.bang-diem {
+  margin: 14px 0 18px;
+}
+
+.bang-diem .dong-diem {
+  margin-top: 8px;
+  display: grid;
+  grid-template-columns: 48px 1fr 28px;
+  white-space: nowrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 6px;
+  font-size: 12px;
+  color: #6d625b;
+}
+
+.bang-diem .dong-diem span {
+  display: flex;
+  align-items: center;
+  margin-right: 24px;
+  font-size: 13px;
+  color: #6d625b;
+}
+
+.bang-diem .dong-diem span:last-child {
+  text-align: right;
+}
+.vach {
+  height: 8px;
+  background-color: #f1ebe5;
+}
+.vach div {
+  height: 8px;
+  background-color: #e0a100;
+}
+
+/* Chấm điểm: 5 ô số, ô đã chọn nền đỏ.
+   Ô radio thật bị ẩn đi, người dùng bấm vào nhãn <label> */
+.hang-diem {
+  display: flex;
+  margin-bottom: 10px;
+}
+.hang-diem input {
+  position: absolute;
+  opacity: 0;
+}
+.hang-diem label {
+  width: 40px;
+  height: 40px;
+  margin-right: 6px;
+  font-weight: 700;
+  line-height: 38px;
+  text-align: center;
+  cursor: pointer;
+  background-color: #ffffff;
+  border: 1px solid #e8e3e0;
+  border-radius: 3px;
+}
+.hang-diem label:hover {
+  border-color: #b52020;
+}
+.hang-diem input:checked + label {
+  color: #ffffff;
+  background-color: #c92525;
+  border-color: #c92525;
+}
+.hang-diem input:focus-visible + label {
+  outline: 2px solid #c92525;
+  outline-offset: 2px;
+}
+.form-cham-diem .nut {
+  margin-bottom: 0;
+}
+.da-cham {
+  margin-top: 10px;
+  font-size: 13px;
+  color: #1e7a3c;
+}
+
+/* Sản phẩm liên quan: ảnh nhỏ + tên + giá */
+.sp-lien-quan {
+  display: flex;
+  align-items: center;
+  padding: 8px 0;
+  font-size: 12px;
+  color: #b52020;
+  border-bottom: 1px solid #e8e3e0;
+}
+.sp-lien-quan:last-child {
+  border-bottom: none;
+}
+.sp-lien-quan img {
+  width: 48px;
+  height: 48px;
+  margin-right: 10px;
+  object-fit: contain;
+  border: 1px solid #e8e3e0;
+}
+.sp-lien-quan strong {
+  display: block;
+  font-size: 13px;
+  color: #1c1512;
+}
+.sp-lien-quan:hover strong {
+  color: #b52020;
+}
+
+@media (max-width: 1023px) {
+  .bai-viet {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 639px) {
+  .hop-noi-dung {
+    padding: 16px;
+  }
+  .binh-luan-tra-loi {
+    margin-left: 16px;
+  }
+}

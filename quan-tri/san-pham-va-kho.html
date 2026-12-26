@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sản phẩm & kho | Quản trị ABOPC</title>
+  <link rel="icon" href="../images/brand/abo-logo.svg">
+  <link rel="stylesheet" href="../css/chung.css">
+  <link rel="stylesheet" href="../css/quan-tri.css">
+</head>
+<body class="nen-quan-tri">
+  <a class="bo-qua" href="#noi-dung">Bỏ qua, đến nội dung</a>
+
+  <div class="khung-quan-tri">
+    <!-- CỘT TRÁI: logo + menu + người đang đăng nhập -->
+    <div class="cot-menu">
+      <a class="logo-quan-tri" href="tong-quan.html"><img src="../images/brand/abo-logo.svg" alt="ABOPC" width="90" height="36"></a>
+      <p class="chu-nho">QUẢN TRỊ CỬA HÀNG</p>
+      <nav aria-label="Menu quản trị">
+        <a class="menu-quan-tri" href="tong-quan.html">Tổng quan</a>
+        <a class="menu-quan-tri" href="quan-ly-don-hang.html">Đơn hàng</a>
+        <a class="menu-quan-tri dang-xem" href="san-pham-va-kho.html" aria-current="page">Sản phẩm &amp; kho</a>
+        <a class="menu-quan-tri" href="khach-hang.html">Khách hàng</a>
+        <a class="menu-quan-tri" href="ma-giam-gia.html">Mã giảm giá</a>
+        <a class="menu-quan-tri" href="danh-gia.html">Đánh giá</a>
+      </nav>
+      <div class="hop-nguoi-dung">
+        <div>
+          <p class="ten-nguoi-dung">Quản trị viên</p>
+          <p class="chu-mo" id="email-quan-tri">admin@abopc.vn</p>
+        </div>
+      </div>
+      <a class="ve-cua-hang" href="dang-nhap-quan-tri.html" data-dang-xuat>Đăng xuất</a>
+      <a class="ve-cua-hang" href="../index.html">Về cửa hàng</a>
+    </div>
+
+    <!-- CỘT PHẢI: nội dung -->
+    <main class="cot-quan-tri" id="noi-dung">
+      <p class="duong-dan-quan-tri">Quản trị / <strong>Sản phẩm & kho</strong></p>
+      <div class="ghi-chu-demo">Đây là trang minh họa cho đồ án: dữ liệu đọc từ trình duyệt (localStorage) và file js/du-lieu-san-pham.js, không có máy chủ thật.</div>
+      <div class="dau-trang-quan-tri">
+        <h1 class="tieu-de-quan-tri">Sản phẩm &amp; kho</h1>
+        <a class="nut nut-do" href="them-sua-san-pham.html">Thêm sản phẩm</a>
+      </div>
+      <div class="hop-quan-tri">
+        <!-- Ô tìm nhanh: JavaScript ẩn các dòng không chứa chữ đã gõ -->
+        <div class="thanh-loc">
+          <label class="an-di" for="tim-san-pham">Tìm sản phẩm</label>
+          <input class="o-nhap o-tim-bang" id="tim-san-pham" type="search" placeholder="Tìm theo tên, mã SKU hoặc danh mục" data-loc-bang="bang-san-pham">
+          <p class="chu-mo">26 sản phẩm</p>
+        </div>
+        <div class="cuon-ngang">
+          <table class="bang-quan-tri" id="bang-san-pham">
+            <thead><tr><th>Ảnh</th><th>Tên sản phẩm</th><th>Danh mục</th><th>Giá</th><th>Tình trạng</th><th>Thao tác</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><img class="anh-bang" src="../images/products/thumb/1.webp" alt=""></td>
+                <td><strong>Intel Core i9-14900K</strong><br><span class="chu-mo">ABO-DEMO-1</span></td>
+                <td>CPU</td>
+                <td>15.040.000 ₫</td>
+                <td><span class="nhan-trang-thai">Còn hàng</span></td>
+                <td><a class="nut nut-vien nut-nho" href="them-sua-san-pham.html?id=1">Sửa</a></td>
+              </tr>
+              <tr>
+                <td><img class="anh-bang" src="../images/products/thumb/2.webp" alt=""></td>
+                <td><strong>NVIDIA GeForce RTX 4080 Super</strong><br><span class="chu-mo">ABO-DEMO-2</span></td>
+                <td>GPU</td>
+                <td>25.500.000 ₫</td>
+                <td><span class="nhan-trang-thai">Còn hàng</span></td>
+                <td><a class="nut nut-vien nut-nho" href="them-sua-san-pham.html?id=2">Sửa</a></td>
+              </tr>
+              <tr>
+                <td><img class="anh-bang" src="../images/products/thumb/3.webp" alt=""></td>
+                <td><strong>ASUS ROG Strix B650E-F Gaming</strong><br><span class="chu-mo">ABO-DEMO-3</span></td>
+                <td>Bo mạch chủ</td>
+                <td>7.390.000 ₫</td>
+                <td><span class="nhan-trang-thai">Còn hàng</span></td>
+                <td><a class="nut nut-vien nut-nho" href="them-sua-san-pham.html?id=3">Sửa</a></td>
+              </tr>
+              <tr>
+                <td><img class="anh-bang" src="../images/products/thumb/4.webp" alt=""></td>
+                <td><strong>Corsair Vengeance DDR5 32GB</strong><br><span class="chu-mo">ABO-DEMO-4</span></td>
+                <td>RAM</td>
+                <td>3.310.000 ₫</td>
+                <td><span class="nhan-trang-thai">Còn hàng</span></td>
+                <td><a class="nut nut-vien nut-nho" href="them-sua-san-pham.html?id=4">Sửa</a></td>
+              </tr>
+              <tr>
+                <td><img class="anh-bang" src="../images/products/thumb/5.webp" alt=""></td>
+                <td><strong>Samsung 990 Pro 2TB NVMe</strong><br><span class="chu-mo">ABO-DEMO-5</span></td>
+                <td>SSD</td>
+                <td>4.840.000 ₫</td>
+                <td><span class="nhan-trang-thai">Còn hàng</span></td>
+                <td><a class="nut nut-vien nut-nho" href="them-sua-san-pham.html?id=5">Sửa</a></td>
+              </tr>
+              <tr>
+                <td><img class="anh-bang" src="../images/products/thumb/6.webp" alt=""></td>
+                <td><strong>Lian Li O11 Dynamic EVO</strong><br><span class="chu-mo">ABO-DEMO-6</span></td>
+                <td>Vỏ máy</td>
+                <td>3.820.000 ₫</td>
+                <td><span class="nhan-trang-thai">Còn hàng</span></td>
+                <td><a class="nut nut-vien nut-nho" href="them-sua-san-pham.html?id=6">Sửa</a></td>
+              </tr>
+              <tr>
+                <td><img class="anh-bang" src="../images/products/thumb/7.webp" alt=""></td>
+                <td><strong>AMD Ryzen 9 7950X3D</strong><br><span class="chu-mo">ABO-DEMO-7</span></td>
+                <td>CPU</td>
+                <td>14.020.000 ₫</td>
+                <td><span class="nhan-trang-thai">Còn hàng</span></td>
+                <td><a class="nut nut-vien nut-nho" href="them-sua-san-pham.html?id=7">Sửa</a></td>
+              </tr>
+              <tr>
+                <td><img class="anh-bang" src="../images/products/thumb/8.webp" alt=""></td>
+                <td><strong>MSI GeForce RTX 4070 Ti Gaming X</strong><br><span class="chu-mo">ABO-DEMO-8</span></td>
+                <td>GPU</td>
+                <td>20.400.000 ₫</td>
+                <td><span class="nhan-trang-thai">Còn hàng</span></td>
+                <td><a class="nut nut-vien nut-nho" href="them-sua-san-pham.html?id=8">Sửa</a></td>
+              </tr>
+              <tr>
+                <td><img class="anh-bang" src="../images/products/thumb/9.webp" alt=""></td>
+                <td><strong>Gigabyte X670 AORUS Elite AX</strong><br><span class="chu-mo">ABO-DEMO-9</span></td>
+                <td>Bo mạch chủ</td>
+                <td>6.630.000 ₫</td>
+                <td><span class="nhan-trang-thai het">Tạm hết hàng</span></td>
+                <td><a class="nut nut-vien nut-nho" href="them-sua-san-pham.html?id=9">Sửa</a></td>
+              </tr>
+              <tr>
+                <td><img class="anh-bang" src="../images/products/thumb/10.webp" alt=""></td>
+                <td><strong>G.Skill Trident Z5 RGB 64GB</strong><br><span class="chu-mo">ABO-DEMO-10</span></td>
+                <td>RAM</td>
+                <td>6.370.000 ₫</td>
+                <td><span class="nhan-trang-thai">Còn hàng</span></td>
+                <td><a class="nut nut-vien nut-nho" href="them-sua-san-pham.html?id=10">Sửa</a></td>
+              </tr>
+              <tr>
+                <td><img class="anh-bang" src="../images/products/thumb/11.webp" alt=""></td>
+                <td><strong>WD Black SN850X 1TB NVMe</strong><br><span class="chu-mo">ABO-DEMO-11</span></td>
+                <td>SSD</td>
+                <td>2.290.000 ₫</td>
+                <td><span class="nhan-trang-thai">Còn hàng</span></td>
+                <td><a class="nut nut-vien nut-nho" href="them-sua-san-pham.html?id=11">Sửa</a></td>
+              </tr>
+              <tr>
+                <td><img class="anh-bang" src="../images/products/thumb/12.webp" alt=""></td>
+                <td><strong>Corsair RM850x 850W 80+ Gold</strong><br><span class="chu-mo">ABO-DEMO-12</span></td>
+                <td>PSU</td>
+                <td>3.570.000 ₫</td>
+                <td><span class="nhan-trang-thai">Còn hàng</span></td>
+                <td><a class="nut nut-vien nut-nho" href="them-sua-san-pham.html?id=12">Sửa</a></td>
+              </tr>
+              <tr>
+                <td><img class="anh-bang" src="../images/products/thumb/13.webp" alt=""></td>
+                <td><strong>NZXT Kraken Elite 360 RGB</strong><br><span class="chu-mo">ABO-DEMO-13</span></td>
+                <td>Tản nhiệt</td>
+                <td>7.140.000 ₫</td>
+                <td><span class="nhan-trang-thai">Còn hàng</span></td>
+                <td><a class="nut nut-vien nut-nho" href="them-sua-san-pham.html?id=13">Sửa</a></td>
+              </tr>
+              <tr>
+                <td><img class="anh-bang" src="../images/products/thumb/14.webp" alt=""></td>
+                <td><strong>be quiet! Dark Rock Pro 5</strong><br><span class="chu-mo">ABO-DEMO-14</span></td>
+                <td>Tản nhiệt</td>
+                <td>2.550.000 ₫</td>
+                <td><span class="nhan-trang-thai">Còn hàng</span></td>
+                <td><a class="nut nut-vien nut-nho" href="them-sua-san-pham.html?id=14">Sửa</a></td>
+              </tr>
+              <tr>
+                <td><img class="anh-bang" src="../images/products/thumb/15.webp" alt=""></td>
+                <td><strong>Fractal Design North Charcoal</strong><br><span class="chu-mo">ABO-DEMO-15</span></td>
+                <td>Vỏ máy</td>
+                <td>3.570.000 ₫</td>
+                <td><span class="nhan-trang-thai">Còn hàng</span></td>
+                <td><a class="nut nut-vien nut-nho" href="them-sua-san-pham.html?id=15">Sửa</a></td>
+              </tr>
+              <tr>
+                <td><img class="anh-bang" src="../images/products/thumb/16.webp" alt=""></td>
+                <td><strong>Seasonic Prime TX-1000 1000W</strong><br><span class="chu-mo">ABO-DEMO-16</span></td>
+                <td>PSU</td>
+                <td>7.390.000 ₫</td>
+                <td><span class="nhan-trang-thai">Còn hàng</span></td>
+                <td><a class="nut nut-vien nut-nho" href="them-sua-san-pham.html?id=16">Sửa</a></td>
+              </tr>
+              <tr>
+                <td><img class="anh-bang" src="../images/products/90101.svg" alt=""></td>
+                <td><strong>ABOPC Nano ITX</strong><br><span class="chu-mo">ABO-DEMO-90101</span></td>
+                <td>Vỏ máy</td>
+                <td>2.490.000 ₫</td>
+                <td><span class="nhan-trang-thai">Còn hàng</span></td>
+                <td><a class="nut nut-vien nut-nho" href="them-sua-san-pham.html?id=90101">Sửa</a></td>
+              </tr>
+              <tr>
+                <td><img class="anh-bang" src="../images/products/90102.svg" alt=""></td>
+                <td><strong>ABOPC Pulse Air</strong><br><span class="chu-mo">ABO-DEMO-90102</span></td>
+                <td>Vỏ máy</td>
+                <td>3.190.000 ₫</td>
+                <td><span class="nhan-trang-thai">Còn hàng</span></td>
+                <td><a class="nut nut-vien nut-nho" href="them-sua-san-pham.html?id=90102">Sửa</a></td>
+              </tr>
+              <tr>
+                <td><img class="anh-bang" src="../images/products/90103.svg" alt=""></td>
+                <td><strong>ABOPC Vertex 4000D</strong><br><span class="chu-mo">ABO-DEMO-90103</span></td>
+                <td>Vỏ máy</td>
+                <td>3.890.000 ₫</td>
+                <td><span class="nhan-trang-thai">Còn hàng</span></td>
+                <td><a class="nut nut-vien nut-nho" href="them-sua-san-pham.html?id=90103">Sửa</a></td>
+              </tr>
+              <tr>
+                <td><img class="anh-bang" src="../images/products/90104.svg" alt=""></td>
+                <td><strong>ABOPC Titan Full Tower</strong><br><span class="chu-mo">ABO-DEMO-90104</span></td>
+                <td>Vỏ máy</td>
+                <td>5.490.000 ₫</td>
+                <td><span class="nhan-trang-thai">Còn hàng</span></td>
+                <td><a class="nut nut-vien nut-nho" href="them-sua-san-pham.html?id=90104">Sửa</a></td>
+              </tr>
+              <tr>
+                <td><img class="anh-bang" src="../images/products/90201.svg" alt=""></td>
+                <td><strong>ABOPC View 24&quot;</strong><br><span class="chu-mo">ABO-DEMO-90201</span></td>
+                <td>Màn hình và giá đỡ</td>
+                <td>3.290.000 ₫</td>
+                <td><span class="nhan-trang-thai">Còn hàng</span></td>
+                <td><a class="nut nut-vien nut-nho" href="them-sua-san-pham.html?id=90201">Sửa</a></td>
+              </tr>
+              <tr>
+                <td><img class="anh-bang" src="../images/products/90202.svg" alt=""></td>
+                <td><strong>ABOPC View 27&quot;</strong><br><span class="chu-mo">ABO-DEMO-90202</span></td>
+                <td>Màn hình và giá đỡ</td>
+                <td>4.990.000 ₫</td>
+                <td><span class="nhan-trang-thai">Còn hàng</span></td>
+                <td><a class="nut nut-vien nut-nho" href="them-sua-san-pham.html?id=90202">Sửa</a></td>
+              </tr>
+              <tr>
+                <td><img class="anh-bang" src="../images/products/90203.svg" alt=""></td>
+                <td><strong>ABOPC View 32&quot; 4K</strong><br><span class="chu-mo">ABO-DEMO-90203</span></td>
+                <td>Màn hình và giá đỡ</td>
+                <td>8.990.000 ₫</td>
+                <td><span class="nhan-trang-thai">Còn hàng</span></td>
+                <td><a class="nut nut-vien nut-nho" href="them-sua-san-pham.html?id=90203">Sửa</a></td>
+              </tr>
+              <tr>
+                <td><img class="anh-bang" src="../images/products/90204.svg" alt=""></td>
+                <td><strong>ABOPC UltraWide 34&quot;</strong><br><span class="chu-mo">ABO-DEMO-90204</span></td>
+                <td>Màn hình và giá đỡ</td>
+                <td>11.990.000 ₫</td>
+                <td><span class="nhan-trang-thai">Còn hàng</span></td>
+                <td><a class="nut nut-vien nut-nho" href="them-sua-san-pham.html?id=90204">Sửa</a></td>
+              </tr>
+              <tr>
+                <td><img class="anh-bang" src="../images/products/90301.svg" alt=""></td>
+                <td><strong>ABOPC Giá đỡ đơn</strong><br><span class="chu-mo">ABO-DEMO-90301</span></td>
+                <td>Màn hình và giá đỡ</td>
+                <td>1.290.000 ₫</td>
+                <td><span class="nhan-trang-thai">Còn hàng</span></td>
+                <td><a class="nut nut-vien nut-nho" href="them-sua-san-pham.html?id=90301">Sửa</a></td>
+              </tr>
+              <tr>
+                <td><img class="anh-bang" src="../images/products/90302.svg" alt=""></td>
+                <td><strong>ABOPC Giá đỡ đôi</strong><br><span class="chu-mo">ABO-DEMO-90302</span></td>
+                <td>Màn hình và giá đỡ</td>
+                <td>2.190.000 ₫</td>
+                <td><span class="nhan-trang-thai">Còn hàng</span></td>
+                <td><a class="nut nut-vien nut-nho" href="them-sua-san-pham.html?id=90302">Sửa</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- JavaScript (viết với sự hỗ trợ của AI) -->
+  <script src="../js/du-lieu-san-pham.js"></script>
+  <script src="../js/chung.js"></script>
+  <script src="../js/quan-tri.js"></script>
+</body>
+</html>

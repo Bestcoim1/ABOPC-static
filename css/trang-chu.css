@@ -1,0 +1,921 @@
+/*
+  =====================================================================
+  CSS RIÊNG CỦA TRANG CHỦ (index.html)
+  =====================================================================
+  Nội dung:
+    1. Banner (banner trượt + 5 banner nhỏ)
+    2. Dải thông tin hỗ trợ
+    3. Tiêu đề mỗi khu vực
+    4. Danh mục
+    5. Sản phẩm nổi bật (thẻ sản phẩm nằm ở chung.css)
+    6. Ba công cụ
+    7. Chọn theo nhu cầu
+    8. Khuyến mãi
+    9. Thương hiệu
+   10. Responsive
+
+  KỸ THUẬT:
+    - Ảnh nền banner: thẻ <img> đặt position: absolute phủ kín khung,
+      object-fit: cover để ảnh lấp đầy mà không bị méo.
+    - Lớp phủ (.lop-phu): một div màu tối trong suốt nằm giữa ảnh và chữ,
+      giúp chữ trắng dễ đọc. Thứ tự lớp dùng z-index: ảnh 0 < lớp phủ 1 < chữ 2.
+    - Grid chia cột: banner 2 phần + 1 phần, danh mục 8 cột, thương hiệu 5 cột.
+*/
+
+/* ============ 1. BANNER ============ */
+
+.khu-banner {
+  padding-top: 20px;
+  padding-bottom: 28px;
+}
+
+/* Hàng trên: banner trượt rộng 2 phần, cột phải rộng 1 phần */
+.banner-tren {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 12px;
+  height: 436px;
+}
+
+/* Cột phải: 2 banner chồng lên nhau */
+.cot-phai {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 12px;
+}
+
+/* Hàng dưới: 3 banner bằng nhau */
+.banner-duoi {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+/* Khung chung của mọi banner */
+.banner {
+  position: relative;      /* làm mốc cho ảnh nền và lớp phủ */
+  display: flex;
+  align-items: center;
+  overflow: hidden;        /* cắt phần ảnh thừa ra ngoài góc bo */
+  color: #fff8ec;
+  background-color: #111d24;
+  border-radius: 0;
+}
+
+.banner-anh {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  object-fit: cover;
+  object-position: right center;
+}
+
+.lop-phu {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  /* tối ở bên trái (chỗ có chữ), trong dần sang bên phải */
+  background: linear-gradient(90deg, rgba(23, 20, 17, 0.96), rgba(23, 20, 17, 0.79) 48%, rgba(23, 20, 17, 0.13));
+}
+
+.banner-chu {
+  position: relative;
+  z-index: 2;              /* chữ nằm trên cùng */
+  padding: 20px;
+}
+
+.banner-nho {
+  margin-bottom: 12px;
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 1px;
+}
+
+.banner h2,
+.slide-chinh h2 {
+  font-size: 24px;
+  font-weight: 850;
+  line-height: 1.12;
+  letter-spacing: -0.8px;
+}
+
+.banner-link {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 12px;
+  font-weight: 650;
+}
+.banner:hover .banner-link {
+  text-decoration: underline;
+}
+
+/* Màu chữ nhấn của từng banner */
+.chu-vang       { color: #ffdb92; }
+.chu-xanh       { color: #d7eee9; }
+.chu-xanh-duong { color: #a3d4ff; }
+.chu-xanh-la    { color: #bbec8b; }
+.chu-xanh-ngoc  { color: #95e6ec; }
+
+/* Banner sản phẩm hàng dưới */
+.banner-sp {
+  height: 240px;
+}
+.banner-sp .lop-phu {
+  background: linear-gradient(90deg, rgba(6, 16, 25, 0.9), rgba(6, 16, 25, 0.8) 55%, rgba(6, 16, 25, 0.13) 82%, rgba(6, 16, 25, 0));
+}
+.banner-sp .banner-nho {
+  margin-bottom: 16px;
+}
+.banner-model {
+  max-width: 152px;
+  margin-top: 12px;
+  font-size: 11px;
+}
+.banner-nut-vien {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 650;
+  background-color: rgba(6, 16, 25, 0.5);
+  border: 1px solid rgba(255, 248, 236, 0.4);
+  border-radius: 3px;
+}
+.banner-sp:hover .banner-nut-vien {
+  color: #281b18;
+  background-color: #fff8ec;
+}
+
+/* ----- Banner trượt ----- */
+.banner-truot {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: #111d24;
+  border: 1px solid #e8e3e0;
+  border-radius: 0;
+}
+
+.khung-slide {
+  position: relative;
+  flex: 1;                 /* chiếm hết chiều cao còn lại phía trên thanh chọn */
+}
+
+/* Mỗi slide phủ kín khung. Mặc định ẩn, chỉ slide có class "hien" mới hiện.
+   JavaScript chuyển class "hien" sang slide khác khi bấm nút. */
+.slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+}
+.slide.hien {
+  display: flex;
+}
+
+/* Slide 1: banner Build PC */
+.slide-chinh {
+  align-items: center;
+  overflow: hidden;
+  color: #fff8ec;
+  background-color: #480609;
+}
+.slide-chinh .banner-anh {
+  object-position: center;
+}
+.slide-chinh .lop-phu {
+  background: linear-gradient(90deg, rgba(72, 6, 9, 0.5), rgba(72, 6, 9, 0) 65%);
+}
+.slide-chinh .banner-chu {
+  padding: 32px;
+}
+.slide-chinh h2 {
+  font-size: 48px;
+}
+.slide-chinh h2 span {
+  color: #ffdb92;
+}
+.banner-mo-ta {
+  margin-top: 16px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.banner-nut {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 16px;
+  font-size: 13px;
+  font-weight: 750;
+  color: #480609;
+  background-color: #fff8ec;
+  border-radius: 3px;
+}
+.slide-chinh:hover .banner-nut {
+  background-color: #ffdb92;
+}
+.banner-ghi-chu {
+  position: absolute;
+  left: 32px;
+  bottom: 16px;
+  z-index: 2;
+  padding: 4px 8px;
+  font-size: 10px;
+  background-color: #480609;
+  border-radius: 0;
+}
+
+/* Slide 2–5: ảnh sản phẩm + một dòng chữ bên dưới */
+.slide-anh {
+  flex-direction: column;
+  justify-content: center;
+  color: #fff8ec;
+  background-color: #05090e;
+}
+.slide-anh img {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  /* "cover": ảnh phủ kín khung như slide 1, không còn dải đen hai bên.
+     Phần bị cắt chỉ là mép trên/dưới (nền), chữ và sản phẩm nằm giữa ảnh nên vẫn đủ. */
+  object-fit: cover;
+  object-position: center;
+}
+/* Ảnh RTX 4080 rất dài: khi khung hẹp lại thì giữ phía bên trái (chỗ có chữ) */
+.slide-anh img.anh-giu-trai {
+  object-position: left center;
+}
+.slide-chu {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.slide-chu span {
+  flex-shrink: 0;
+  white-space: nowrap;     /* "Xem sản phẩm →" luôn nằm trên một dòng */
+  color: #ffdb92;
+}
+
+/* Nút mũi tên trái / phải (nằm ở hai đầu thanh chọn) */
+.mui-ten {
+  position: absolute;
+  bottom: -52px;
+  z-index: 3;
+  width: 44px;
+  height: 44px;
+  padding: 12px;
+  background-color: #111d24;
+  border: 1px solid rgba(255, 248, 236, 0.4);
+  border-radius: 4px;
+}
+.mui-ten:hover {
+  background-color: #b52020;
+}
+.mui-ten-trai {
+  left: 8px;
+}
+.mui-ten-phai {
+  right: 8px;
+}
+
+/* Thanh 5 nút chọn slide */
+.thanh-chon {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+  gap: 4px;
+  padding: 8px 60px;
+  background-color: #fff8ec;
+}
+.nut-chon {
+  min-height: 44px;
+  padding: 4px;
+  font-size: 10px;
+  font-weight: 650;
+  line-height: 1.5;
+  color: #281b18;
+  background: none;
+  border: none;
+  border-radius: 3px;
+}
+.nut-chon:hover {
+  text-decoration: underline;
+}
+.nut-chon.dang-chon {
+  color: #ffffff;
+  background-color: #c92525;
+  border-bottom: 3px solid #480609;
+}
+
+
+/* ============ 2. DẢI THÔNG TIN HỖ TRỢ ============ */
+
+.dai-ho-tro {
+  margin-bottom: 24px;
+  padding: 12px 0;
+  background-color: #f7f0e7;
+}
+.dai-ho-tro-ghi-chu {
+  margin-bottom: 8px;
+  font-size: 12px;
+  color: #625f5e;
+}
+.dai-ho-tro-luoi {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 16px;
+}
+.hop-ho-tro {
+  display: flex;
+  align-items: center;
+}
+.hop-ho-tro .icon {
+  width: 20px;
+  height: 20px;
+  margin-right: 12px;
+}
+.hop-ho-tro h2 {
+  font-size: 14px;
+  font-weight: 600;
+}
+.hop-ho-tro p {
+  margin-top: 3px;
+  font-size: 12px;
+  color: #625f5e;
+}
+
+
+/* ============ 3. TIÊU ĐỀ MỖI KHU VỰC ============ */
+
+.khu-vuc {
+  padding: 24px 0 32px;
+}
+.nen-be {
+  background-color: #f7f0e7;
+  border-top: 1px solid #e8e3e0;
+  border-bottom: 1px solid #e8e3e0;
+}
+.tieu-de-khu {
+  display: flex;
+  justify-content: space-between;   /* tiêu đề bên trái, "Xem tất cả" bên phải */
+  align-items: flex-end;
+  margin-bottom: 18px;
+}
+.tieu-de-khu h2 {
+  font-size: 30px;
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: -0.9px;
+  border-left: 6px solid #c92525; /* vạch đỏ trước tiêu đề */
+  padding-left: 12px;
+}
+.tieu-de-khu p {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #625f5e;
+}
+.ghi-chu-nho {
+  display: block;
+  margin-top: 8px;
+  font-size: 11px;
+  color: #625f5e;
+}
+
+
+/* ============ 4. DANH MỤC ============ */
+
+.luoi-danh-muc {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);   /* 8 cột bằng nhau */
+  gap: 10px;
+}
+.danh-muc {
+  padding: 10px 8px;
+  text-align: center;
+  background-color: #ffffff;
+  border: 1px solid #3a2f2b;
+  border-radius: 0;
+}
+.danh-muc:hover {
+  background-color: #fcece6;
+  border-color: #1c1512;
+  box-shadow: 5px 5px 0 #c92525; /* bóng đặc lệch 5px, không mờ */
+}
+.danh-muc-anh {
+  width: 96px;
+  max-width: 100%;
+  height: 72px;
+  margin: 0 auto 8px;
+  padding: 4px;
+}
+.danh-muc-anh img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.danh-muc h3 {
+  font-size: 13px;
+  font-weight: 600;
+}
+.danh-muc span {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  color: #625f5e;
+}
+
+
+/* ============ 5. SẢN PHẨM NỔI BẬT ============ */
+
+.thanh-loc {
+  display: flex;
+  overflow-x: auto;        /* nhiều nút thì cuộn ngang */
+}
+.nut-loc {
+  flex-shrink: 0;
+  margin-right: 6px;
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #625f5e;
+  border: 1px solid transparent;
+  border-radius: 4px;
+}
+.nut-loc:hover {
+  color: #1c1512;
+  background-color: #ffffff;
+}
+.nut-loc.dang-chon {
+  color: #b52020;
+  background-color: #ffffff;
+  border-color: #b52020;
+}
+.so-ket-qua {
+  margin: 16px 0 20px;
+  font-size: 12px;
+  color: #625f5e;
+}
+/* Trang chủ: thẻ gọn hơn trang danh sách (ảnh thấp hơn, ẩn loại và mã sản phẩm) */
+.nen-be .sanpham-loai,
+.nen-be .ma-sp {
+  display: none;
+}
+.nen-be .sanpham-anh {
+  height: 160px;
+}
+.nen-be .sanpham-anh img {
+  padding: 24px 24px 12px;
+}
+.nen-be .sanpham-chu {
+  padding: 12px 12px 14px;
+}
+
+
+/* ============ 6. BA CÔNG CỤ ============ */
+
+.khu-cong-cu {
+  padding: 40px 0;
+  border-bottom: 1px solid #e8e3e0;
+}
+.luoi-cong-cu {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 1fr;
+  gap: 16px;
+}
+.cong-cu {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: #ffffff;
+  border: 1px solid #3a2f2b;
+  border-radius: 0;
+}
+.cong-cu:hover {
+  border-color: #1c1512;
+  box-shadow: 5px 5px 0 #c92525; /* bóng đặc lệch 5px, không mờ */
+}
+.cong-cu-dau {
+  background-color: #fdf3ea;
+}
+.cong-cu-anh {
+  height: 180px;
+  padding: 12px;
+  background-color: #f7f0e7;
+  border-bottom: 1px solid #e8e3e0;
+}
+.cong-cu-anh img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.cong-cu-chu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1;
+  padding: 20px;
+}
+.cong-cu-chu .icon {
+  margin-left: 12px;
+}
+.cong-cu h3 {
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: -0.5px;
+}
+.cong-cu p {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.75;
+  color: #625f5e;
+}
+
+
+/* ============ 7. CHỌN THEO NHU CẦU ============ */
+
+.nhu-cau {
+  padding-top: 12px;
+  padding-bottom: 32px;
+}
+.nhu-cau h2 {
+  margin-bottom: 12px;
+  font-size: 18px;
+  font-weight: 650;
+}
+.nhu-cau-hang {
+  display: flex;
+}
+.nhu-cau-hang a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex: 1;
+  min-height: 64px;
+  margin-right: 32px;
+  font-size: 14px;
+  font-weight: 600;
+  border-bottom: 1px solid #e8e3e0;
+}
+.nhu-cau-hang a:last-child {
+  margin-right: 0;
+}
+.nhu-cau-hang a:hover {
+  color: #b52020;
+}
+.nhu-cau-hang span {
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+  color: #6d625b;
+}
+
+
+/* ============ 8. KHUYẾN MÃI ============ */
+
+.hop-khuyen-mai {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 40px 48px;
+  background-color: #fcece6;
+  border: 1px solid #3a2f2b;
+  border-radius: 0;
+}
+.hop-khuyen-mai-chu {
+  flex: 1;
+  margin-right: 32px;
+}
+.chu-nho-icon {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #b52020;
+}
+.chu-nho-icon .icon {
+  margin-right: 8px;
+}
+.hop-khuyen-mai h2 {
+  font-size: 38px;
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -1px;
+}
+.hop-khuyen-mai h2 span {
+  color: #b52020;
+}
+.hop-khuyen-mai-chu p {
+  margin-top: 16px;
+  font-size: 14px;
+  color: #625f5e;
+}
+.hop-khuyen-mai-chu .thoi-han {
+  margin-bottom: 16px;
+  font-size: 12px;
+}
+.danh-sach-giam {
+  flex: 1;
+}
+.sp-giam {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+  padding: 12px;
+  background-color: #ffffff;
+  border: 1px solid #3a2f2b;
+  border-radius: 0;
+}
+.sp-giam:last-child {
+  margin-bottom: 0;
+}
+.sp-giam:hover {
+  border-color: #1c1512;
+  box-shadow: 5px 5px 0 #c92525; /* bóng đặc lệch 5px, không mờ */
+}
+.sp-giam-anh {
+  width: 64px;
+  height: 64px;
+  margin-right: 12px;
+  padding: 4px;
+  object-fit: contain;
+  background-color: #faf8f4;
+  border-radius: 0;
+}
+.sp-giam-chu {
+  flex: 1;
+}
+.sp-giam h3 {
+  font-size: 13px;
+  font-weight: 600;
+}
+.sp-giam p {
+  margin-top: 4px;
+  font-size: 12px;
+}
+.sp-giam strong {
+  margin-right: 12px;
+  color: #b52020;
+}
+.sp-giam del {
+  font-size: 11px;
+  color: #625f5e;
+}
+
+
+/* ============ 9. THƯƠNG HIỆU ============ */
+
+.luoi-hang {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  column-gap: 32px;
+}
+.hang {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+  font-size: 14px;
+  font-weight: 600;
+  border-bottom: 1px solid #e8e3e0;
+}
+.hang:hover {
+  color: #b52020;
+}
+
+
+/* ============ 10. RESPONSIVE ============ */
+
+/* Dưới 1280px: sản phẩm nổi bật còn 2 cột (4 thẻ = 2 hàng) */
+@media (max-width: 1279px) {
+  .khu-vuc .luoi-sanpham {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Máy tính bảng (dưới 1024px) */
+@media (max-width: 1023px) {
+  .banner-tren {
+    grid-template-columns: 1fr;   /* banner trượt chiếm hết chiều ngang */
+    height: auto;
+  }
+  .banner-truot {
+    height: 460px;
+  }
+  .cot-phai {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+  }
+  .banner-ngang {
+    height: 196px;
+  }
+  .banner-duoi {
+    grid-template-columns: 1fr 1fr;
+  }
+  .banner-duoi .banner:last-child {
+    grid-column: 1 / 3;
+  }
+  .luoi-danh-muc {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .luoi-cong-cu {
+    grid-template-columns: 1fr;
+  }
+  .cong-cu {
+    flex-direction: row;
+  }
+  .cong-cu-anh {
+    width: 192px;
+    height: 136px;
+    border-bottom: none;
+    border-right: 1px solid #e8e3e0;
+  }
+}
+
+/* Điện thoại (dưới 768px) */
+@media (max-width: 767px) {
+  .dai-ho-tro-luoi {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .hop-ho-tro h2 {
+    font-size: 12px;
+  }
+  .hop-ho-tro p {
+    display: none;
+  }
+  .tieu-de-khu {
+    align-items: flex-start;
+    margin-bottom: 24px;
+  }
+  .tieu-de-khu h2 {
+    font-size: 22px;
+  }
+  .tieu-de-khu p {
+    display: none;
+  }
+  .danh-muc {
+    padding: 8px 2px;
+  }
+  .danh-muc-anh {
+    width: 48px;
+    height: 40px;
+    margin-bottom: 4px;
+  }
+  .danh-muc h3 {
+    font-size: 12px;
+  }
+  .danh-muc span {
+    display: none;
+  }
+  .cong-cu {
+    padding: 12px;
+  }
+  .cong-cu-anh {
+    width: 88px;
+    height: 76px;
+    margin-right: 12px;
+    padding: 3px;
+    border: 1px solid #3a2f2b;
+    border-radius: 0;
+  }
+  .cong-cu-chu {
+    padding: 0;
+  }
+  .cong-cu-chu .icon {
+    display: none;
+  }
+  .cong-cu h3 {
+    font-size: 16px;
+  }
+  .cong-cu p {
+    margin-top: 4px;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .nhu-cau-hang {
+    display: block;
+  }
+  .nhu-cau-hang a {
+    margin-right: 0;
+  }
+  .hop-khuyen-mai {
+    display: block;
+    padding: 28px 24px;
+  }
+  .hop-khuyen-mai-chu {
+    margin-right: 0;
+    margin-bottom: 24px;
+  }
+  .hop-khuyen-mai h2 {
+    font-size: 28px;
+  }
+  .luoi-hang {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 28px;
+  }
+}
+
+/* Điện thoại nhỏ (dưới 640px) */
+@media (max-width: 639px) {
+  .khu-vuc .luoi-sanpham {
+    grid-template-columns: 1fr 1fr;
+  }
+  /* Banner trượt: thanh chọn lên trên, mũi tên nằm giữa */
+  .banner-truot {
+    height: auto;
+  }
+  .khung-slide {
+    flex: none;
+    height: 380px;
+    order: 2;
+  }
+  /* Thanh chọn slide: thành một hàng vuốt ngang, chữ 11px cho dễ đọc */
+  .thanh-chon {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    padding: 6px 6px 56px;
+  }
+  .nut-chon {
+    flex-shrink: 0;
+    width: 92px;
+    font-size: 11px;
+  }
+  .mui-ten {
+    top: -50px;
+    bottom: auto;
+  }
+  .slide-chinh {
+    align-items: flex-start;   /* chữ nằm trên, ảnh nằm dưới */
+  }
+  .slide-chinh .banner-anh {
+    top: auto;
+    bottom: 0;
+    height: 64%;
+    object-position: right bottom;
+  }
+  .slide-chinh .lop-phu {
+    background: linear-gradient(180deg, #480609 25%, rgba(72, 6, 9, 0) 70%);
+  }
+  .slide-chinh h2 {
+    font-size: 34px;
+  }
+  .slide-chinh .banner-chu {
+    padding: 28px 24px;
+  }
+  /* Slide ảnh sản phẩm trên điện thoại: ảnh giữ đúng tỉ lệ ở trên cùng,
+     bên dưới là tên sản phẩm + nút, không còn khoảng đen trống phía trên ảnh */
+  .slide-anh {
+    justify-content: flex-start;
+  }
+  .slide-anh img {
+    flex: none;
+    aspect-ratio: 16 / 9;    /* cả 4 ảnh cùng một khổ, ảnh RTX 4080 không bị nhỏ xíu */
+    object-fit: cover;
+  }
+  .slide-chu {
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 24px;
+    font-size: 17px;
+    font-weight: 750;
+    line-height: 1.3;
+  }
+  .slide-chu span {
+    padding: 11px 16px;
+    font-size: 13px;
+    color: #281b18;
+    background-color: #fff8ec;
+    border-radius: 3px;
+  }
+  /* Các banner nhỏ: xếp thành hàng ngang, vuốt để xem */
+  .cot-phai,
+  .banner-duoi {
+    display: flex;
+    overflow-x: auto;
+  }
+  .cot-phai .banner,
+  .banner-duoi .banner {
+    flex-shrink: 0;
+    width: 82%;
+    height: 188px;
+    margin-right: 12px;
+  }
+  .banner h2 {
+    font-size: 21px;
+  }
+}

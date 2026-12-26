@@ -1,0 +1,449 @@
+/* Giỏ hàng và thanh toán */
+
+/* ================= GIỎ HÀNG + THANH TOÁN ================= */
+
+.gio-hai-cot {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 32px;
+  align-items: start;
+  margin-top: 28px;
+}
+
+/* Một dòng sản phẩm trong giỏ: ảnh | tên, giá | số lượng | thành tiền | nút xoá */
+.dong-gio {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+  padding: 16px;
+  background-color: #ffffff;
+  border: 1px solid #3a2f2b;
+  border-radius: 0;
+}
+.dong-gio-anh {
+  width: 80px;
+  height: 80px;
+  margin-right: 16px;
+  padding: 6px;
+  object-fit: contain;
+  background-color: #faf8f4;
+  border-radius: 4px;
+}
+.dong-gio-chu {
+  flex: 1;
+}
+.dong-gio-loai {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #b91c1c;
+}
+.dong-gio-ten {
+  font-size: 15px;
+  font-weight: 600;
+}
+.dong-gio-ten:hover {
+  color: #c92525;
+}
+.dong-gio-gia {
+  margin-top: 4px;
+  font-size: 13px;
+  color: #6d625b;
+}
+.dong-gio-thanh-tien {
+  width: 130px;
+  font-weight: 700;
+  text-align: right;
+}
+.nut-xoa {
+  flex-shrink: 0;
+  min-width: 40px;
+  height: 40px;
+  margin-left: 12px;
+  padding: 4px;
+  font-size: 13px;
+  color: #b52020;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 4px;
+}
+.nut-xoa:hover {
+  border-color: #b52020;
+}
+
+/* Dòng giỏ hàng bị lỗi (hết hàng / vượt kho): viền đỏ, ảnh mờ */
+.dong-gio-loi {
+  border-color: #f1c0c0;
+  background-color: #fffafa;
+}
+.dong-gio-loi .dong-gio-anh {
+  opacity: 0.5;
+}
+/* Chữ báo lỗi dưới tên sản phẩm */
+.dong-gio-bao {
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #b52020;
+}
+.dong-gio-bao.bao-vang {
+  color: #8a5a00;
+}
+/* Nút chữ "Giảm về 2" nằm trong dòng báo lỗi */
+.nut-giam-ve {
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: #c92525;
+  border: none;
+  border-radius: 3px;
+}
+.nut-giam-ve:hover {
+  background-color: #ad1d1d;
+}
+/* Nút + / − bị khoá khi sản phẩm hết hàng */
+.chon-so-luong button:disabled,
+.chon-so-luong input:disabled {
+  color: #b8afa9;
+  cursor: not-allowed;
+}
+/* Chữ đỏ nhỏ dưới nút "Chưa thể thanh toán" */
+.bao-loi-hop {
+  margin-top: 8px;
+  font-size: 12px;
+  text-align: center;
+  color: #b52020;
+}
+
+/* Ô chọn số lượng (dùng chung với trang chi tiết) */
+.chon-so-luong {
+  display: flex;
+  margin-left: 16px;
+  border: 1px solid #e8e3e0;
+  border-radius: 4px;
+}
+.chon-so-luong button {
+  width: 36px;
+  height: 36px;
+  font-size: 16px;
+  background: none;
+  border: none;
+}
+.chon-so-luong button:hover {
+  background-color: #fdf3ea;
+}
+.chon-so-luong input {
+  width: 40px;
+  font-weight: 600;
+  text-align: center;
+  background: none;
+  border: none;
+}
+
+/* Hộp tổng tiền */
+.hop-tong {
+  position: sticky;
+  top: 125px;              /* dính cách mép trên 125px khi cuộn */
+  padding: 24px;
+  background-color: #ffffff;
+  border: 1px solid #3a2f2b;
+  border-radius: 0;
+}
+.hop-tong h2 {
+  margin-bottom: 16px;
+  font-size: 18px;
+  font-weight: 700;
+}
+.dong-tien {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+.dong-tien span:first-child {
+  color: #6d625b;
+}
+.dong-tong {
+  margin-top: 12px;
+  padding-top: 12px;
+  font-size: 18px;
+  font-weight: 700;
+  border-top: 1px solid #e8e3e0;
+}
+.dong-tong span:first-child {
+  color: #1c1512;
+}
+.ghi-chu-nho-hop {
+  margin-bottom: 12px;
+  font-size: 12px;
+  color: #6d625b;
+}
+/* Thanh tiến độ miễn phí giao hàng (trang giỏ hàng) */
+.mien-phi-giao {
+  margin-bottom: 12px;
+}
+.mien-phi-giao .ghi-chu-nho-hop {
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #1c1512;
+}
+.thanh-tien-do {
+  height: 8px;
+  background-color: #f5f1ec;
+  border: 1px solid #3a2f2b;
+}
+.thanh-tien-do-chay {
+  width: 0;
+  height: 100%;
+  background-color: #c92525;   /* chưa đủ: đỏ */
+}
+.thanh-tien-do-chay.du {
+  background-color: #2f7d4a;   /* đã đủ mức miễn phí: xanh */
+}
+
+/* Hộp xác nhận xoá cả giỏ (thẻ <dialog>) */
+.hop-xac-nhan {
+  width: 400px;
+  max-width: 92%;
+  margin: auto;
+  padding: 24px;
+  color: #1c1512;
+  background-color: #ffffff;
+  border: 1px solid #3a2f2b;
+  border-radius: 4px;
+}
+.hop-xac-nhan::backdrop {
+  background-color: rgba(28, 21, 18, 0.5);   /* nền tối phía sau hộp */
+}
+.hop-xac-nhan h2 {
+  margin-bottom: 8px;
+  font-size: 18px;
+}
+.hop-xac-nhan p {
+  margin-bottom: 20px;
+  font-size: 14px;
+  color: #6d625b;
+}
+.hop-xac-nhan-nut {
+  display: flex;
+  justify-content: flex-end;
+}
+.hop-xac-nhan-nut .nut {
+  margin-left: 8px;
+}
+
+.nut-chu {
+  display: block;
+  width: 100%;
+  margin-top: 16px;
+  font-size: 13px;
+  text-align: center;
+  color: #6d625b;
+  background: none;
+  border: none;
+}
+.nut-chu:hover {
+  color: #b52020;
+  text-decoration: underline;
+}
+
+/* Tóm tắt trong trang thanh toán */
+.tom-tat-don {
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e8e3e0;
+}
+.mon-tom-tat {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+.mon-tom-tat span:first-child {
+  margin-right: 12px;
+}
+
+/* Form thanh toán */
+.form-thanh-toan fieldset {
+  margin-bottom: 20px;
+  padding: 24px;
+  background-color: #ffffff;
+  border: 1px solid #3a2f2b;
+  border-radius: 0;
+}
+.form-thanh-toan legend {
+  padding: 0 8px;
+  font-size: 16px;
+  font-weight: 700;
+}
+.hai-o-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.o-nhieu-dong {
+  height: auto;
+  padding: 10px 12px;
+}
+
+.lua-chon {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 12px;
+  padding: 14px;
+  font-size: 14px;
+  color: #6d625b;
+  border: 1px solid #e8e3e0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.lua-chon:hover {
+  border-color: #b52020;
+}
+.lua-chon input {
+  margin: 4px 12px 0 0;
+  accent-color: #c92525;
+}
+.lua-chon strong {
+  color: #1c1512;
+}
+.nut-dat {
+  min-height: 52px;
+  font-size: 16px;
+}
+.hop-canh-bao {
+  margin-top: 20px;
+  padding: 14px 16px;
+  font-size: 14px;
+  color: #805300;
+  background-color: #fff6e0;
+  border: 1px solid #f0d9a6;
+  border-radius: 4px;
+}
+.hop-canh-bao a {
+  font-weight: 600;
+  text-decoration: underline;
+}
+.hop-thanh-cong {
+  max-width: 520px;
+  margin: 40px auto 0;
+  padding: 40px 24px;
+  text-align: center;
+  background-color: #ffffff;
+  border: 1px solid #3a2f2b;
+  border-radius: 0;
+}
+.hop-thanh-cong h2 {
+  margin-bottom: 12px;
+  font-size: 24px;
+  font-weight: 700;
+}
+.hop-thanh-cong p {
+  margin-bottom: 8px;
+  color: #6d625b;
+}
+.hop-thanh-cong strong {
+  color: #b52020;
+}
+.hop-thanh-cong .nut {
+  margin: 16px 4px 0;
+}
+
+/* Khung "Điều gì xảy ra tiếp theo?" trong hộp đặt hàng thành công.
+   Chữ căn trái cho dễ đọc danh sách; vạch đỏ bên trái đánh dấu bước hiện tại. */
+.buoc-tiep-theo {
+  margin-top: 20px;
+  padding: 16px;
+  text-align: left;
+  background-color: #fffbf5;
+  border: 1px solid #e8e3e0;
+}
+.buoc-tiep-theo h3 {
+  margin-bottom: 10px;
+  font-size: 15px;
+  font-weight: 700;
+}
+.buoc-tiep-theo ol {
+  margin: 0 0 10px;
+  padding-left: 0;
+  list-style: none;
+}
+.buoc-tiep-theo li {
+  margin-bottom: 6px;
+  padding-left: 12px;
+  font-size: 14px;
+  color: #6d625b;
+  border-left: 3px solid #e8e3e0;
+}
+.buoc-tiep-theo li strong {
+  color: #1c1512;
+}
+.buoc-tiep-theo li.dang-o {
+  border-left-color: #c92525;
+}
+.buoc-tiep-theo li.dang-o strong {
+  color: #b52020;
+}
+.buoc-tiep-theo p {
+  margin-bottom: 0;
+  font-size: 13px;
+}
+.buoc-tiep-theo a {
+  color: #b52020;
+  text-decoration: underline;
+}
+
+/* Dòng báo "Đã điền sẵn thông tin giao hàng lần trước" (trang thanh toán) */
+.da-dien-san {
+  margin-bottom: 16px;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: #1c1512;
+  background-color: #f7f0e7;
+  border-left: 4px solid #3a2f2b;
+}
+.da-dien-san button {
+  margin-left: 6px;
+  padding: 0;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: #b52020;
+  text-decoration: underline;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+@media (max-width: 1023px) {
+  .gio-hai-cot {
+    grid-template-columns: 1fr;
+  }
+  .hop-tong {
+    position: static;
+  }
+}
+
+@media (max-width: 639px) {
+  .dong-gio {
+    flex-wrap: wrap;
+  }
+  .dong-gio-chu {
+    width: calc(100% - 96px);
+    flex: none;
+  }
+  .chon-so-luong {
+    margin: 12px 0 0 96px;
+  }
+  .dong-gio-thanh-tien {
+    width: auto;
+    margin: 12px 0 0 auto;
+  }
+  .hai-o-form {
+    grid-template-columns: 1fr;
+  }
+  .form-thanh-toan fieldset {
+    padding: 20px;
+  }
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+  <!-- Ảnh thay thế: hiện khi ảnh sản phẩm không tải được (xem js/chung.js, mục 11) -->
+  <rect width="400" height="300" fill="#f3f0ec"/>
+  <g transform="translate(176 104) scale(2)" fill="none" stroke="#a89e97" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="2" x2="22" y1="2" y2="22"/><path d="M10.41 10.41a2 2 0 1 1-2.83-2.83"/><line x1="13.5" x2="6" y1="13.5" y2="21"/><line x1="18" x2="21" y1="12" y2="15"/><path d="M3.59 3.59A1.99 1.99 0 0 0 3 5v14a2 2 0 0 0 2 2h14c.55 0 1.05-.22 1.41-.59"/><path d="M21 15V5a2 2 0 0 0-2-2H9"/>
+  </g>
+  <text x="200" y="200" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#8a7f78">Không tải được ảnh</text>
+</svg>

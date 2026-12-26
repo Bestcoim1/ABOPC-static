@@ -1,0 +1,186 @@
+/* Đăng nhập, tạo tài khoản và form khôi phục mật khẩu */
+
+.khung-dang-nhap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  max-width: 1000px;
+  margin: 20px auto 40px;
+  overflow: hidden;
+  background-color: #ffffff;
+  border: 1px solid #3a2f2b;
+  border-radius: 0;
+}
+.cot-chao {
+  padding: 64px 48px;
+  background-color: #fbf3ec;
+}
+.cot-chao h1 {
+  margin-bottom: 16px;
+  font-size: 30px;
+  font-weight: 700;
+}
+.cot-chao p {
+  margin-bottom: 24px;
+  font-size: 14px;
+  color: #6d625b;
+}
+.cot-chao li {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+.cot-form {
+  padding: 40px 48px;
+}
+.hai-tab {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-bottom: 28px;
+  padding: 4px;
+  background-color: #f7f0e7;
+  border-radius: 4px;
+}
+.tab {
+  height: 40px;
+  font-weight: 600;
+  background: none;
+  border: none;
+  border-radius: 3px;
+}
+.tab.dang-chon {
+  color: #ffffff;
+  background-color: #c92525;
+}
+.form-tai-khoan h2 {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.dong-ghi-nho {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+.dong-ghi-nho input {
+  margin-right: 6px;
+  accent-color: #c92525;
+}
+.chu-do {
+  font-weight: 600;
+  color: #b52020;
+}
+.chu-do:hover {
+  text-decoration: underline;
+}
+.thong-diep {
+  margin-top: 12px;
+  font-size: 14px;
+  color: #17663a;
+}
+/* ----- Báo lỗi đăng nhập / đăng ký (thêm ngày 15/12) ----- */
+
+/* Dòng gợi ý xám dưới ô nhập: "Ít nhất 8 ký tự, có cả chữ và số." */
+.goi-y-o {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #6d625b;
+}
+/* Dòng nhắc tài khoản thử, dưới nút Đăng nhập */
+.goi-y-demo {
+  margin-top: 12px;
+  padding: 8px 12px;
+  font-size: 12px;
+  text-align: center;
+  color: #6d625b;
+  background-color: #faf8f4;
+  border: 1px dashed #e8e3e0;
+  border-radius: 0;
+}
+
+/* Thanh độ mạnh mật khẩu: 3 vạch xám nằm ngang (Grid 3 cột) */
+.do-manh {
+  margin-top: 8px;
+}
+.vach-do-manh {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 4px;
+}
+.vach-do-manh span {
+  height: 4px;
+  background-color: #e8e3e0;
+}
+.chu-do-manh {
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #6d625b;
+}
+/* Yếu: 1 vạch đỏ. Trung bình: 2 vạch cam. Mạnh: 3 vạch xanh */
+.muc-yeu .vach-do-manh span:nth-child(1) {
+  background-color: #c92525;
+}
+.muc-yeu .chu-do-manh {
+  color: #b52020;
+}
+.muc-vua .vach-do-manh span:nth-child(1),
+.muc-vua .vach-do-manh span:nth-child(2) {
+  background-color: #d97706;
+}
+.muc-vua .chu-do-manh {
+  color: #b45309;
+}
+.muc-manh .vach-do-manh span {
+  background-color: #17663a;
+}
+.muc-manh .chu-do-manh {
+  color: #17663a;
+}
+
+/* Nút chữ đỏ nằm trong dòng báo lỗi: "Đăng nhập bằng email này" */
+.nut-chu-do {
+  padding: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: #b52020;
+  text-decoration: underline;
+  background: none;
+  border: none;
+}
+.bao-loi .chu-do {
+  text-decoration: underline;
+}
+.form-tai-khoan .canh-bao {
+  margin-bottom: 16px;
+}
+
+.khach {
+  margin-top: 28px;
+  padding-top: 20px;
+  font-size: 13px;
+  text-align: center;
+  border-top: 1px solid #e8e3e0;
+}
+.khach p {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #6d625b;
+}
+
+@media (max-width: 1023px) {
+  .khung-dang-nhap {
+    grid-template-columns: 1fr;
+  }
+  .cot-chao {
+    padding: 32px;
+  }
+}
+
+@media (max-width: 639px) {
+  .cot-form {
+    padding: 20px;
+  }
+}

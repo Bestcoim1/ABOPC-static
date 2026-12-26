@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quên mật khẩu | ABOPC</title>
+  <link rel="icon" href="../images/brand/abo-logo.svg">
+  <link rel="stylesheet" href="../css/chung.css">
+  <link rel="stylesheet" href="../css/dang-nhap.css">
+  <style>
+    /* Trang Quên mật khẩu: hộp trắng nhỏ ở giữa */
+    .hop-quen-mat-khau {
+      max-width: 440px;
+      margin: 32px auto 48px;
+      padding: 32px;
+      background-color: #ffffff;
+      border: 1px solid #3a2f2b;   /* viền tối, góc vuông: cùng kiểu với khung đăng nhập */
+      border-radius: 0;
+    }
+    .hop-quen-mat-khau h1 {
+      font-size: 24px;
+      font-weight: 700;
+    }
+    /* Hộp xanh "Đã gửi liên kết" */
+    .hop-da-gui {
+      display: flex;
+      align-items: flex-start;
+      padding: 14px 16px;
+      font-size: 14px;
+      color: #17663a;
+      background-color: #effaf3;
+      border: 1px solid #b7e2c6;
+      border-radius: 0;
+    }
+    .hop-da-gui p {
+      margin-top: 4px;
+      font-size: 13px;
+      color: #1c1512;
+    }
+    .lien-ket-quay-lai {
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <a class="bo-qua" href="#noi-dung">Đến nội dung chính</a>
+
+  <!-- Đầu trang gọn: chỉ có logo, giúp người mua tập trung vào việc đặt hàng -->
+  <header class="dau-trang gon">
+    <div class="khung">
+      <div class="dau-trang-tren">
+        <a class="logo" href="../index.html">
+          <img src="../images/brand/abo-logo.svg" alt="ABOPC - về trang chủ">
+</a>
+        <a class="nut-icon" href="../san-pham/danh-sach-san-pham.html">Tiếp tục mua sắm</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="noi-dung gon" id="noi-dung">
+    <div class="khung vung-trang">
+      <!-- QUÊN MẬT KHẨU: một form nhỏ ở giữa trang.
+           JavaScript (tai-khoan.js) kiểm tra email: bỏ trống, sai định dạng,
+           hoặc không có tài khoản nào dùng email đó. Tắt JS thì form không gửi đi đâu. -->
+      <div class="hop-quen-mat-khau">
+        <h1>Quên mật khẩu</h1>
+        <p class="mo-ta-nho">Nhập email bạn đã dùng để tạo tài khoản. Chúng tôi sẽ gửi liên kết đặt lại mật khẩu.</p>
+
+        <form class="form-tai-khoan" id="form-quen-mat-khau" action="#" method="post" novalidate>
+          <div class="dong-form">
+            <label class="nhan-o" for="qmk-email">Email *</label>
+            <input class="o-nhap" id="qmk-email" name="email" type="email" required placeholder="ban@example.com">
+            <p class="bao-loi"></p>
+          </div>
+          <button class="nut nut-do nut-rong" type="submit">Gửi liên kết đặt lại</button>
+        </form>
+
+        <!-- Gửi xong (mô phỏng): JavaScript ẩn form và hiện hộp xanh này -->
+        <div class="hop-da-gui" id="da-gui" role="status" hidden>
+          <div>
+            <strong>Đã gửi liên kết</strong>
+            <p>Hãy kiểm tra hộp thư <b id="email-da-gui"></b>. Đây là web mô phỏng nên không có email thật được gửi đi.</p>
+          </div>
+        </div>
+
+        <a class="lien-ket-do lien-ket-quay-lai" href="dang-nhap.html">Quay lại đăng nhập</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="chan-trang-gon">
+    <a href="../thong-tin/gioi-thieu.html">ABOPC · Về cửa hàng</a>
+    Đồ án · Giao dịch mô phỏng, không phải giao dịch bán hàng thật
+  </footer>
+
+  <!-- JavaScript (viết với sự hỗ trợ của AI, xem ghi chú đầu mỗi file trong thư mục js/) -->
+  <script src="../js/du-lieu-san-pham.js"></script>
+  <script src="../js/chung.js"></script>
+  <script src="../js/tai-khoan.js"></script>
+</body>
+</html>

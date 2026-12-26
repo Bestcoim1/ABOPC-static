@@ -1,0 +1,77 @@
+/* Lỗi 404 và tìm kiếm khi không tìm thấy sản phẩm */
+
+.trang-404 {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 80px 16px;
+  text-align: center;
+}
+/* viết ".trang-404 .so-404" để mạnh hơn ".trang-404 p" ở dưới, nếu không số 404 bị nhỏ lại */
+.trang-404 .so-404 {
+  margin-bottom: 0;
+  font-size: 72px;
+  font-weight: 800;
+  line-height: 1;
+  color: #dc2626;
+}
+.trang-404 h1 {
+  margin: 12px 0 8px;
+  font-size: 30px;
+  font-weight: 700;
+}
+.trang-404 p {
+  margin-bottom: 28px;
+  font-size: 14px;
+  color: #6d625b;
+}
+
+/* Ô tìm kiếm trên trang lỗi: ô nhập và nút nằm chung một hàng (Flexbox).
+   Dùng chung cho 404.html và san-pham/khong-tim-thay-san-pham.html */
+.tim-404 {
+  display: flex;
+  max-width: 440px;
+  margin: 0 auto 20px;
+}
+.tim-404 .o-nhap {
+  flex: 1;
+  margin-right: 8px;
+}
+
+/* Các trang hay dùng: lưới 3 cột */
+.lien-ket-404 {
+  margin-top: 32px;
+  padding-top: 28px;
+  border-top: 1px solid #e8e3e0;
+}
+.lien-ket-404 h2 {
+  margin-bottom: 16px;
+  font-size: 16px;
+  font-weight: 700;
+}
+.luoi-lien-ket-404 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+}
+.luoi-lien-ket-404 a {
+  display: flex;
+  align-items: center;
+  padding: 12px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  background-color: #ffffff;
+  border: 1px solid #3a2f2b;
+  border-radius: 0;
+}
+.luoi-lien-ket-404 a:hover {
+  color: #b52020;
+  border-color: #1c1512;
+  box-shadow: 5px 5px 0 #c92525; /* bóng đặc lệch 5px, không mờ */
+}
+
+@media (max-width: 639px) {
+  .luoi-lien-ket-404 {
+    grid-template-columns: 1fr;
+  }
+}

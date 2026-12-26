@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đơn hàng | Quản trị ABOPC</title>
+  <link rel="icon" href="../images/brand/abo-logo.svg">
+  <link rel="stylesheet" href="../css/chung.css">
+  <link rel="stylesheet" href="../css/quan-tri.css">
+</head>
+<body class="nen-quan-tri">
+  <a class="bo-qua" href="#noi-dung">Bỏ qua, đến nội dung</a>
+
+  <div class="khung-quan-tri">
+    <!-- CỘT TRÁI: logo + menu + người đang đăng nhập -->
+    <div class="cot-menu">
+      <a class="logo-quan-tri" href="tong-quan.html"><img src="../images/brand/abo-logo.svg" alt="ABOPC" width="90" height="36"></a>
+      <p class="chu-nho">QUẢN TRỊ CỬA HÀNG</p>
+      <nav aria-label="Menu quản trị">
+        <a class="menu-quan-tri" href="tong-quan.html">Tổng quan</a>
+        <a class="menu-quan-tri dang-xem" href="quan-ly-don-hang.html" aria-current="page">Đơn hàng</a>
+        <a class="menu-quan-tri" href="san-pham-va-kho.html">Sản phẩm &amp; kho</a>
+        <a class="menu-quan-tri" href="khach-hang.html">Khách hàng</a>
+        <a class="menu-quan-tri" href="ma-giam-gia.html">Mã giảm giá</a>
+        <a class="menu-quan-tri" href="danh-gia.html">Đánh giá</a>
+      </nav>
+      <div class="hop-nguoi-dung">
+        <div>
+          <p class="ten-nguoi-dung">Quản trị viên</p>
+          <p class="chu-mo" id="email-quan-tri">admin@abopc.vn</p>
+        </div>
+      </div>
+      <a class="ve-cua-hang" href="dang-nhap-quan-tri.html" data-dang-xuat>Đăng xuất</a>
+      <a class="ve-cua-hang" href="../index.html">Về cửa hàng</a>
+    </div>
+
+    <!-- CỘT PHẢI: nội dung -->
+    <main class="cot-quan-tri" id="noi-dung">
+      <p class="duong-dan-quan-tri">Quản trị / <strong>Đơn hàng</strong></p>
+      <div class="ghi-chu-demo">Đây là trang minh họa cho đồ án: dữ liệu đọc từ trình duyệt (localStorage) và file js/du-lieu-san-pham.js, không có máy chủ thật.</div>
+      <h1 class="tieu-de-quan-tri">Đơn hàng</h1>
+      <div class="hop-quan-tri">
+        <div class="thanh-loc">
+          <label class="an-di" for="tim-don-hang">Tìm đơn hàng</label>
+          <input class="o-nhap o-tim-bang" id="tim-don-hang" type="search" placeholder="Tìm theo mã đơn, tên hoặc email khách" data-loc-bang="bang-don">
+          <p class="chu-mo">Bấm "Bước tiếp" để chuyển trạng thái đơn</p>
+        </div>
+        <div class="cuon-ngang">
+          <table class="bang-quan-tri" id="bang-don">
+            <thead><tr><th>Mã đơn</th><th>Ngày đặt</th><th>Khách hàng</th><th>Số món</th><th>Tổng tiền</th><th>Trạng thái</th></tr></thead>
+            <tbody id="bang-don-hang"><tr><td colspan="6">Chưa có đơn hàng nào.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- JavaScript (viết với sự hỗ trợ của AI) -->
+  <script src="../js/du-lieu-san-pham.js"></script>
+  <script src="../js/chung.js"></script>
+  <script src="../js/quan-tri.js"></script>
+</body>
+</html>

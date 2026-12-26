@@ -1,0 +1,124 @@
+/* Đơn hàng của tôi, tra cứu đơn và đơn khách */
+
+.don {
+  margin-bottom: 16px;
+  padding: 20px 24px;
+  background-color: #ffffff;
+  border: 1px solid #3a2f2b;
+  border-radius: 0;
+}
+.don-dau {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.don-ma {
+  font-size: 16px;
+  font-weight: 700;
+}
+.don-ngay {
+  font-size: 12px;
+  color: #6d625b;
+}
+.trang-thai {
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #17663a;
+  background-color: #eaf6ee;
+  border-radius: 3px;
+}
+.don-mon {
+  margin-bottom: 4px;
+  font-size: 14px;
+  color: #6d625b;
+}
+.don-tong {
+  margin-top: 12px;
+  padding-top: 12px;
+  font-weight: 700;
+  border-top: 1px solid #e8e3e0;
+}
+
+/* Thanh tiến trình 4 bước */
+.tien-trinh {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 4px;
+  margin: 16px 0;
+}
+.buoc {
+  padding-top: 10px;
+  font-size: 12px;
+  color: #b5aca6;
+  border-top: 4px solid #eee6de;
+}
+.buoc.xong {
+  font-weight: 600;
+  color: #17663a;
+  border-top-color: #17663a;
+}
+
+.dau-tra-cuu {
+  max-width: 640px;
+  margin-bottom: 32px;
+}
+.tra-cuu-hai-cot {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+.hop-trang {
+  margin-bottom: 24px;
+  padding: 28px;
+  background-color: #ffffff;
+  border: 1px solid #3a2f2b;
+  border-radius: 0;
+}
+.hop-trang h2 {
+  font-size: 18px;
+  font-weight: 700;
+}
+.cac-buoc {
+  margin: 12px 0 16px 20px;
+  font-size: 14px;
+  line-height: 1.9;
+  list-style: decimal;     /* đánh số 1, 2, 3 */
+}
+.ket-qua-tra-cuu {
+  margin-top: 24px;
+}
+.hop-giua {
+  max-width: 560px;
+  margin: 24px auto 16px;
+}
+.hop-giua .tieu-de-trang {
+  margin-bottom: 20px;
+  font-size: 26px;
+}
+.duoi-giua {
+  font-size: 12px;
+  text-align: center;
+  color: #6d625b;
+}
+.duoi-giua a {
+  color: #b52020;
+}
+.gach-chan-do {
+  color: #b52020;
+  text-decoration: underline;
+}
+
+@media (max-width: 1023px) {
+  .tra-cuu-hai-cot {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 639px) {
+  .hop-trang {
+    padding: 20px;
+  }
+}

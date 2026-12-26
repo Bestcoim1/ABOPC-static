@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Không tìm thấy sản phẩm | ABOPC</title>
+  <link rel="icon" href="../images/brand/abo-logo.svg">
+  <link rel="stylesheet" href="../css/chung.css">
+  <link rel="stylesheet" href="../css/trang-loi.css">
+  <style>
+    .hop-khong-ton-tai {
+      max-width: 560px;
+      padding: 56px 16px 40px;
+    }
+    .hop-khong-ton-tai .chu-nho-do {
+      margin-bottom: 6px;
+    }
+    .tieu-de-goi-y {
+      margin: 16px 0 16px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <a class="bo-qua" href="#noi-dung">Đến nội dung chính</a>
+
+  <!-- ===== ĐẦU TRANG (giống nhau ở mọi trang) ===== -->
+  <header class="dau-trang">
+    <div class="khung">
+      <div class="dau-trang-tren">
+        <a class="logo" href="../index.html">
+          <img src="../images/brand/abo-logo.svg" alt="ABOPC - về trang chủ">
+        </a>
+
+        <!-- Ô tìm kiếm: là một form, bấm "Tìm" sẽ mở trang Sản phẩm kèm từ khoá -->
+        <form class="tim-kiem" action="danh-sach-san-pham.html" method="get">
+          <label class="an-di" for="tu-khoa">Tìm kiếm sản phẩm</label>
+          <input class="o-tim" id="tu-khoa" type="search" name="q" placeholder="Tìm linh kiện, thương hiệu, mẫu mã...">
+          <button class="nut-tim" type="submit">Tìm</button>
+        </form>
+
+        <div class="dau-trang-nut">
+          <a class="nut-icon" href="../don-hang/tra-cuu-don.html" title="Tra cứu đơn hàng">
+            <span>Tra cứu đơn</span>
+          </a>
+          <a class="nut-icon an-tren-dien-thoai" href="../tai-khoan/dang-nhap.html" title="Tài khoản">
+            <img class="icon" src="../images/icons/xam/user.svg" alt="">
+          </a>
+          <a class="nut-icon an-tren-dien-thoai" href="../mua-hang/yeu-thich.html" title="Yêu thích">
+            <img class="icon" src="../images/icons/xam/heart.svg" alt=""><b class="con-so" id="so-yeu-thich"></b>
+          </a>
+          <a class="nut-icon" href="../mua-hang/gio-hang.html" title="Giỏ hàng">
+            <img class="icon" src="../images/icons/xam/shopping-cart.svg" alt=""><b class="con-so" id="so-gio-hang"></b>
+          </a>
+
+          <!-- Menu điện thoại: thẻ <details> tự mở / đóng khi bấm -->
+          <details class="menu-dien-thoai" name="dieu-huong">
+            <summary class="nut-icon" title="Menu"><img class="icon" src="../images/icons/xam/menu.svg" alt=""></summary>
+            <nav class="bang-dien-thoai" aria-label="Điều hướng trên điện thoại">
+              <a href="../index.html">Trang chủ</a>
+              <a href="danh-sach-san-pham.html">Sản phẩm</a>
+              <div class="nhom-con">
+                <a href="danh-sach-san-pham.html?danh-muc=CPU">CPU</a>
+                <a href="danh-sach-san-pham.html?danh-muc=GPU">GPU</a>
+                <a href="danh-sach-san-pham.html?danh-muc=Bo%20m%E1%BA%A1ch%20ch%E1%BB%A7">Bo mạch chủ</a>
+                <a href="danh-sach-san-pham.html?danh-muc=RAM">RAM</a>
+                <a href="danh-sach-san-pham.html?danh-muc=SSD">SSD</a>
+                <a href="danh-sach-san-pham.html?danh-muc=PSU">PSU</a>
+                <a href="danh-sach-san-pham.html?danh-muc=V%E1%BB%8F%20m%C3%A1y">Vỏ máy</a>
+                <a href="danh-sach-san-pham.html?danh-muc=T%E1%BA%A3n%20nhi%E1%BB%87t">Tản nhiệt</a>
+                <a href="danh-sach-san-pham.html?danh-muc=M%C3%A0n%20h%C3%ACnh%20v%C3%A0%20gi%C3%A1%20%C4%91%E1%BB%A1">Màn hình &amp; giá đỡ</a>
+              </div>
+              <p class="nhan">Công cụ</p>
+              <div class="nhom-con">
+                <a href="../cong-cu/xay-dung-cau-hinh.html">Cấu hình PC</a>
+                <a href="../cong-cu/kiem-tra-tuong-thich.html">Tương thích</a>
+                <a href="../cong-cu/bo-tri-goc-may.html">Bố trí góc máy</a>
+              </div>
+              <a href="../thong-tin/khuyen-mai.html">Khuyến mãi</a>
+              <a href="../cong-dong/cong-dong.html">Cộng đồng</a>
+              <a href="../cong-cu/ai-tu-van.html">AI tư vấn</a>
+              <a href="../thong-tin/gioi-thieu.html">Giới thiệu</a>
+              <div class="hai-cot">
+                <a href="../mua-hang/yeu-thich.html">Yêu thích</a>
+                <a href="../don-hang/don-hang-cua-toi.html">Đơn hàng</a>
+                <a href="../tai-khoan/dang-nhap.html">Tài khoản</a>
+                <a href="../mua-hang/so-sanh.html">So sánh</a>
+              </div>
+            </nav>
+          </details>
+        </div>
+      </div>
+
+      <!-- Menu ngang (chỉ hiện trên máy tính) -->
+      <nav class="menu-ngang" aria-label="Điều hướng chính">
+        <a href="../index.html">Trang chủ</a>
+
+        <details class="menu-con" name="dieu-huong">
+          <summary class="dang-xem">Sản phẩm<img class="icon icon-nho" src="../images/icons/xam/chevron-down.svg" alt=""></summary>
+          <div class="bang-menu">
+            <div>
+              <h2>Linh kiện &amp; thiết bị</h2>
+              <a href="danh-sach-san-pham.html?danh-muc=CPU">CPU</a>
+              <a href="danh-sach-san-pham.html?danh-muc=GPU">GPU</a>
+              <a href="danh-sach-san-pham.html?danh-muc=Bo%20m%E1%BA%A1ch%20ch%E1%BB%A7">Bo mạch chủ</a>
+              <a href="danh-sach-san-pham.html?danh-muc=RAM">RAM</a>
+              <a href="danh-sach-san-pham.html?danh-muc=SSD">SSD</a>
+              <a href="danh-sach-san-pham.html?danh-muc=PSU">PSU</a>
+              <a href="danh-sach-san-pham.html?danh-muc=V%E1%BB%8F%20m%C3%A1y">Vỏ máy</a>
+              <a href="danh-sach-san-pham.html?danh-muc=T%E1%BA%A3n%20nhi%E1%BB%87t">Tản nhiệt</a>
+              <a href="danh-sach-san-pham.html?danh-muc=M%C3%A0n%20h%C3%ACnh%20v%C3%A0%20gi%C3%A1%20%C4%91%E1%BB%A1">Màn hình &amp; giá đỡ</a>
+              <a class="xem-het" href="danh-sach-san-pham.html">Xem toàn bộ danh mục</a>
+            </div>
+            <div>
+              <h2>Thương hiệu</h2>
+              <a href="danh-sach-san-pham.html?hang=Intel">Intel</a>
+              <a href="danh-sach-san-pham.html?hang=AMD">AMD</a>
+              <a href="danh-sach-san-pham.html?hang=NVIDIA">NVIDIA</a>
+              <a href="danh-sach-san-pham.html?hang=ASUS">ASUS</a>
+              <a href="danh-sach-san-pham.html?hang=Corsair">Corsair</a>
+              <a href="danh-sach-san-pham.html?hang=Samsung">Samsung</a>
+              <a href="danh-sach-san-pham.html?hang=MSI">MSI</a>
+              <a href="danh-sach-san-pham.html?hang=Gigabyte">Gigabyte</a>
+              <a href="danh-sach-san-pham.html?hang=be%20quiet%21">be quiet!</a>
+              <a href="danh-sach-san-pham.html?hang=Lian%20Li">Lian Li</a>
+            </div>
+            <div>
+              <h2>Công cụ của bạn</h2>
+              <a href="../cong-cu/xay-dung-cau-hinh.html"><span>Cấu hình PC<small>Xây dựng cấu hình của bạn</small></span></a>
+              <a href="../cong-cu/kiem-tra-tuong-thich.html"><span>Tương thích<small>Kiểm tra tương thích linh kiện</small></span></a>
+              <a href="../cong-cu/bo-tri-goc-may.html"><span>Bố trí góc máy<small>Sắp xếp không gian bàn làm việc</small></span></a>
+              <p>Chọn linh kiện, kiểm tra tương thích và bố trí góc máy.</p>
+            </div>
+          </div>
+        </details>
+
+        <details class="menu-con" name="dieu-huong">
+          <summary>Công cụ<img class="icon icon-nho" src="../images/icons/xam/chevron-down.svg" alt=""></summary>
+          <div class="bang-cong-cu">
+            <a href="../cong-cu/xay-dung-cau-hinh.html"><span><strong>Cấu hình PC</strong><small>Xây dựng cấu hình của bạn</small></span></a>
+            <a href="../cong-cu/kiem-tra-tuong-thich.html"><span><strong>Tương thích</strong><small>Kiểm tra tương thích linh kiện</small></span></a>
+            <a href="../cong-cu/bo-tri-goc-may.html"><span><strong>Bố trí góc máy</strong><small>Sắp xếp không gian bàn làm việc</small></span></a>
+          </div>
+        </details>
+
+        <a href="../thong-tin/khuyen-mai.html">Khuyến mãi</a>
+        <a href="../cong-dong/cong-dong.html">Cộng đồng</a>
+        <a href="../cong-cu/ai-tu-van.html">AI tư vấn</a>
+        <a href="../thong-tin/gioi-thieu.html">Giới thiệu</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="noi-dung" id="noi-dung">
+    <div class="khung vung-trang">
+
+      <!-- SẢN PHẨM KHÔNG TỒN TẠI
+           Trang này mở ra khi khách vào san-pham/danh-sach-san-pham.html?id=... với mã không có trong cửa hàng
+           (danh-sach.js tự chuyển sang đây), hoặc khi sản phẩm đã ngừng kinh doanh. -->
+      <div class="hop-trong hop-khong-ton-tai">
+        <p class="chu-nho-do">Lỗi 404 · Sản phẩm</p>
+        <h1>Không tìm thấy sản phẩm</h1>
+        <p>Sản phẩm <strong id="ma-khong-ton-tai">bạn mở</strong> không có trong cửa hàng hoặc đã ngừng kinh doanh. Bạn thử tìm sản phẩm tương tự nhé.</p>
+
+        <form class="tim-404" action="danh-sach-san-pham.html" method="get">
+          <label class="an-di" for="tu-khoa-sp">Tìm sản phẩm tương tự</label>
+          <input class="o-nhap" id="tu-khoa-sp" type="search" name="q" placeholder="Ví dụ: rtx, ryzen, ddr5">
+          <button class="nut nut-do" type="submit">Tìm</button>
+        </form>
+
+        <div class="hang-nut">
+          <a class="nut nut-vien" href="danh-sach-san-pham.html">Xem tất cả sản phẩm</a>
+          <a class="nut nut-vien" href="../index.html">Về trang chủ</a>
+        </div>
+      </div>
+
+      <!-- Gợi ý vài sản phẩm nổi bật (viết sẵn bằng HTML, tắt JS vẫn thấy) -->
+      <h2 class="tieu-de-goi-y">Sản phẩm nổi bật</h2>
+      <div class="luoi-sanpham">
+            <div class="sanpham">
+              <span class="sanpham-nhan">−9%</span>
+              <button class="sanpham-tim" type="button" data-yeu-thich="1" title="Thêm vào yêu thích"><img class="icon" src="../images/icons/den/heart.svg" alt=""></button>
+              <a class="sanpham-anh" href="chi-tiet/intel-core-i9-14900k.html">
+                <img src="../images/products/thumb/1.webp" alt="Intel Core i9-14900K" loading="lazy">
+</a>
+              <div class="sanpham-chu">
+                <p class="sanpham-loai">CPU</p>
+                <div class="sanpham-dong">
+                  <span class="con-hang">Còn hàng</span>
+                  <span class="ma-sp">Mã: ABO-DEMO-1</span>
+                </div>
+                <h3 class="sanpham-ten"><a href="chi-tiet/intel-core-i9-14900k.html">Intel Core i9-14900K</a></h3>
+                <dl class="thong-so">
+                <div><dt>Nhân / Luồng</dt><dd>24 / 32</dd></div>
+                <div><dt>Đế cắm</dt><dd>LGA 1700</dd></div>
+                </dl>
+                <p class="danh-gia">Chưa có đánh giá</p>
+                <p class="gia"><strong>15.040.000 ₫</strong> <del>16.570.000 ₫</del></p>
+                <div class="sanpham-nut">
+                  <button class="nut nut-do nut-gio" type="button" data-them-gio="1">Thêm vào giỏ</button>
+                  <button class="nut nut-vien nut-nho" type="button" data-them-cau-hinh="1">Thêm vào cấu hình</button>
+                  <button class="nut nut-vien nut-nho" type="button" data-so-sanh="1">So sánh</button>
+                </div>
+              </div>
+            </div>
+            <div class="sanpham">
+              <span class="sanpham-nhan nhan-den">Mới</span>
+              <button class="sanpham-tim" type="button" data-yeu-thich="2" title="Thêm vào yêu thích"><img class="icon" src="../images/icons/den/heart.svg" alt=""></button>
+              <a class="sanpham-anh" href="chi-tiet/nvidia-geforce-rtx-4080-super.html">
+                <img src="../images/products/thumb/2.webp" alt="NVIDIA GeForce RTX 4080 Super" loading="lazy">
+</a>
+              <div class="sanpham-chu">
+                <p class="sanpham-loai">GPU</p>
+                <div class="sanpham-dong">
+                  <span class="con-hang">Còn hàng</span>
+                  <span class="ma-sp">Mã: ABO-DEMO-2</span>
+                </div>
+                <h3 class="sanpham-ten"><a href="chi-tiet/nvidia-geforce-rtx-4080-super.html">NVIDIA GeForce RTX 4080 Super</a></h3>
+                <dl class="thong-so">
+                <div><dt>Bộ nhớ</dt><dd>16GB GDDR6X</dd></div>
+                <div><dt>Xung nhịp tăng tốc</dt><dd>2.55 GHz</dd></div>
+                </dl>
+                <p class="danh-gia">Chưa có đánh giá</p>
+                <p class="gia"><strong>25.500.000 ₫</strong></p>
+                <div class="sanpham-nut">
+                  <button class="nut nut-do nut-gio" type="button" data-them-gio="2">Thêm vào giỏ</button>
+                  <button class="nut nut-vien nut-nho" type="button" data-them-cau-hinh="2">Thêm vào cấu hình</button>
+                  <button class="nut nut-vien nut-nho" type="button" data-so-sanh="2">So sánh</button>
+                </div>
+              </div>
+            </div>
+            <div class="sanpham">
+              <span class="sanpham-nhan">−12%</span>
+              <button class="sanpham-tim" type="button" data-yeu-thich="3" title="Thêm vào yêu thích"><img class="icon" src="../images/icons/den/heart.svg" alt=""></button>
+              <a class="sanpham-anh" href="chi-tiet/asus-rog-strix-b650e-f-gaming.html">
+                <img src="../images/products/thumb/3.webp" alt="ASUS ROG Strix B650E-F Gaming" loading="lazy">
+</a>
+              <div class="sanpham-chu">
+                <p class="sanpham-loai">Bo mạch chủ</p>
+                <div class="sanpham-dong">
+                  <span class="con-hang">Còn hàng</span>
+                  <span class="ma-sp">Mã: ABO-DEMO-3</span>
+                </div>
+                <h3 class="sanpham-ten"><a href="chi-tiet/asus-rog-strix-b650e-f-gaming.html">ASUS ROG Strix B650E-F Gaming</a></h3>
+                <dl class="thong-so">
+                <div><dt>Đế cắm</dt><dd>AM5</dd></div>
+                <div><dt>Bộ nhớ</dt><dd>DDR5 · 4 khe</dd></div>
+                </dl>
+                <p class="danh-gia">Chưa có đánh giá</p>
+                <p class="gia"><strong>7.390.000 ₫</strong> <del>8.410.000 ₫</del></p>
+                <div class="sanpham-nut">
+                  <button class="nut nut-do nut-gio" type="button" data-them-gio="3">Thêm vào giỏ</button>
+                  <button class="nut nut-vien nut-nho" type="button" data-them-cau-hinh="3">Thêm vào cấu hình</button>
+                  <button class="nut nut-vien nut-nho" type="button" data-so-sanh="3">So sánh</button>
+                </div>
+              </div>
+            </div>
+            <div class="sanpham">
+              <span class="sanpham-nhan">−19%</span>
+              <button class="sanpham-tim" type="button" data-yeu-thich="4" title="Thêm vào yêu thích"><img class="icon" src="../images/icons/den/heart.svg" alt=""></button>
+              <a class="sanpham-anh" href="chi-tiet/corsair-vengeance-ddr5-32gb.html">
+                <img src="../images/products/thumb/4.webp" alt="Corsair Vengeance DDR5 32GB" loading="lazy">
+</a>
+              <div class="sanpham-chu">
+                <p class="sanpham-loai">RAM</p>
+                <div class="sanpham-dong">
+                  <span class="con-hang">Còn hàng</span>
+                  <span class="ma-sp">Mã: ABO-DEMO-4</span>
+                </div>
+                <h3 class="sanpham-ten"><a href="chi-tiet/corsair-vengeance-ddr5-32gb.html">Corsair Vengeance DDR5 32GB</a></h3>
+                <dl class="thong-so">
+                <div><dt>Dung lượng</dt><dd>32GB (2x16)</dd></div>
+                <div><dt>Tốc độ</dt><dd>6000 MHz</dd></div>
+                </dl>
+                <p class="danh-gia">Chưa có đánh giá</p>
+                <p class="gia"><strong>3.310.000 ₫</strong> <del>4.080.000 ₫</del></p>
+                <div class="sanpham-nut">
+                  <button class="nut nut-do nut-gio" type="button" data-them-gio="4">Thêm vào giỏ</button>
+                  <button class="nut nut-vien nut-nho" type="button" data-them-cau-hinh="4">Thêm vào cấu hình</button>
+                  <button class="nut nut-vien nut-nho" type="button" data-so-sanh="4">So sánh</button>
+                </div>
+              </div>
+            </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===== CHÂN TRANG (giống nhau ở mọi trang) ===== -->
+  <footer class="chan-trang">
+    <div class="khung">
+      <div class="chan-trang-cot">
+        <div class="chan-trang-gioi-thieu">
+          <a class="logo" href="../index.html">
+            <img src="../images/brand/abo-logo.svg" alt="ABOPC - về trang chủ">
+</a>
+          <p>Từ linh kiện đến góc máy của riêng bạn. Khám phá, xây dựng và hoàn thiện cấu hình cùng ABOPC.</p>
+          <p class="ghi-chu">Website đồ án · Dữ liệu và giao dịch mô phỏng</p>
+        </div>
+        <div>
+          <h2>Sản phẩm</h2>
+          <ul>
+            <li><a href="danh-sach-san-pham.html?danh-muc=CPU">CPU &amp; Bộ xử lý</a></li>
+            <li><a href="danh-sach-san-pham.html?danh-muc=GPU">Card đồ họa</a></li>
+            <li><a href="danh-sach-san-pham.html?danh-muc=Bo%20m%E1%BA%A1ch%20ch%E1%BB%A7">Bo mạch chủ</a></li>
+            <li><a href="danh-sach-san-pham.html?danh-muc=RAM">Bộ nhớ (RAM)</a></li>
+            <li><a href="danh-sach-san-pham.html?danh-muc=SSD">Lưu trữ</a></li>
+            <li><a href="danh-sach-san-pham.html?danh-muc=PSU">Nguồn máy tính</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Hỗ trợ</h2>
+          <ul>
+            <li><a href="../don-hang/tra-cuu-don.html">Theo dõi đơn hàng</a></li>
+            <li><a href="../cong-cu/xay-dung-cau-hinh.html">Công cụ lắp ráp PC</a></li>
+            <li><a href="../cong-cu/ai-tu-van.html">AI tư vấn cấu hình</a></li>
+            <li><a href="../cong-dong/cong-dong.html">Cộng đồng ABOPC</a></li>
+            <li><a href="../thong-tin/gioi-thieu.html">Liên hệ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Công cụ của bạn</h2>
+          <ul>
+            <li><a href="../cong-cu/xay-dung-cau-hinh.html">Cấu hình PC</a></li>
+            <li><a href="../cong-cu/kiem-tra-tuong-thich.html">Tương thích</a></li>
+            <li><a href="../cong-cu/bo-tri-goc-may.html">Bố trí góc máy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="chan-trang-duoi">
+        <p>© 2026 ABOPC</p>
+        <a href="../thong-tin/gioi-thieu.html">Về ABOPC</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript (viết với sự hỗ trợ của AI, xem ghi chú đầu mỗi file trong thư mục js/) -->
+  <script src="../js/du-lieu-san-pham.js"></script>
+  <script src="../js/chung.js"></script>
+  <script src="../js/danh-sach.js"></script>
+</body>
+</html>

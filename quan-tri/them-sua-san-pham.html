@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thêm sản phẩm | Quản trị ABOPC</title>
+  <link rel="icon" href="../images/brand/abo-logo.svg">
+  <link rel="stylesheet" href="../css/chung.css">
+  <link rel="stylesheet" href="../css/quan-tri.css">
+</head>
+<body class="nen-quan-tri">
+  <a class="bo-qua" href="#noi-dung">Bỏ qua, đến nội dung</a>
+
+  <div class="khung-quan-tri">
+    <!-- CỘT TRÁI: logo + menu + người đang đăng nhập -->
+    <div class="cot-menu">
+      <a class="logo-quan-tri" href="tong-quan.html"><img src="../images/brand/abo-logo.svg" alt="ABOPC" width="90" height="36"></a>
+      <p class="chu-nho">QUẢN TRỊ CỬA HÀNG</p>
+      <nav aria-label="Menu quản trị">
+        <a class="menu-quan-tri" href="tong-quan.html">Tổng quan</a>
+        <a class="menu-quan-tri" href="quan-ly-don-hang.html">Đơn hàng</a>
+        <a class="menu-quan-tri dang-xem" href="san-pham-va-kho.html" aria-current="page">Sản phẩm &amp; kho</a>
+        <a class="menu-quan-tri" href="khach-hang.html">Khách hàng</a>
+        <a class="menu-quan-tri" href="ma-giam-gia.html">Mã giảm giá</a>
+        <a class="menu-quan-tri" href="danh-gia.html">Đánh giá</a>
+      </nav>
+      <div class="hop-nguoi-dung">
+        <div>
+          <p class="ten-nguoi-dung">Quản trị viên</p>
+          <p class="chu-mo" id="email-quan-tri">admin@abopc.vn</p>
+        </div>
+      </div>
+      <a class="ve-cua-hang" href="dang-nhap-quan-tri.html" data-dang-xuat>Đăng xuất</a>
+      <a class="ve-cua-hang" href="../index.html">Về cửa hàng</a>
+    </div>
+
+    <!-- CỘT PHẢI: nội dung -->
+    <main class="cot-quan-tri" id="noi-dung">
+      <p class="duong-dan-quan-tri">Quản trị / <a href="san-pham-va-kho.html">Sản phẩm &amp; kho</a> / <strong id="duong-dan-cuoi">Thêm sản phẩm</strong></p>
+      <div class="ghi-chu-demo">Đây là trang minh họa cho đồ án: dữ liệu đọc từ trình duyệt (localStorage) và file js/du-lieu-san-pham.js, không có máy chủ thật.</div>
+      <h1 class="tieu-de-quan-tri" id="tieu-de-form">Thêm sản phẩm</h1>
+
+      <!-- Form có required: dù tắt JavaScript, trình duyệt vẫn bắt nhập các ô bắt buộc.
+           Mở trang với ?id=1 thì JavaScript điền sẵn thông tin sản phẩm số 1 (chế độ Sửa). -->
+      <form class="form-san-pham" id="form-san-pham" action="san-pham-va-kho.html" method="get">
+
+        <!-- CỘT TRÁI: các ô thông tin -->
+        <div class="cot-form-chinh">
+          <div class="hop-quan-tri">
+            <h2>Thông tin chung</h2>
+            <div class="dong-form">
+              <label class="nhan-o" for="sp-ten">Tên sản phẩm *</label>
+              <input class="o-nhap" id="sp-ten" name="ten" type="text" required placeholder="Ví dụ: Intel Core i5-14600K">
+            </div>
+            <div class="hai-o">
+              <div class="dong-form">
+                <label class="nhan-o" for="sp-ma">Mã SKU *</label>
+                <input class="o-nhap" id="sp-ma" name="ma" type="text" required placeholder="ABO-DEMO-27">
+              </div>
+              <div class="dong-form">
+                <label class="nhan-o" for="sp-hang">Thương hiệu</label>
+                <input class="o-nhap" id="sp-hang" name="hang" type="text" placeholder="Intel, AMD, ASUS...">
+              </div>
+            </div>
+            <div class="dong-form">
+              <label class="nhan-o" for="sp-loai">Danh mục *</label>
+              <select class="o-nhap" id="sp-loai" name="loai" required>
+                <option value="">-- Chọn danh mục --</option>
+                <option>CPU</option>
+                <option>GPU</option>
+                <option>Bo mạch chủ</option>
+                <option>RAM</option>
+                <option>SSD</option>
+                <option>PSU</option>
+                <option>Tản nhiệt</option>
+                <option>Vỏ máy</option>
+                <option>Màn hình và giá đỡ</option>
+              </select>
+            </div>
+            <div class="dong-form">
+              <label class="nhan-o" for="sp-mo-ta">Mô tả ngắn</label>
+              <textarea class="o-nhap o-nhap-dai" id="sp-mo-ta" name="mo-ta" rows="4" placeholder="Vài dòng giới thiệu sản phẩm"></textarea>
+            </div>
+          </div>
+
+          <div class="hop-quan-tri">
+            <h2>Giá và kho</h2>
+            <div class="hai-o">
+              <div class="dong-form">
+                <label class="nhan-o" for="sp-gia">Giá bán (₫) *</label>
+                <input class="o-nhap" id="sp-gia" name="gia" type="number" min="0" step="1000" required placeholder="15040000">
+              </div>
+              <div class="dong-form">
+                <label class="nhan-o" for="sp-gia-cu">Giá gốc (₫)</label>
+                <input class="o-nhap" id="sp-gia-cu" name="gia-cu" type="number" min="0" step="1000" placeholder="Để trống nếu không giảm giá">
+              </div>
+            </div>
+            <div class="hai-o">
+              <div class="dong-form">
+                <label class="nhan-o" for="sp-ton-kho">Số lượng trong kho</label>
+                <input class="o-nhap" id="sp-ton-kho" name="ton-kho" type="number" min="0" value="10">
+              </div>
+              <div class="dong-form">
+                <label class="nhan-o" for="sp-nhan">Nhãn trên thẻ</label>
+                <input class="o-nhap" id="sp-nhan" name="nhan" type="text" placeholder="Ví dụ: −9% hoặc Mới">
+              </div>
+            </div>
+            <p class="bao-loi" id="loi-gia"></p>
+          </div>
+
+          <div class="hop-quan-tri">
+            <h2>Thông số chính</h2>
+            <p class="chu-mo khoang-duoi">Hai dòng này hiện trên thẻ sản phẩm ở cửa hàng.</p>
+            <div class="hai-o">
+              <div class="dong-form">
+                <label class="nhan-o" for="ts-ten-1">Tên thông số 1</label>
+                <input class="o-nhap" id="ts-ten-1" name="ts-ten-1" type="text" placeholder="Nhân / Luồng">
+              </div>
+              <div class="dong-form">
+                <label class="nhan-o" for="ts-gia-tri-1">Giá trị 1</label>
+                <input class="o-nhap" id="ts-gia-tri-1" name="ts-gia-tri-1" type="text" placeholder="24 / 32">
+              </div>
+            </div>
+            <div class="hai-o">
+              <div class="dong-form">
+                <label class="nhan-o" for="ts-ten-2">Tên thông số 2</label>
+                <input class="o-nhap" id="ts-ten-2" name="ts-ten-2" type="text" placeholder="Đế cắm">
+              </div>
+              <div class="dong-form">
+                <label class="nhan-o" for="ts-gia-tri-2">Giá trị 2</label>
+                <input class="o-nhap" id="ts-gia-tri-2" name="ts-gia-tri-2" type="text" placeholder="LGA 1700">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CỘT PHẢI: ảnh, tình trạng, nút lưu -->
+        <div class="cot-form-phu">
+          <div class="hop-quan-tri">
+            <h2>Ảnh sản phẩm</h2>
+            <div class="khung-anh-sp">
+              <img id="xem-anh" src="../images/icons/xam/box.svg" alt="Ảnh xem trước của sản phẩm" width="160" height="160">
+            </div>
+            <label class="nhan-o" for="sp-anh">Chọn ảnh từ máy</label>
+            <input class="o-chon-file" id="sp-anh" name="anh" type="file" accept="image/*">
+          </div>
+
+          <div class="hop-quan-tri">
+            <fieldset class="nhom-chon">
+              <legend>Tình trạng</legend>
+              <label><input type="radio" name="con-hang" value="co" checked> Còn hàng</label>
+              <label><input type="radio" name="con-hang" value="khong"> Tạm hết hàng</label>
+            </fieldset>
+            <fieldset class="nhom-chon">
+              <legend>Hiển thị</legend>
+              <label><input type="checkbox" name="hien" checked> Hiện trên cửa hàng</label>
+              <label><input type="checkbox" name="noi-bat"> Đưa lên trang chủ</label>
+            </fieldset>
+          </div>
+
+          <div class="hop-quan-tri">
+            <button class="nut nut-do nut-rong" type="submit">Lưu sản phẩm</button>
+            <a class="nut nut-vien nut-rong khoang-tren" href="san-pham-va-kho.html">Huỷ, quay lại danh sách</a>
+            <p class="bao-thanh-cong" id="thong-bao-luu" role="status"></p>
+          </div>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <!-- JavaScript (viết với sự hỗ trợ của AI) -->
+  <script src="../js/du-lieu-san-pham.js"></script>
+  <script src="../js/chung.js"></script>
+  <script src="../js/quan-tri.js"></script>
+</body>
+</html>

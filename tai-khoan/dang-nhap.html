@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng nhập | ABOPC</title>
+  <link rel="icon" href="../images/brand/abo-logo.svg">
+  <link rel="stylesheet" href="../css/chung.css">
+  <link rel="stylesheet" href="../css/dang-nhap.css">
+</head>
+<body>
+  <a class="bo-qua" href="#noi-dung">Đến nội dung chính</a>
+
+  <!-- Đầu trang gọn: chỉ có logo, giúp người mua tập trung vào việc đặt hàng -->
+  <header class="dau-trang gon">
+    <div class="khung">
+      <div class="dau-trang-tren">
+        <a class="logo" href="../index.html">
+          <img src="../images/brand/abo-logo.svg" alt="ABOPC - về trang chủ">
+</a>
+        <a class="nut-icon" href="../san-pham/danh-sach-san-pham.html">Tiếp tục mua sắm</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="noi-dung gon" id="noi-dung">
+    <div class="khung vung-trang">
+      <div class="khung-dang-nhap">
+
+        <!-- Cột trái: lời chào -->
+        <div class="cot-chao">
+          <p class="chu-nho-do">ABOPC · Tài khoản của bạn</p>
+          <h1>Chào mừng bạn trở lại</h1>
+          <p>Theo dõi đơn hàng và tiếp tục hoàn thiện cấu hình PC của bạn.</p>
+          <ul>
+            <li>Theo dõi đơn hàng</li>
+            <li><img class="icon icon-nho" src="../images/icons/do/heart.svg" alt=""> Lưu sản phẩm yêu thích</li>
+            <li>Lưu cấu hình và góc máy</li>
+          </ul>
+        </div>
+
+        <!-- Cột phải: 2 tab Đăng nhập / Tạo tài khoản (JavaScript đổi tab) -->
+        <div class="cot-form">
+          <!-- Báo vàng khi bị đưa về đây vì phiên đăng nhập đã hết hạn (?het-phien=1) -->
+          <div class="canh-bao canh-bao-vang" id="canh-bao-het-phien" role="status" hidden>
+            <div class="canh-bao-chu">
+              <strong>Phiên đăng nhập đã hết hạn</strong>
+              Để bảo vệ tài khoản, bạn được đăng xuất sau một thời gian không dùng. Hãy đăng nhập lại để tiếp tục.
+            </div>
+          </div>
+
+          <div class="hai-tab">
+            <button class="tab dang-chon" type="button" data-tab="form-dang-nhap">Đăng nhập</button>
+            <button class="tab" type="button" data-tab="form-dang-ky">Tạo tài khoản</button>
+          </div>
+
+          <form class="form-tai-khoan" id="form-dang-nhap" action="#" method="post" novalidate>
+            <h2>Đăng nhập</h2>
+            <p class="mo-ta-nho">Theo dõi đơn hàng và tiếp tục hoàn thiện cấu hình PC của bạn.</p>
+
+            <!-- Lỗi chung của form: sai email hoặc mật khẩu, nhập sai quá nhiều lần -->
+            <div class="canh-bao canh-bao-do" id="loi-dang-nhap" role="alert" hidden>
+              <div class="canh-bao-chu" id="chu-loi-dang-nhap"></div>
+            </div>
+
+            <div class="dong-form">
+              <label class="nhan-o" for="dn-email">Email *</label>
+              <input class="o-nhap" id="dn-email" name="email" type="email" required placeholder="ban@example.com">
+              <p class="bao-loi"></p>
+            </div>
+            <div class="dong-form">
+              <label class="nhan-o" for="dn-mat-khau">Mật khẩu *</label>
+              <input class="o-nhap" id="dn-mat-khau" name="mat-khau" type="password" required>
+              <p class="bao-loi"></p>
+            </div>
+            <div class="dong-ghi-nho">
+              <label><input type="checkbox" name="ghi-nho"> Ghi nhớ đăng nhập 30 ngày</label>
+              <a href="quen-mat-khau.html" class="chu-do">Quên mật khẩu?</a>
+            </div>
+            <button class="nut nut-do nut-rong" id="nut-dang-nhap" type="submit">Đăng nhập</button>
+            <p class="thong-diep" role="status"></p>
+            <p class="goi-y-demo">Tài khoản thử: <strong>demo@abopc.vn</strong> / <strong>abopc123</strong></p>
+          </form>
+
+          <form class="form-tai-khoan" id="form-dang-ky" action="#" method="post" novalidate hidden>
+            <h2>Tạo tài khoản</h2>
+            <p class="mo-ta-nho">Tài khoản demo được lưu ngay trên trình duyệt này.</p>
+            <div class="dong-form">
+              <label class="nhan-o" for="dk-ten">Họ và tên *</label>
+              <input class="o-nhap" id="dk-ten" name="ten" type="text" required>
+              <p class="bao-loi"></p>
+            </div>
+            <div class="dong-form">
+              <label class="nhan-o" for="dk-email">Email *</label>
+              <input class="o-nhap" id="dk-email" name="email" type="email" required placeholder="ban@example.com">
+              <p class="bao-loi"></p>
+            </div>
+            <div class="dong-form">
+              <label class="nhan-o" for="dk-mat-khau">Mật khẩu *</label>
+              <input class="o-nhap" id="dk-mat-khau" name="mat-khau" type="password" required minlength="8" aria-describedby="dk-goi-y-mat-khau">
+              <p class="goi-y-o" id="dk-goi-y-mat-khau">Ít nhất 8 ký tự, có cả chữ và số.</p>
+              <!-- Thanh độ mạnh mật khẩu: 3 vạch, JavaScript tô màu khi gõ -->
+              <div class="do-manh" id="do-manh" hidden>
+                <div class="vach-do-manh"><span></span><span></span><span></span></div>
+                <p class="chu-do-manh" id="chu-do-manh"></p>
+              </div>
+              <p class="bao-loi"></p>
+            </div>
+            <div class="dong-form">
+              <label class="nhan-o" for="dk-nhap-lai">Nhập lại mật khẩu *</label>
+              <input class="o-nhap" id="dk-nhap-lai" name="nhap-lai" type="password" required>
+              <p class="bao-loi"></p>
+            </div>
+            <button class="nut nut-do nut-rong" type="submit">Tạo tài khoản</button>
+            <p class="thong-diep" role="status"></p>
+          </form>
+
+          <div class="khach">
+            <a class="chu-do" href="../don-hang/tra-cuu-don.html">Mua hàng không cần tài khoản</a>
+            <p>Khách không đăng nhập tra cứu đơn demo bằng mã đơn và email trên trình duyệt này.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="chan-trang-gon">
+    <a href="../thong-tin/gioi-thieu.html">ABOPC · Về cửa hàng</a>
+    Đồ án · Giao dịch mô phỏng, không phải giao dịch bán hàng thật
+  </footer>
+
+  <!-- JavaScript (viết với sự hỗ trợ của AI, xem ghi chú đầu mỗi file trong thư mục js/) -->
+  <script src="../js/du-lieu-san-pham.js"></script>
+  <script src="../js/chung.js"></script>
+  <script src="../js/tai-khoan.js"></script>
+</body>
+</html>

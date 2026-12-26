@@ -1,0 +1,46 @@
+/* Danh sách yêu thích và bảng so sánh sản phẩm */
+
+.luoi-yeu-thich {
+  margin-top: 28px;
+}
+.cuon-ngang {
+  margin-top: 28px;
+  overflow-x: auto;        /* bảng rộng thì cuộn ngang trên điện thoại */
+}
+.bang-so-sanh {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;   /* gộp viền các ô */
+  background-color: #ffffff;
+  font-size: 14px;
+}
+.bang-so-sanh th,
+.bang-so-sanh td {
+  padding: 14px 16px;
+  text-align: left;
+  vertical-align: top;
+  border: 1px solid #e8e3e0;
+}
+.bang-so-sanh th {
+  width: 180px;
+  font-weight: 600;
+  color: #6d625b;
+  background-color: #fbf5ef;
+}
+.bang-so-sanh img {
+  width: 120px;
+  height: 100px;
+  margin-bottom: 10px;
+  object-fit: contain;
+}
+.bang-so-sanh .gia-so-sanh {
+  font-weight: 700;
+  color: #b52020;
+}
+.bang-so-sanh .nut {
+  min-height: 36px;
+  margin-top: 8px;
+  margin-right: 6px;
+  padding: 6px 12px;
+  font-size: 13px;
+}

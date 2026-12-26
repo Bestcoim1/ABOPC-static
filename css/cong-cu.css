@@ -1,0 +1,567 @@
+/* Thanh chọn công cụ, xây dựng cấu hình và kiểm tra tương thích */
+
+/* Thanh 3 tab công cụ ngay dưới đầu trang */
+.thanh-cong-cu {
+  padding: 10px 0;
+  background-color: #fefaf4;
+  border-bottom: 1px solid #e8e3e0;
+}
+.thanh-cong-cu .khung {
+  display: flex;
+  overflow-x: auto;
+}
+.tab-cong-cu {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  margin-right: 8px;
+  padding: 8px 14px;
+  font-size: 13px;
+  color: #6d625b;
+  border: 1px solid transparent;
+  border-radius: 4px;
+}
+.tab-cong-cu:hover {
+  color: #1c1512;
+  background-color: #ffffff;
+}
+.tab-cong-cu.dang-chon {
+  font-weight: 600;
+  color: #b52020;
+  background-color: #fcece6;
+  border-color: #f1c9c2;
+}
+
+
+/* ================= CẤU HÌNH + TƯƠNG THÍCH ================= */
+
+.cong-cu-hai-cot {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 24px;
+  align-items: start;
+  margin-top: 28px;
+}
+
+/* Một ô linh kiện */
+.o-linh-kien {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+  padding: 16px;
+  background-color: #ffffff;
+  border: 1px solid #3a2f2b;
+  border-radius: 0;
+}
+.o-linh-kien:hover {
+  border-color: #1c1512;
+  box-shadow: 5px 5px 0 #c92525; /* bóng đặc lệch 5px, không mờ */
+}
+.o-linh-kien.da-chon {
+  border-color: #17663a;
+}
+.o-linh-kien-chu {
+  flex: 1;
+}
+.o-linh-kien-chu p {
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+.o-linh-kien-chu p span {
+  margin-left: 6px;
+  font-size: 12px;
+  color: #6d625b;
+}
+.chon-linh-kien {
+  width: 100%;
+  height: 40px;
+  padding: 0 10px;
+  background-color: #fffbf5;
+  border: 1px solid #e8e3e0;
+  border-radius: 4px;
+}
+
+/* Hộp tóm tắt */
+.hop-tom-tat {
+  position: sticky;
+  top: 125px;
+  padding: 20px;
+  background-color: #ffffff;
+  border: 1px solid #3a2f2b;
+  border-radius: 0;
+}
+.hop-tom-tat h2 {
+  font-size: 16px;
+  font-weight: 700;
+}
+.danh-sach-tom-tat {
+  margin: 12px 0;
+}
+.danh-sach-tom-tat li {
+  display: flex;
+  justify-content: space-between;
+  padding: 7px 0;
+  font-size: 13px;
+  border-bottom: 1px dashed #e8e3e0;
+}
+.danh-sach-tom-tat li span:first-child {
+  margin-right: 12px;
+  color: #6d625b;
+}
+.danh-sach-tom-tat .ten-chon {
+  text-align: right;
+}
+.dong-tong-cong {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 16px 0 4px;
+  padding-top: 12px;
+  font-size: 14px;
+  border-top: 1px solid #e8e3e0;
+}
+.dong-tong-cong strong {
+  font-size: 20px;
+}
+.nut-rong {
+  width: 100%;
+  margin-top: 10px;
+}
+.nut-chu {
+  display: block;
+  width: 100%;
+  margin-top: 14px;
+  font-size: 13px;
+  color: #6d625b;
+  background: none;
+  border: none;
+}
+.nut-chu:hover {
+  color: #b52020;
+  text-decoration: underline;
+}
+.mo-ta-nho {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #6d625b;
+}
+
+/* Kết quả kiểm tra tương thích */
+.ba-o-dem {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.o-dem {
+  padding: 10px;
+  text-align: center;
+  border: 1px solid #e8e3e0;
+  border-radius: 4px;
+}
+.o-dem strong {
+  display: block;
+  font-size: 22px;
+}
+.o-dem span {
+  font-size: 11px;
+  color: #6d625b;
+}
+.o-dem.dat strong { color: #17663a; }
+.o-dem.canh-bao strong { color: #805300; }
+.o-dem.loi strong { color: #b52020; }
+
+.danh-sach-kiem-tra {
+  margin-top: 12px;
+}
+.kiem-tra {
+  margin-bottom: 8px;
+  padding: 10px 12px;
+  font-size: 13px;
+  border-left: 3px solid #e8e3e0;
+  background-color: #fbf8f4;
+}
+.kiem-tra strong {
+  display: block;
+}
+.kiem-tra span {
+  font-size: 12px;
+  color: #6d625b;
+}
+.kiem-tra.dat {
+  border-left-color: #17663a;
+  background-color: #eef7f1;
+}
+.kiem-tra.canh-bao {
+  border-left-color: #c98a00;
+  background-color: #fff7e3;
+}
+.kiem-tra.loi {
+  border-left-color: #b52020;
+  background-color: #fdeeee;
+}
+.cong-suat {
+  margin-top: 16px;
+  padding: 12px;
+  background-color: #fdf3ea;
+  border-radius: 4px;
+}
+.cong-suat p {
+  font-size: 12px;
+  font-weight: 600;
+  color: #b52020;
+}
+.cong-suat strong {
+  font-size: 13px;
+}
+
+/* ================= POP-UP CHỌN LINH KIỆN (xây dựng cấu hình và kiểm tra tương thích) =================
+   Khi bật JavaScript, ô <select> được thay bằng nút "Chọn ..." và cửa sổ <dialog>.
+   Khi tắt JavaScript, các khối dưới đây bị ẩn (thuộc tính hidden), select vẫn dùng được. */
+
+/* --- Khối trong từng ô linh kiện --- */
+.nut-chon {
+  min-height: 40px;
+  padding: 8px 14px;
+  font-size: 13px;
+}
+.linh-kien-da-chon {
+  display: flex;
+  align-items: center;
+  padding: 8px;
+  background-color: #fffbf5;
+  border: 1px solid #e8e3e0;
+  border-radius: 4px;
+}
+.anh-da-chon {
+  width: 48px;
+  height: 48px;
+  margin-right: 12px;
+  object-fit: contain;
+  background-color: #ffffff;
+  border-radius: 4px;
+}
+.chu-da-chon {
+  flex: 1;
+}
+.o-linh-kien-chu .ten-da-chon {
+  margin-bottom: 2px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.o-linh-kien-chu .ma-da-chon {
+  margin-bottom: 0;
+  font-size: 12px;
+  color: #6d625b;
+}
+.gia-da-chon {
+  margin: 0 12px;
+  font-size: 14px;
+  color: #b52020;
+  white-space: nowrap;
+}
+.nut-da-chon {
+  display: flex;
+  flex-shrink: 0;
+}
+.nut-da-chon .nut {
+  min-width: 40px;         /* nút không bị bóp nhỏ khi thiếu chỗ */
+  margin-left: 6px;
+}
+
+/* --- Cửa sổ pop-up --- */
+.popup-linh-kien {
+  width: 960px;
+  max-width: 94%;
+  margin: auto;            /* căn giữa màn hình */
+  padding: 0;
+  background-color: #ffffff;
+  border: none;
+  border-radius: 4px;
+}
+/* Pop-up mở ra: phóng từ 97% lên 100% và hiện dần (opacity 0 -> 1) trong 0,2 giây.
+   [open] = thuộc tính trình duyệt tự thêm khi pop-up đang mở */
+@keyframes popup-hien {
+  from { opacity: 0; transform: scale(0.97); }
+  to   { opacity: 1; transform: scale(1); }
+}
+.popup-linh-kien[open] {
+  animation: popup-hien 0.2s ease-out;
+}
+/* Lớp nền tối phía sau pop-up (trình duyệt tự tạo khi dùng showModal) */
+.popup-linh-kien::backdrop {
+  background-color: rgba(28, 21, 18, 0.55);
+}
+
+.popup-dau {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  color: #ffffff;
+  background-color: #c92525;
+}
+.popup-dau h2 {
+  font-size: 17px;
+  font-weight: 700;
+}
+.popup-dong {
+  width: 36px;
+  height: 36px;
+  padding: 9px;
+  background: none;
+  border: 1px solid #e88b8b;
+  border-radius: 4px;
+}
+.popup-dong:hover {
+  background-color: #ad1d1d;
+}
+.popup-dong:focus-visible {
+  outline-color: #ffffff;
+}
+
+/* Thân pop-up: 2 cột bộ lọc 220px | kết quả */
+.popup-than {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  height: 560px;
+  max-height: 75vh;
+}
+
+/* Cột bộ lọc */
+.popup-loc {
+  padding: 16px;
+  overflow-y: auto;        /* cuộn riêng khi dài */
+  font-size: 13px;
+  background-color: #fefaf4;
+  border-right: 1px solid #e8e3e0;
+}
+.popup-loc-tieu-de {
+  margin-bottom: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #b52020;
+}
+.nhom-loc-popup {
+  margin-bottom: 16px;
+  padding: 0 0 12px 0;
+  border: none;
+  border-bottom: 1px solid #e8e3e0;
+}
+.nhom-loc-popup legend {
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+.nhom-loc-popup label {
+  display: block;
+  padding: 4px 0;
+  color: #4a403a;
+  cursor: pointer;
+}
+.nhom-loc-popup label:hover {
+  color: #b52020;
+}
+.nhom-loc-popup input {
+  margin-right: 6px;
+  vertical-align: middle;
+}
+.popup-loc .nut-chu {
+  margin-top: 0;
+  text-align: left;
+}
+
+/* Cột kết quả */
+.popup-ket-qua {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  overflow: hidden;
+}
+.popup-thanh-tim {
+  display: flex;
+  align-items: center;
+}
+.o-tim-popup {
+  flex: 1;
+  height: 40px;
+}
+.nhan-sap-xep {
+  margin: 0 8px 0 16px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.o-sap-xep-popup {
+  width: 160px;
+  height: 40px;
+}
+.popup-dem {
+  margin: 12px 0 8px;
+  font-size: 13px;
+  color: #6d625b;
+}
+.danh-sach-popup {
+  flex: 1;
+  overflow-y: auto;        /* danh sách dài thì cuộn trong khung */
+  border-top: 1px solid #e8e3e0;
+}
+.popup-trong {
+  padding: 24px 0;
+  font-size: 14px;
+  color: #6d625b;
+  text-align: center;
+}
+
+/* Một dòng sản phẩm trong pop-up */
+.dong-popup {
+  display: flex;
+  align-items: center;
+  padding: 12px 8px;
+  border-bottom: 1px solid #e8e3e0;
+}
+.dong-popup:hover {
+  background-color: #fffbf5;
+}
+.dong-popup.dang-chon {
+  background-color: #f0f8f2;
+}
+.dong-popup-anh {
+  width: 72px;
+  height: 72px;
+  margin-right: 14px;
+  object-fit: contain;
+  background-color: #ffffff;
+  border: 1px solid #e8e3e0;
+  border-radius: 4px;
+}
+.dong-popup-chu {
+  flex: 1;
+  font-size: 12px;
+  color: #6d625b;
+}
+.dong-popup-ten {
+  margin-bottom: 2px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1c1512;
+}
+.dong-popup-ma,
+.dong-popup-thong-so {
+  margin-bottom: 2px;
+}
+.dong-popup-gia {
+  margin-top: 4px;
+}
+.dong-popup-gia strong {
+  margin-right: 6px;
+  font-size: 15px;
+  color: #c92525;
+}
+.dong-popup-gia del {
+  margin-right: 6px;
+}
+.dong-popup-gia .con-hang {
+  padding: 2px 6px;
+  font-size: 11px;
+}
+.dong-popup-canh-bao {
+  margin-top: 6px;
+  font-weight: 600;
+  color: #b52020;
+}
+.nut-them-popup {
+  min-height: 38px;
+  margin-left: 12px;
+  padding: 8px 14px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.dong-popup.dang-chon .nut-them-popup {
+  color: #17663a;
+  border-color: #17663a;
+}
+
+@media (max-width: 1023px) {
+  .cong-cu-hai-cot {
+    grid-template-columns: 1fr;
+  }
+  .hop-tom-tat {
+    position: static;
+  }
+}
+
+/* Máy tính bảng / điện thoại: pop-up gần đầy màn hình, bộ lọc nằm trên danh sách */
+@media (max-width: 767px) {
+  .popup-linh-kien {
+    max-width: 96%;
+  }
+  .popup-than {
+    display: block;
+    height: auto;
+    max-height: 80vh;
+    overflow-y: auto;
+  }
+  .popup-loc {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 16px;
+    border-right: none;
+    border-bottom: 1px solid #e8e3e0;
+  }
+  .popup-loc-tieu-de,
+  .popup-loc .nut-chu {
+    grid-column: 1 / 3;
+  }
+  .popup-ket-qua {
+    overflow: visible;
+  }
+  .danh-sach-popup {
+    overflow-y: visible;
+  }
+  /* Khối đã chọn xuống 2 hàng: (ảnh + tên) rồi (giá + nút) */
+  .linh-kien-da-chon {
+    flex-wrap: wrap;
+  }
+  .chu-da-chon {
+    flex: 1 1 70%;
+  }
+  .gia-da-chon {
+    margin: 8px 0 0 60px;
+  }
+  .nut-da-chon {
+    margin-top: 8px;
+  }
+  .nut-da-chon {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 639px) {
+  .o-linh-kien {
+    padding: 12px;
+  }
+  .popup-thanh-tim {
+    flex-wrap: wrap;
+  }
+  .o-tim-popup {
+    flex: none;
+    width: 100%;
+    margin-bottom: 8px;
+  }
+  .nhan-sap-xep {
+    margin-left: 0;
+  }
+  .o-sap-xep-popup {
+    flex: 1;
+  }
+  .dong-popup {
+    flex-wrap: wrap;
+  }
+  .dong-popup-anh {
+    width: 56px;
+    height: 56px;
+  }
+  .nut-them-popup {
+    width: 100%;
+    margin: 10px 0 0 0;
+  }
+}

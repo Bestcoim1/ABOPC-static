@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thanh toán | ABOPC</title>
+  <link rel="icon" href="../images/brand/abo-logo.svg">
+  <link rel="stylesheet" href="../css/chung.css">
+  <link rel="stylesheet" href="../css/mua-hang.css">
+</head>
+<body>
+  <a class="bo-qua" href="#noi-dung">Đến nội dung chính</a>
+
+  <!-- Đầu trang gọn: chỉ có logo, giúp người mua tập trung vào việc đặt hàng -->
+  <header class="dau-trang gon">
+    <div class="khung">
+      <div class="dau-trang-tren">
+        <a class="logo" href="../index.html">
+          <img src="../images/brand/abo-logo.svg" alt="ABOPC - về trang chủ">
+</a>
+        <a class="nut-icon" href="../san-pham/danh-sach-san-pham.html">Tiếp tục mua sắm</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="noi-dung gon" id="noi-dung">
+    <div class="khung vung-trang">
+      <h1 class="tieu-de-trang">Thanh toán</h1>
+      <p class="mo-ta-trang">Điền thông tin nhận hàng. Đơn hàng là mô phỏng, thanh toán khi nhận hàng (COD).</p>
+
+      <!-- JavaScript hiện thông báo này nếu giỏ hàng đang trống -->
+      <p class="hop-canh-bao" id="canh-bao-trong" hidden>Giỏ hàng của bạn đang trống. <a href="../san-pham/danh-sach-san-pham.html">Mua linh kiện</a> trước khi thanh toán.</p>
+
+      <div class="gio-hai-cot">
+
+        <!-- ===== FORM THÔNG TIN NHẬN HÀNG ===== -->
+        <form class="form-thanh-toan" id="form-thanh-toan" action="#" method="post" novalidate>
+          <fieldset>
+            <legend>1. Thông tin người nhận</legend>
+            <!-- Hiện khi JavaScript đã điền sẵn thông tin giao hàng của lần đặt trước -->
+            <p class="da-dien-san" id="da-dien-san" hidden>
+              Đã điền sẵn thông tin giao hàng lần trước.
+              <button type="button" id="xoa-thong-tin-luu">Xoá thông tin đã lưu</button>
+            </p>
+            <div class="dong-form">
+              <label class="nhan-o" for="ho-ten">Họ và tên *</label>
+              <input class="o-nhap" id="ho-ten" name="ho-ten" type="text" autocomplete="name" required placeholder="Nguyễn Văn A">
+              <p class="bao-loi"></p>
+            </div>
+            <div class="hai-o-form">
+              <div class="dong-form">
+                <label class="nhan-o" for="sdt">Số điện thoại *</label>
+                <input class="o-nhap" id="sdt" name="sdt" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel" required placeholder="0912345678">
+                <p class="bao-loi"></p>
+              </div>
+              <div class="dong-form">
+                <label class="nhan-o" for="email">Email *</label>
+                <input class="o-nhap" id="email" name="email" type="email" autocomplete="email" required placeholder="ban@example.com">
+                <p class="bao-loi"></p>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>2. Địa chỉ giao hàng</legend>
+            <div class="dong-form">
+              <label class="nhan-o" for="dia-chi">Số nhà, tên đường, phường / xã *</label>
+              <input class="o-nhap" id="dia-chi" name="dia-chi" type="text" autocomplete="address-line1" required>
+              <p class="bao-loi"></p>
+            </div>
+            <div class="dong-form">
+              <label class="nhan-o" for="tinh">Tỉnh / thành phố</label>
+              <select class="o-nhap" id="tinh" name="tinh">
+                  <option>Hà Nội</option>
+                  <option>TP. Hồ Chí Minh</option>
+                  <option>Đà Nẵng</option>
+                  <option>Hải Phòng</option>
+                  <option>Cần Thơ</option>
+                  <option>Tỉnh / thành khác</option>
+              </select>
+            </div>
+            <div class="dong-form">
+              <label class="nhan-o" for="ghi-chu">Ghi chú cho người giao hàng</label>
+              <textarea class="o-nhap o-nhieu-dong" id="ghi-chu" name="ghi-chu" rows="3"></textarea>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>3. Phương thức thanh toán</legend>
+            <label class="lua-chon">
+              <input type="radio" name="thanh-toan" value="COD" checked>
+              <span><strong>Thanh toán khi nhận hàng (COD)</strong><br>Trả tiền mặt cho người giao hàng.</span>
+            </label>
+            <label class="lua-chon">
+              <input type="radio" name="thanh-toan" value="Chuyển khoản">
+              <span><strong>Chuyển khoản ngân hàng</strong><br>Mô phỏng, không trừ tiền thật.</span>
+            </label>
+          </fieldset>
+
+          <button class="nut nut-do nut-rong nut-dat" type="submit">Đặt hàng</button>
+        </form>
+
+        <!-- ===== TÓM TẮT ĐƠN (JavaScript điền) ===== -->
+        <div class="hop-tong">
+          <h2>Đơn hàng của bạn</h2>
+          <div class="tom-tat-don" id="tom-tat-don">
+            <p class="ghi-chu-nho-hop">Chưa có sản phẩm.</p>
+          </div>
+          <div class="dong-tien"><span>Tạm tính</span><span id="tam-tinh">0 ₫</span></div>
+          <div class="dong-tien"><span>Phí giao hàng</span><span id="phi-giao">0 ₫</span></div>
+          <div class="dong-tien dong-tong"><span>Tổng cộng</span><span id="tong-cong">0 ₫</span></div>
+          <a class="nut-chu" href="gio-hang.html">← Quay lại giỏ hàng</a>
+        </div>
+      </div>
+
+      <!-- Hộp báo đặt hàng thành công (ẩn cho tới khi đặt xong) -->
+      <div class="hop-thanh-cong" id="dat-thanh-cong" hidden>
+        <h2>Đặt hàng thành công!</h2>
+        <p>Mã đơn của bạn: <strong id="ma-don-moi"></strong></p>
+        <p>Hãy lưu lại mã đơn và email để tra cứu tiến trình giao hàng.</p>
+
+        <!-- Điều gì xảy ra tiếp theo: 4 bước giống thanh tiến trình ở trang Tra cứu đơn -->
+        <div class="buoc-tiep-theo">
+          <h3>Điều gì xảy ra tiếp theo?</h3>
+          <ol>
+            <li class="dang-o"><strong>Đã đặt</strong> – Đơn của bạn đang ở bước này.</li>
+            <li><strong>Đã xác nhận</strong> – Cửa hàng kiểm tra hàng trong kho và xác nhận đơn.</li>
+            <li><strong>Đang giao</strong> – Đơn được đóng gói và giao tới địa chỉ bạn đã nhập.</li>
+            <li><strong>Đã giao</strong> – Bạn kiểm tra hàng rồi thanh toán tiền mặt khi nhận (COD).</li>
+          </ol>
+          <p>Xem đơn đang ở bước nào bất cứ lúc nào tại <a href="../don-hang/tra-cuu-don.html">Tra cứu đơn hàng</a> (nhập mã đơn + email).</p>
+        </div>
+
+        <a class="nut nut-do" href="../don-hang/don-hang-cua-toi.html">Xem đơn hàng</a>
+        <a class="nut nut-vien" href="../san-pham/danh-sach-san-pham.html">Tiếp tục mua sắm</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="chan-trang-gon">
+    <a href="../thong-tin/gioi-thieu.html">ABOPC · Về cửa hàng</a>
+    Đồ án · Giao dịch mô phỏng, không phải giao dịch bán hàng thật
+  </footer>
+
+  <!-- JavaScript (viết với sự hỗ trợ của AI, xem ghi chú đầu mỗi file trong thư mục js/) -->
+  <script src="../js/du-lieu-san-pham.js"></script>
+  <script src="../js/chung.js"></script>
+  <script src="../js/thanh-toan.js"></script>
+</body>
+</html>
