@@ -1,0 +1,15 @@
+---
+layout: null
+permalink: /404.html
+---
+{%- comment -%}
+  Trang lỗi có thể xuất hiện ở bất kỳ thư mục nào. Thêm đường dẫn gốc
+  của GitHub Pages vào các URL nội bộ, giữ nguyên liên kết #noi-dung.
+{%- endcomment -%}
+{%- capture trang -%}{% include_relative 404.html %}{%- endcapture -%}
+{%- assign goc = '/' | relative_url -%}
+{%- assign lien_ket = 'href="' | append: goc -%}
+{%- assign tai_nguyen = 'src="' | append: goc -%}
+{%- assign tim_kiem = 'action="' | append: goc -%}
+{%- assign neo = lien_ket | append: '#' -%}
+{{ trang | replace: 'href="', lien_ket | replace: neo, 'href="#' | replace: 'src="', tai_nguyen | replace: 'action="', tim_kiem }}

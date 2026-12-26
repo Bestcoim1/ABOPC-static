@@ -1,0 +1,4 @@
+# Giữ 404.html dùng cho bản mở trực tiếp trên máy.
+# GitHub Pages tạo bản trực tuyến từ cùng tệp qua 404.liquid.
+exclude:
+  - 404.html
