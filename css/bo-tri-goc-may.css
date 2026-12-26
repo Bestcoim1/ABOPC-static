@@ -1,7 +1,3 @@
-/* Bố trí góc máy. Vị trí và kích thước đồ vật tính theo mặt bàn. */
-
-/* ================= BỐ TRÍ GÓC MÁY ================= */
-
 .dau-goc-may {
   display: flex;
   justify-content: space-between;
@@ -47,21 +43,19 @@
   color: #6d625b;
 }
 
-/* Mặt bàn: nền kẻ ô vuông (mỗi ô = 10cm) */
 .mat-ban {
   position: relative;
   width: 100%;
-  height: 320px;           /* JavaScript tính lại theo tỉ lệ rộng / sâu của bàn */
+  height: 320px;
   background-color: #fbf6f0;
   background-image: linear-gradient(#efe6dc 1px, transparent 1px),
     linear-gradient(90deg, #efe6dc 1px, transparent 1px);
   background-size: 7.14% 16.66%;
   border: 2px solid #c9b8a8;
   border-radius: 4px;
-  overflow: hidden;        /* đồ vật tràn ra ngoài bàn sẽ bị cắt */
+  overflow: hidden;
 }
 
-/* Đồ vật trên bàn: vị trí và kích thước tính bằng % (bàn mặc định 140 × 60 cm) */
 .do-vat {
   position: absolute;
   display: flex;
@@ -116,7 +110,7 @@
   top: 62%;
   width: 4.3%;
   height: 18%;
-  font-size: 0;            /* quá nhỏ, ẩn chữ */
+  font-size: 0;
   background-color: #b9aa9b;
   border-color: #8c7b6c;
   border-radius: 8px;
@@ -163,7 +157,6 @@
   border-radius: 4px;
 }
 
-/* Cột lựa chọn */
 .hop-lua-chon fieldset {
   margin-bottom: 12px;
   padding: 16px;

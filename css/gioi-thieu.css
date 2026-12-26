@@ -1,6 +1,3 @@
-/* Giới thiệu ABOPC */
-
-/* Phần mở đầu căn giữa */
 .mo-dau {
   padding: 96px 0 88px;
   text-align: center;
@@ -35,7 +32,6 @@
   color: #6d625b;
 }
 
-/* Dải 4 số liệu */
 .dai-so-lieu {
   padding: 40px 0;
   background-color: #fefaf4;
@@ -60,7 +56,6 @@
   color: #6d625b;
 }
 
-/* Sứ mệnh: ảnh trái, chữ phải */
 .su-menh {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -101,7 +96,6 @@
   color: #6d625b;
 }
 
-/* Giá trị: 4 hộp */
 .khu-gia-tri {
   padding: 96px 0;
   border-bottom: 1px solid #e8e3e0;
@@ -128,7 +122,7 @@
 }
 .hop-gia-tri:hover {
   border-color: #1c1512;
-  box-shadow: 5px 5px 0 #c92525; /* bóng đặc lệch 5px, không mờ */
+  box-shadow: 5px 5px 0 #c92525;
 }
 .hop-gia-tri h3 {
   margin-bottom: 8px;
@@ -141,7 +135,6 @@
   color: #6d625b;
 }
 
-/* Hành trình */
 .hanh-trinh {
   padding-top: 96px;
   padding-bottom: 64px;
@@ -182,7 +175,6 @@
   color: #6d625b;
 }
 
-/* Hộp kêu gọi cuối trang */
 .hop-keu-goi {
   margin-bottom: 64px;
   padding: 80px 24px;

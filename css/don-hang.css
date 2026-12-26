@@ -1,5 +1,3 @@
-/* Đơn hàng của tôi, tra cứu đơn và đơn khách */
-
 .don {
   margin-bottom: 16px;
   padding: 20px 24px;
@@ -41,7 +39,6 @@
   border-top: 1px solid #e8e3e0;
 }
 
-/* Thanh tiến trình 4 bước */
 .tien-trinh {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr 1fr;
@@ -85,7 +82,7 @@
   margin: 12px 0 16px 20px;
   font-size: 14px;
   line-height: 1.9;
-  list-style: decimal;     /* đánh số 1, 2, 3 */
+  list-style: decimal;
 }
 .ket-qua-tra-cuu {
   margin-top: 24px;

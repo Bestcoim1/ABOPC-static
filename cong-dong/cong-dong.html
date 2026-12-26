@@ -12,7 +12,6 @@
 <body id="dau-trang">
   <a class="bo-qua" href="#noi-dung">Đến nội dung chính</a>
 
-  <!-- ===== ĐẦU TRANG (giống nhau ở mọi trang) ===== -->
   <header class="dau-trang">
     <div class="khung">
       <div class="dau-trang-tren">
@@ -20,7 +19,6 @@
           <img src="../images/brand/abo-logo.svg" alt="ABOPC - về trang chủ">
         </a>
 
-        <!-- Ô tìm kiếm: là một form, bấm "Tìm" sẽ mở trang Sản phẩm kèm từ khoá -->
         <form class="tim-kiem" action="../san-pham/danh-sach-san-pham.html" method="get">
           <label class="an-di" for="tu-khoa">Tìm kiếm sản phẩm</label>
           <input class="o-tim" id="tu-khoa" type="search" name="q" placeholder="Tìm linh kiện, thương hiệu, mẫu mã...">
@@ -41,7 +39,6 @@
             <img class="icon" src="../images/icons/xam/shopping-cart.svg" alt=""><b class="con-so" id="so-gio-hang"></b>
           </a>
 
-          <!-- Menu điện thoại: thẻ <details> tự mở / đóng khi bấm -->
           <details class="menu-dien-thoai" name="dieu-huong">
             <summary class="nut-icon" title="Menu"><img class="icon" src="../images/icons/xam/menu.svg" alt=""></summary>
             <nav class="bang-dien-thoai" aria-label="Điều hướng trên điện thoại">
@@ -79,7 +76,6 @@
         </div>
       </div>
 
-      <!-- Menu ngang (chỉ hiện trên máy tính) -->
       <nav class="menu-ngang" aria-label="Điều hướng chính">
         <a href="../index.html">Trang chủ</a>
 
@@ -140,7 +136,6 @@
   </header>
 
   <main class="noi-dung" id="noi-dung">
-    <!-- ===== PHẦN MỞ ĐẦU: giới thiệu cộng đồng ===== -->
     <div class="mo-dau-trai">
       <div class="khung">
         <p class="chu-nho-do">Cộng đồng ABOPC</p>
@@ -154,12 +149,8 @@
     </div>
 
     <div class="khung vung-trang">
-      <!-- ===== BỐ CỤC 2 CỘT: danh sách bài (trái) + cột phụ (phải) ===== -->
       <div class="bo-cuc-cong-dong">
         <div>
-          <!-- Hàng lọc theo chủ đề + sắp xếp.
-               Bấm thẻ chủ đề sẽ mở lại trang với ?the=itx ... JavaScript đọc tham số này để lọc.
-               Tắt JavaScript thì vẫn thấy đủ các bài. -->
           <div class="thanh-loc-bai">
             <div class="cac-the-loc">
               <a class="the-loc dang-chon" href="cong-dong.html" data-loc="">Tất cả <small>5</small></a>
@@ -178,7 +169,6 @@
             </div>
           </div>
 
-          <!-- Lưới bài đăng: mỗi bài là một thẻ .the-bai -->
           <h2 class="an-di">Bài viết của cộng đồng</h2>
           <div class="luoi-bai" id="luoi-bai">
         <div class="the-bai" data-the="itx open-frame" data-ma="1" data-thich="203" data-diem="4.9" data-thu-tu="1">
@@ -263,7 +253,6 @@
         </div>
           </div>
 
-          <!-- Hiện ra khi chủ đề đang lọc không có bài nào -->
           <div class="hop-trong" id="khong-co-bai" hidden>
             <h1>Chưa có bài trong chủ đề này</h1>
             <p>Hãy là người đầu tiên khoe bộ máy của mình nhé.</p>
@@ -271,7 +260,6 @@
           </div>
         </div>
 
-        <!-- ===== CỘT PHỤ ===== -->
         <aside class="cot-phu">
           <div class="hop-phu">
             <h2>Quy tắc cộng đồng</h2>
@@ -301,9 +289,6 @@
         </aside>
       </div>
 
-      <!-- ===== FORM ĐĂNG THÀNH PHẨM =====
-           Không có máy chủ nên bài mới chỉ được lưu trong trình duyệt (localStorage)
-           và hiện ở đầu danh sách với nhãn "Đang chờ duyệt". -->
       <div class="khu-dang-bai" id="dang-bai">
         <div class="tieu-de-khu-cd">
           <h2>Đăng thành phẩm</h2>
@@ -313,7 +298,6 @@
         <form class="form-dang-bai" id="form-dang-bai" action="#" novalidate>
           <div class="cot-anh">
             <label class="nhan-o" for="anh-bai">Ảnh thành phẩm *</label>
-            <!-- Khung xem trước: JavaScript đặt ảnh vừa chọn vào đây -->
             <div class="xem-truoc" id="xem-truoc">
               <p>Chưa chọn ảnh<br><small>JPG hoặc PNG, tối đa 5 MB</small></p>
             </div>
@@ -369,11 +353,9 @@
         </form>
       </div>
     </div>
-    <!-- Link về đầu trang: trỏ tới <body id="dau-trang"> -->
     <p class="len-dau khung"><a href="#dau-trang">Lên đầu trang</a></p>
   </main>
 
-  <!-- ===== CHÂN TRANG (giống nhau ở mọi trang) ===== -->
   <footer class="chan-trang">
     <div class="khung">
       <div class="chan-trang-cot">
@@ -421,7 +403,6 @@
     </div>
   </footer>
 
-  <!-- JavaScript (viết với sự hỗ trợ của AI, xem ghi chú đầu mỗi file trong thư mục js/) -->
   <script src="../js/du-lieu-san-pham.js"></script>
   <script src="../js/chung.js"></script>
   <script src="../js/cong-dong.js"></script>

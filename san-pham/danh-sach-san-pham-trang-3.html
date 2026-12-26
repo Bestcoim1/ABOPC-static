@@ -11,7 +11,6 @@
 <body id="dau-trang">
   <a class="bo-qua" href="#noi-dung">Đến nội dung chính</a>
 
-  <!-- ===== ĐẦU TRANG (giống nhau ở mọi trang) ===== -->
   <header class="dau-trang">
     <div class="khung">
       <div class="dau-trang-tren">
@@ -19,7 +18,6 @@
           <img src="../images/brand/abo-logo.svg" alt="ABOPC - về trang chủ">
         </a>
 
-        <!-- Ô tìm kiếm: là một form, bấm "Tìm" sẽ mở trang Sản phẩm kèm từ khoá -->
         <form class="tim-kiem" action="danh-sach-san-pham.html" method="get">
           <label class="an-di" for="tu-khoa">Tìm kiếm sản phẩm</label>
           <input class="o-tim" id="tu-khoa" type="search" name="q" placeholder="Tìm linh kiện, thương hiệu, mẫu mã...">
@@ -40,7 +38,6 @@
             <img class="icon" src="../images/icons/xam/shopping-cart.svg" alt=""><b class="con-so" id="so-gio-hang"></b>
           </a>
 
-          <!-- Menu điện thoại: thẻ <details> tự mở / đóng khi bấm -->
           <details class="menu-dien-thoai" name="dieu-huong">
             <summary class="nut-icon" title="Menu"><img class="icon" src="../images/icons/xam/menu.svg" alt=""></summary>
             <nav class="bang-dien-thoai" aria-label="Điều hướng trên điện thoại">
@@ -78,7 +75,6 @@
         </div>
       </div>
 
-      <!-- Menu ngang (chỉ hiện trên máy tính) -->
       <nav class="menu-ngang" aria-label="Điều hướng chính">
         <a href="../index.html">Trang chủ</a>
 
@@ -141,7 +137,6 @@
   <main class="noi-dung" id="noi-dung">
     <div class="khung vung-trang">
 
-      <!-- Nhóm sản phẩm -->
       <div class="thanh-nhom">
       <a class="nut-nhom dang-chon" href="danh-sach-san-pham.html">Linh kiện</a>
       <a class="nut-nhom" href="../cong-cu/xay-dung-cau-hinh.html">PC Chơi game &amp; Học tập</a>
@@ -155,7 +150,6 @@
 
       <div class="trang-danh-sach">
 
-        <!-- ===== CỘT TRÁI: BỘ LỌC ===== -->
         <h2 class="an-di">Bộ lọc sản phẩm</h2>
         <aside class="bo-loc">
           <h3>Danh mục</h3>
@@ -172,9 +166,6 @@
             <a class="muc-loc" href="danh-sach-san-pham.html?danh-muc=M%C3%A0n%20h%C3%ACnh%20v%C3%A0%20gi%C3%A1%20%C4%91%E1%BB%A1"><span>Màn hình và giá đỡ</span><span>6</span></a>
           </div>
 
-          <!-- Form lọc: bấm "Áp dụng" thì các lựa chọn được gửi lên địa chỉ trang (?gia-tu=...&hang=...) -->
-          <!-- Trên điện thoại, phần lọc này được thu gọn (bấm dòng tiêu đề để mở).
-               Thẻ <details open> mặc định mở; JavaScript đóng lại khi màn hình hẹp. -->
           <details class="loc-them" id="loc-them" open>
             <summary>Lọc theo giá, tình trạng, thương hiệu <span id="dem-loc"></span></summary>
           <form id="bo-loc" action="danh-sach-san-pham.html" method="get">
@@ -281,7 +272,6 @@
           </details>
         </aside>
 
-        <!-- ===== CỘT PHẢI: SẢN PHẨM ===== -->
         <div class="cot-sanpham">
           <div class="thanh-tren">
             <p><strong id="tong-so">26</strong> sản phẩm</p>
@@ -509,8 +499,6 @@
       </div>
     </div>
 
-    <!-- KHUÔN THẺ SẢN PHẨM: thẻ <template> không hiển thị.
-         JavaScript (danh-sach.js) sao chép khuôn này để hiện kết quả tìm kiếm / lọc. -->
     <template id="khuon-sanpham">
       <div class="sanpham">
         <span class="sanpham-nhan"></span>
@@ -534,11 +522,9 @@
         </div>
       </div>
     </template>
-    <!-- Link về đầu trang: trỏ tới <body id="dau-trang"> -->
     <p class="len-dau khung"><a href="#dau-trang">Lên đầu trang</a></p>
   </main>
 
-  <!-- ===== CHÂN TRANG (giống nhau ở mọi trang) ===== -->
   <footer class="chan-trang">
     <div class="khung">
       <div class="chan-trang-cot">
@@ -586,7 +572,6 @@
     </div>
   </footer>
 
-  <!-- JavaScript (viết với sự hỗ trợ của AI, xem ghi chú đầu mỗi file trong thư mục js/) -->
   <script src="../js/du-lieu-san-pham.js"></script>
   <script src="../js/chung.js"></script>
   <script src="../js/danh-sach.js"></script>

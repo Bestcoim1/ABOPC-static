@@ -1,12 +1,9 @@
-/* Lỗi 404 và tìm kiếm khi không tìm thấy sản phẩm */
-
 .trang-404 {
   max-width: 640px;
   margin: 0 auto;
   padding: 80px 16px;
   text-align: center;
 }
-/* viết ".trang-404 .so-404" để mạnh hơn ".trang-404 p" ở dưới, nếu không số 404 bị nhỏ lại */
 .trang-404 .so-404 {
   margin-bottom: 0;
   font-size: 72px;
@@ -25,8 +22,6 @@
   color: #6d625b;
 }
 
-/* Ô tìm kiếm trên trang lỗi: ô nhập và nút nằm chung một hàng (Flexbox).
-   Dùng chung cho 404.html và san-pham/khong-tim-thay-san-pham.html */
 .tim-404 {
   display: flex;
   max-width: 440px;
@@ -37,7 +32,6 @@
   margin-right: 8px;
 }
 
-/* Các trang hay dùng: lưới 3 cột */
 .lien-ket-404 {
   margin-top: 32px;
   padding-top: 28px;
@@ -67,7 +61,7 @@
 .luoi-lien-ket-404 a:hover {
   color: #b52020;
   border-color: #1c1512;
-  box-shadow: 5px 5px 0 #c92525; /* bóng đặc lệch 5px, không mờ */
+  box-shadow: 5px 5px 0 #c92525;
 }
 
 @media (max-width: 639px) {

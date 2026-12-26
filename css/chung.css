@@ -1,43 +1,3 @@
-/*
-  =====================================================================
-  FILE CSS CHUNG — trang nào cũng nạp file này
-  =====================================================================
-  Nội dung:
-    1. Font chữ và cài đặt chung (reset)
-    2. Khung nội dung (.khung)
-    3. Đầu trang (header) + menu
-    4. Chân trang (footer)
-    5. Nút bấm (.nut)
-    6. Thẻ sản phẩm (.sanpham)
-    7. Các phần nhỏ dùng nhiều nơi: đường dẫn, tiêu đề trang, ô nhập, phân trang
-    8. Responsive (màn hình máy tính bảng, điện thoại)
-
-  KỸ THUẬT:
-    - margin, padding, text-align để căn chỉnh
-    - display: flex  -> xếp các phần tử thành một HÀNG (ví dụ: logo, ô tìm, các nút)
-    - display: grid  -> chia thành nhiều CỘT đều nhau (ví dụ: lưới sản phẩm)
-    - position: fixed -> đầu trang luôn dính ở trên khi cuộn
-    - :hover -> đổi màu khi rê chuột
-
-  PHONG CÁCH "KỸ THUẬT, GÓC CẠNH" (chốt 14/12/2026, áp dụng cho mọi file CSS):
-    - Khối nội dung, thẻ, ảnh, banner: góc vuông (border-radius: 0)
-    - Thứ để bấm (nút, ô nhập, nhãn nhỏ): bo nhẹ 3-4px để dễ nhận ra là bấm được
-    - Viền khối dùng màu sẫm #3a2f2b; đường kẻ bên trong vẫn xám nhạt #e8e3e0
-    - Tiêu đề trang / tiêu đề khu có vạch đỏ bên trái (border-left: 6px)
-    - Rê chuột vào thẻ: bóng đặc lệch 5px, không mờ (box-shadow: 5px 5px 0 #c92525)
-    - @media -> đổi bố cục khi màn hình nhỏ
-
-  Bảng màu dùng trong toàn bộ website:
-    #fffbf5  nền trang (trắng ngà)        #1c1512  chữ chính
-    #ffffff  nền thẻ                      #6d625b  chữ phụ (xám nâu)
-    #fdf3ea  nền ô tìm kiếm, mục đang chọn #c92525  đỏ (nút chính)
-    #f7f0e7  nền dải màu be               #ad1d1d  đỏ đậm (khi rê chuột)
-    #e8e3e0  màu đường viền               #b52020  đỏ cho chữ, liên kết
-*/
-
-/* ============ 1. FONT CHỮ VÀ CÀI ĐẶT CHUNG ============ */
-
-/* Font Inter để sẵn trong thư mục fonts/ (không cần Internet) */
 @font-face {
   font-family: "Inter";
   src: url("../fonts/inter-latin-wght-normal.woff2") format("woff2");
@@ -58,8 +18,6 @@
     U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
 }
 
-/* Xoá khoảng cách mặc định của trình duyệt.
-   box-sizing: border-box -> width đã bao gồm cả padding và border */
 * {
   margin: 0;
   padding: 0;
@@ -75,8 +33,8 @@ body {
 }
 
 a {
-  color: inherit;          /* lấy màu chữ của phần tử cha */
-  text-decoration: none;   /* bỏ gạch chân */
+  color: inherit;
+  text-decoration: none;
 }
 
 img {
@@ -85,14 +43,14 @@ img {
 }
 
 ul {
-  list-style: none;        /* bỏ dấu chấm đầu dòng */
+  list-style: none;
 }
 
 button,
 input,
 select,
 textarea {
-  font-family: inherit;    /* ô nhập và nút dùng cùng font với trang */
+  font-family: inherit;
   font-size: 14px;
   color: #1c1512;
 }
@@ -101,7 +59,6 @@ button {
   cursor: pointer;
 }
 
-/* Viền đỏ hiện ra khi dùng phím Tab (người dùng bàn phím biết mình đang ở đâu) */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
@@ -111,13 +68,10 @@ summary:focus-visible {
   outline-offset: 3px;
 }
 
-/* Phần tử có thuộc tính hidden luôn bị ẩn (JavaScript bỏ hidden để hiện ra).
-   Cần !important vì nếu không, một class có display: flex / grid sẽ làm nó hiện lại. */
 [hidden] {
   display: none !important;
 }
 
-/* Icon: là ảnh SVG nhỏ. Thư mục icons/do = màu đỏ, icons/xam = màu xám... */
 .icon {
   display: inline-block;
   width: 18px;
@@ -129,7 +83,6 @@ summary:focus-visible {
   height: 14px;
 }
 
-/* Chữ chỉ dành cho trình đọc màn hình (người khiếm thị), mắt thường không thấy */
 .an-di {
   position: absolute;
   width: 1px;
@@ -139,7 +92,6 @@ summary:focus-visible {
   white-space: nowrap;
 }
 
-/* Liên kết "Đến nội dung chính": chỉ hiện khi bấm phím Tab lần đầu */
 .bo-qua {
   position: absolute;
   top: -100px;
@@ -153,40 +105,31 @@ summary:focus-visible {
   top: 8px;
 }
 
-
-/* ============ 2. KHUNG NỘI DUNG ============ */
-
-/* Khung rộng tối đa 1280px, nằm giữa màn hình (margin trái phải auto) */
 .khung {
   max-width: 1280px;
   margin: 0 auto;
   padding: 0 32px;
 }
 
-/* Nội dung chính: chừa 109px phía trên vì đầu trang cố định cao 109px */
 .noi-dung {
   padding-top: 109px;
   min-height: 600px;
 }
 
-
-/* ============ 3. ĐẦU TRANG (HEADER) ============ */
-
 .dau-trang {
-  position: fixed;         /* dính ở trên cùng khi cuộn */
+  position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   height: 109px;
-  z-index: 50;             /* nằm đè lên nội dung khác */
+  z-index: 50;
   background-color: #fffbf5;
   border-bottom: 1px solid #e8e3e0;
 }
 
-/* Hàng trên: logo - ô tìm kiếm - các nút */
 .dau-trang-tren {
   display: flex;
-  align-items: center;     /* căn giữa theo chiều dọc */
+  align-items: center;
   height: 64px;
 }
 
@@ -199,7 +142,7 @@ summary:focus-visible {
 .tim-kiem {
   display: flex;
   min-width: 0;
-  flex: 1;                 /* chiếm hết phần rộng còn lại */
+  flex: 1;
   margin: 0 24px;
 }
 .o-tim {
@@ -226,13 +169,12 @@ summary:focus-visible {
   background-color: #ad1d1d;
 }
 
-/* Các nút icon bên phải */
 .dau-trang-nut {
   display: flex;
   align-items: center;
 }
 .nut-icon {
-  position: relative;      /* để đặt con số giỏ hàng ở góc */
+  position: relative;
   display: flex;
   align-items: center;
   height: 44px;
@@ -251,7 +193,6 @@ summary:focus-visible {
   white-space: nowrap;
 }
 
-/* Con số nhỏ màu đỏ trên icon giỏ hàng / yêu thích (JavaScript điền số) */
 .con-so {
   position: absolute;
   top: 4px;
@@ -268,10 +209,9 @@ summary:focus-visible {
   border-radius: 8px;
 }
 .con-so:empty {
-  display: none;           /* chưa có số thì ẩn */
+  display: none;
 }
 
-/* Hàng dưới: menu ngang */
 .menu-ngang {
   display: flex;
   align-items: center;
@@ -291,7 +231,6 @@ summary:focus-visible {
 .menu-con > summary:hover {
   color: #b52020;
 }
-/* Mục của trang đang xem */
 .menu-ngang .dang-xem,
 .menu-con[open] > summary,
 .bang-dien-thoai a[aria-current="page"] {
@@ -299,7 +238,6 @@ summary:focus-visible {
   background-color: #fdf3ea;
 }
 
-/* Menu xổ xuống dùng thẻ <details>: bấm vào <summary> để mở, bấm lần nữa để đóng */
 .menu-con {
   position: relative;
 }
@@ -313,7 +251,7 @@ summary:focus-visible {
   overscroll-behavior: contain;
 }
 .menu-con > summary {
-  list-style: none;        /* bỏ hình tam giác mặc định */
+  list-style: none;
   cursor: pointer;
 }
 .menu-con > summary::-webkit-details-marker {
@@ -323,7 +261,6 @@ summary:focus-visible {
   margin-left: 4px;
 }
 
-/* Bảng menu "Sản phẩm" chia 3 cột */
 .bang-menu {
   position: absolute;
   top: 100%;
@@ -372,7 +309,6 @@ summary:focus-visible {
   color: #6d625b;
 }
 
-/* Bảng menu "Công cụ" */
 .bang-cong-cu {
   position: absolute;
   top: 100%;
@@ -404,7 +340,6 @@ summary:focus-visible {
   color: #6d625b;
 }
 
-/* Menu cho điện thoại (nút ba gạch) – trên máy tính thì ẩn */
 .menu-dien-thoai {
   display: none;
 }
@@ -421,7 +356,7 @@ summary:focus-visible {
   width: 100%;
   max-height: min(520px, calc(100vh - 109px));
   overscroll-behavior: contain;
-  overflow-y: auto;        /* menu dài thì cuộn bên trong */
+  overflow-y: auto;
   padding: 8px 16px 16px;
   background-color: #fffbf5;
   border-top: 1px solid #e8e3e0;
@@ -463,9 +398,6 @@ summary:focus-visible {
   border-top: 1px solid #e8e3e0;
 }
 
-
-/* ============ 4. CHÂN TRANG (FOOTER) ============ */
-
 .chan-trang {
   margin-top: 0;
   background-color: #fefaf4;
@@ -477,7 +409,7 @@ summary:focus-visible {
 }
 .chan-trang-cot {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr;   /* cột đầu rộng gấp đôi */
+  grid-template-columns: 2fr 1fr 1fr 1fr;
   gap: 40px;
 }
 .chan-trang-gioi-thieu .logo {
@@ -501,7 +433,7 @@ summary:focus-visible {
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 1.2px;
-  text-transform: uppercase;   /* chữ in hoa */
+  text-transform: uppercase;
 }
 .chan-trang li {
   margin-bottom: 10px;
@@ -517,7 +449,7 @@ summary:focus-visible {
 }
 .chan-trang-duoi {
   display: flex;
-  justify-content: space-between;   /* chữ bên trái, liên kết bên phải */
+  justify-content: space-between;
   align-items: center;
   margin-top: 48px;
   padding-top: 24px;
@@ -528,7 +460,6 @@ summary:focus-visible {
   color: #6d625b;
 }
 
-/* Đầu trang và chân trang gọn cho giỏ hàng, thanh toán, đăng nhập */
 .dau-trang.gon {
   height: 64px;
 }
@@ -549,10 +480,6 @@ summary:focus-visible {
   margin-right: 12px;
 }
 
-
-/* ============ 5. NÚT BẤM ============ */
-
-/* Nút cơ bản: chữ và icon nằm giữa */
 .nut {
   display: inline-flex;
   justify-content: center;
@@ -563,8 +490,6 @@ summary:focus-visible {
   font-weight: 600;
   border-radius: 4px;
 }
-/* Nút lún xuống một chút khi bấm (:active = lúc đang nhấn chuột / chạm tay).
-   scale(0.97) = thu nhỏ còn 97%; transition giúp lún và bật lại mượt trong 0,15 giây */
 .nut {
   transition: transform 0.15s ease-out;
 }
@@ -572,7 +497,6 @@ summary:focus-visible {
   transform: scale(0.97);
 }
 
-/* Nút đỏ (nút chính) */
 .nut-do {
   color: #ffffff;
   background-color: #c92525;
@@ -582,7 +506,6 @@ summary:focus-visible {
   background-color: #ad1d1d;
 }
 
-/* Nút viền (nút phụ) */
 .nut-vien {
   color: #1c1512;
   background-color: #ffffff;
@@ -593,13 +516,11 @@ summary:focus-visible {
   border-color: #b52020;
 }
 
-/* Nút bị khoá (ví dụ: sản phẩm hết hàng) */
 .nut:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
 
-/* Liên kết chữ đỏ có mũi tên "Xem tất cả →" */
 .lien-ket-do {
   display: inline-flex;
   align-items: center;
@@ -611,23 +532,18 @@ summary:focus-visible {
   text-decoration: underline;
 }
 
-
-/* ============ 6. THẺ SẢN PHẨM ============ */
-
-/* Lưới sản phẩm: 4 cột bằng nhau, cách nhau 16px */
 .luoi-sanpham {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr 1fr;
   gap: 16px;
 }
 
-/* Lưới 3 cột (trang khuyến mãi, sản phẩm gợi ý) */
 .luoi-sanpham.ba-cot {
   grid-template-columns: 1fr 1fr 1fr;
 }
 
 .sanpham {
-  position: relative;      /* để đặt nhãn giảm giá và nút tim ở góc */
+  position: relative;
   display: flex;
   flex-direction: column;
   background-color: #ffffff;
@@ -637,10 +553,9 @@ summary:focus-visible {
 }
 .sanpham:hover {
   border-color: #1c1512;
-  box-shadow: 5px 5px 0 #c92525; /* bóng đặc lệch 5px, không mờ */
+  box-shadow: 5px 5px 0 #c92525;
 }
 
-/* Nhãn góc trái: "−9%" (đỏ) hoặc "Mới" (đen) */
 .sanpham-nhan {
   position: absolute;
   top: 12px;
@@ -657,7 +572,6 @@ summary:focus-visible {
   background-color: #1c1512;
 }
 
-/* Nút trái tim góc phải */
 .sanpham-tim {
   position: absolute;
   top: 12px;
@@ -678,7 +592,6 @@ summary:focus-visible {
   border-color: #b52020;
 }
 
-/* Khung ảnh */
 .sanpham-anh {
   position: relative;
   display: block;
@@ -689,7 +602,7 @@ summary:focus-visible {
   width: 100%;
   height: 100%;
   padding: 40px 24px 20px;
-  object-fit: contain;     /* ảnh vừa khung, không bị méo */
+  object-fit: contain;
 }
 .sanpham-anh .het-hang {
   position: absolute;
@@ -704,7 +617,6 @@ summary:focus-visible {
   border-radius: 3px;
 }
 
-/* Phần chữ */
 .sanpham-chu {
   display: flex;
   flex-direction: column;
@@ -752,7 +664,6 @@ summary:focus-visible {
   color: #c92525;
 }
 
-/* Thông số: tên bên trái, giá trị bên phải */
 .thong-so {
   margin-bottom: 8px;
   font-size: 13px;
@@ -775,7 +686,7 @@ summary:focus-visible {
   color: #6d625b;
 }
 .gia {
-  margin-top: auto;        /* đẩy giá và nút xuống đáy thẻ */
+  margin-top: auto;
   margin-bottom: 8px;
 }
 .gia strong {
@@ -788,18 +699,17 @@ summary:focus-visible {
   color: #6d625b;
 }
 
-/* 3 nút: "Thêm vào giỏ" trải hết hàng, 2 nút nhỏ nằm cùng hàng bên dưới */
 .sanpham-nut {
   display: grid;
   grid-template-columns: 1fr 92px;
   gap: 8px;
 }
 .sanpham-nut .nut-gio {
-  grid-column: 1 / 3;      /* chiếm cả 2 cột */
+  grid-column: 1 / 3;
   font-size: 13px;
 }
 .nut-nho {
-  white-space: nowrap;     /* chữ không xuống dòng */
+  white-space: nowrap;
   min-height: 40px;
   padding: 6px 8px;
   font-size: 12.5px;
@@ -812,10 +722,6 @@ summary:focus-visible {
   background-color: #fdf3ea;
 }
 
-
-/* ============ 7. CÁC PHẦN DÙNG NHIỀU NƠI ============ */
-
-/* Đường dẫn: Trang chủ > Sản phẩm > CPU */
 .duong-dan {
   display: flex;
   flex-wrap: wrap;
@@ -831,7 +737,6 @@ summary:focus-visible {
   margin: 0 8px;
 }
 
-/* Tiêu đề trang */
 .vung-trang {
   padding-top: 28px;
   padding-bottom: 64px;
@@ -849,7 +754,7 @@ summary:focus-visible {
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.8px;
-  border-left: 6px solid #c92525; /* vạch đỏ trước tiêu đề */
+  border-left: 6px solid #c92525;
   padding-left: 12px;
 }
 .mo-ta-trang {
@@ -858,7 +763,6 @@ summary:focus-visible {
   color: #6d625b;
 }
 
-/* Ô nhập liệu trong form */
 .o-nhap {
   width: 100%;
   height: 44px;
@@ -885,7 +789,6 @@ summary:focus-visible {
   color: #b52020;
 }
 
-/* Hộp thông báo trống (giỏ hàng trống, chưa có đơn…) */
 .hop-trong {
   max-width: 420px;
   margin: 0 auto;
@@ -903,7 +806,6 @@ summary:focus-visible {
   color: #6d625b;
 }
 
-/* Phân trang: Trước 1 2 3 Sau */
 .phan-trang {
   display: flex;
   justify-content: center;
@@ -936,7 +838,6 @@ summary:focus-visible {
   background-color: #f5f1ec;
 }
 
-/* Thông báo nhỏ hiện lên góc dưới khi thêm vào giỏ (JavaScript tạo ra) */
 .thong-bao {
   position: fixed;
   right: 16px;
@@ -955,7 +856,6 @@ summary:focus-visible {
   font-weight: 600;
   text-decoration: underline;
 }
-/* Nút trong thông báo, ví dụ "Hoàn tác" khi vừa xoá món khỏi giỏ */
 .thong-bao button {
   margin-left: 10px;
   padding: 4px 10px;
@@ -972,8 +872,6 @@ summary:focus-visible {
   background-color: #fdf3ea;
 }
 
-/* Link chữ "Lên đầu trang" ở cuối các trang dài.
-   href="#dau-trang" trỏ tới <body id="dau-trang">, không cần JavaScript. */
 .len-dau {
   margin-top: 32px;
   text-align: right;
@@ -992,16 +890,10 @@ summary:focus-visible {
   background-color: #1c1512;
 }
 
-
-/* Hộp thông báo nhỏ màu đỏ khi có lỗi (ví dụ: bảng so sánh đã đủ 3 món) */
 .thong-bao.thong-bao-loi {
   background-color: #b52020;
 }
 
-
-/* ============ 7b. TRẠNG THÁI LỖI DÙNG CHUNG ============ */
-
-/* Hàng nút nằm ngang trong hộp trống / hộp lỗi */
 .hang-nut {
   display: flex;
   flex-wrap: wrap;
@@ -1011,7 +903,6 @@ summary:focus-visible {
   margin: 0 6px 10px;
 }
 
-/* Danh sách gợi ý (ví dụ: "Kiểm tra lại chính tả") */
 .goi-y {
   margin: 0 auto 20px;
   padding: 14px 18px 14px 34px;
@@ -1026,7 +917,6 @@ summary:focus-visible {
   margin-bottom: 4px;
 }
 
-/* Thẻ chữ nhỏ bấm được: từ khoá gợi ý, danh mục, bộ lọc đang dùng */
 .cac-the {
   display: flex;
   flex-wrap: wrap;
@@ -1059,7 +949,6 @@ summary:focus-visible {
   color: #6d625b;
 }
 
-/* Hộp cảnh báo có nội dung và nút hành động */
 .canh-bao {
   display: flex;
   align-items: flex-start;
@@ -1082,20 +971,17 @@ summary:focus-visible {
   padding: 6px 12px;
   font-size: 13px;
 }
-/* Màu đỏ: lỗi phải sửa mới đi tiếp được */
 .canh-bao-do {
   color: #8f1c1c;
   background-color: #fdeeee;
   border-color: #f1c0c0;
 }
-/* Màu vàng: lưu ý, vẫn đi tiếp được */
 .canh-bao-vang {
   color: #6e4a00;
   background-color: #fff8e6;
   border-color: #f0d68f;
 }
 
-/* Thanh báo mất mạng: dính ở đáy màn hình */
 .thanh-mat-mang {
   position: fixed;
   left: 0;
@@ -1109,23 +995,17 @@ summary:focus-visible {
   background-color: #1c1512;
 }
 
-/* Ảnh không tải được: JavaScript đổi sang ảnh thay thế và thêm class này */
 img.anh-loi {
   object-fit: cover;
   background-color: #f3f0ec;
 }
 
-
-/* ============ 8. RESPONSIVE ============ */
-
-/* Màn hình dưới 1280px: lưới sản phẩm còn 3 cột */
 @media (max-width: 1279px) {
   .luoi-sanpham {
     grid-template-columns: 1fr 1fr 1fr;
   }
 }
 
-/* Máy tính bảng và điện thoại (dưới 1024px) */
 @media (max-width: 1023px) {
   .khung {
     padding: 0 20px;
@@ -1136,7 +1016,6 @@ img.anh-loi {
   .noi-dung {
     padding-top: 111px;
   }
-  /* Đầu trang thành 2 hàng: hàng 1 logo + nút, hàng 2 ô tìm kiếm */
   .dau-trang-tren {
     flex-wrap: wrap;
     height: auto;
@@ -1146,10 +1025,10 @@ img.anh-loi {
     padding-top: 5px;
   }
   .dau-trang-nut {
-    margin-left: auto;     /* đẩy các nút sang phải */
+    margin-left: auto;
   }
   .tim-kiem {
-    order: 3;              /* ô tìm kiếm xuống hàng cuối */
+    order: 3;
     width: 100%;
     flex: none;
     margin: 0;
@@ -1179,12 +1058,10 @@ img.anh-loi {
   }
 }
 
-/* Điện thoại (dưới 640px) */
 @media (max-width: 639px) {
   .khung {
     padding: 0 16px;
   }
-  /* Hộp cảnh báo: nút xuống dòng dưới chữ */
   .canh-bao {
     flex-wrap: wrap;
   }
@@ -1198,7 +1075,6 @@ img.anh-loi {
   .tieu-de-trang {
     font-size: 26px;
   }
-  /* Ô nhập chữ 16px: nhỏ hơn thì iPhone tự phóng to trang khi bấm vào ô */
   input,
   select,
   textarea,
@@ -1207,8 +1083,6 @@ img.anh-loi {
     font-size: 16px;
   }
 
-  /* Thẻ sản phẩm (sửa 15/12): 2 thẻ dọc mỗi hàng thay vì 1 thẻ nằm ngang,
-     ẩn bớt chữ phụ (loại, mã, thông số, đánh giá) để thẻ gọn, xem được nhiều món hơn */
   .luoi-sanpham,
   .luoi-sanpham.ba-cot {
     grid-template-columns: 1fr 1fr;
@@ -1256,7 +1130,6 @@ img.anh-loi {
   .gia del {
     margin-left: 0;
   }
-  /* 3 nút xếp dọc, mỗi nút trải hết chiều ngang thẻ */
   .sanpham-nut {
     grid-template-columns: 1fr;
     gap: 6px;
@@ -1280,7 +1153,6 @@ img.anh-loi {
   }
 }
 
-/* Điện thoại nhỏ (dưới 390px) */
 @media (max-width: 389px) {
   .logo img {
     width: 96px;
@@ -1298,11 +1170,6 @@ img.anh-loi {
   }
 }
 
-/* =====================================================================
-   HIỆU ỨNG RUNG KHI NHẬP SAI (thêm 14/12/2026)
-   JavaScript thêm class "rung" vào ô hoặc hộp bị sai (xem hàm rungLen trong js/chung.js).
-   @keyframes mô tả từng bước: lệch trái 6px, phải 6px, nhỏ dần rồi về chỗ cũ.
-   ===================================================================== */
 @keyframes rung {
   0%   { transform: translateX(0); }
   20%  { transform: translateX(-6px); }
@@ -1315,7 +1182,6 @@ img.anh-loi {
   animation: rung 0.35s ease-out;
 }
 
-/* Người dùng bật "giảm chuyển động" trong máy thì tắt các hiệu ứng trên */
 @media (prefers-reduced-motion: reduce) {
   .rung {
     animation: none;
@@ -1328,10 +1194,6 @@ img.anh-loi {
     animation: none;
   }
 }
-
-/* ============ 9. THÀNH PHẦN DÙNG CHUNG GIỮA CÁC NHÓM TRANG ============ */
-
-/* Mở đầu trang khuyến mãi và cộng đồng */
 
 .mo-dau-trai {
   padding: 64px 0 56px;
@@ -1362,7 +1224,6 @@ img.anh-loi {
   color: #6d625b;
 }
 
-
 .mo-dau-trai h1 span {
   color: #dc2626;
 }
@@ -1373,7 +1234,6 @@ img.anh-loi {
   }
 }
 
-/* Hàng nút canh trái (khác .hang-nut của chung.css là canh giữa) */
 .hang-nut-trai {
   display: flex;
   flex-wrap: wrap;
@@ -1385,13 +1245,10 @@ img.anh-loi {
   margin: 0 10px 10px 0;
 }
 
-/* Dấu "/" giữa các mục của đường dẫn */
 .duong-dan .gach {
   margin: 0 8px;
   color: #b5aca6;
 }
-
-/* Form tài khoản và đơn hàng */
 
 .hop-quen-mat-khau .mo-ta-nho,
 .form-tai-khoan .mo-ta-nho,
@@ -1404,7 +1261,7 @@ img.anh-loi {
 
 .gio-hai-cot .nut-rong,
 .form-tai-khoan .nut-rong {
-  width: 100%;             /* nút trải hết chiều ngang */
+  width: 100%;
   margin-top: 12px;
 }
 
@@ -1415,16 +1272,12 @@ img.anh-loi {
   background-color: #fdf3f3;
 }
 
-/* Ô nhập trong hồ sơ cá nhân và cộng đồng */
-
-/* Hai ô nằm cạnh nhau */
 .form-ho-so .hai-o,
 .form-dang-bai .hai-o {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 16px;
 }
-/* Ô nhập nhiều dòng */
 .o-nhap.o-dai {
   height: auto;
   padding: 10px 12px;

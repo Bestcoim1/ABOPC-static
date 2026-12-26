@@ -1,8 +1,3 @@
-/* Danh mục, bộ lọc và kết quả trên ba trang danh sách */
-
-/* ================= TRANG DANH SÁCH ================= */
-
-/* Các nút nhóm sản phẩm ở trên cùng */
 .thanh-nhom {
   display: flex;
   overflow-x: auto;
@@ -28,7 +23,6 @@
   border-color: #dc2626;
 }
 
-/* Bố cục 2 cột: bộ lọc | sản phẩm */
 .trang-danh-sach {
   display: grid;
   grid-template-columns: 230px 1fr;
@@ -36,7 +30,6 @@
   margin-top: 36px;
 }
 
-/* ----- Cột bộ lọc ----- */
 .bo-loc {
   padding-right: 24px;
   font-size: 14px;
@@ -88,7 +81,6 @@
   font-size: 14px;
 }
 
-/* Một dòng có ô tick (checkbox) */
 .o-chon {
   display: flex;
   align-items: center;
@@ -99,7 +91,7 @@
   width: 16px;
   height: 16px;
   margin-right: 12px;
-  accent-color: #c92525;   /* tô màu đỏ cho ô tick */
+  accent-color: #c92525;
 }
 .o-chon span {
   flex: 1;
@@ -127,7 +119,6 @@
   text-decoration: underline;
 }
 
-/* ----- Cột sản phẩm ----- */
 .thanh-tren {
   display: flex;
   justify-content: space-between;
@@ -163,8 +154,6 @@
   color: #6d625b;
 }
 
-/* Thông báo khi lọc không ra sản phẩm nào (JavaScript chèn vào) */
-/* Hộp "không có sản phẩm" ở cột phải (không tìm thấy / lọc quá chặt / danh mục trống) */
 .hop-khong-ket-qua {
   max-width: 560px;
   padding: 48px 16px;
@@ -178,9 +167,6 @@
   margin-bottom: 20px;
 }
 
-/* ================= RESPONSIVE ================= */
-
-/* Khung thu gọn phần lọc (thẻ <details>). Trên máy tính luôn mở và ẩn dòng tiêu đề. */
 .loc-them > summary {
   display: none;
 }
@@ -192,7 +178,6 @@
 }
 
 @media (max-width: 1023px) {
-  /* Bộ lọc nằm trên, sản phẩm nằm dưới */
   .trang-danh-sach {
     grid-template-columns: 1fr;
   }
@@ -219,12 +204,10 @@
   .cot-sanpham .luoi-sanpham {
     grid-template-columns: 1fr 1fr;
   }
-  /* min-width: 0 để hàng vuốt ngang bên trong không đẩy cột rộng ra ngoài màn hình */
   .bo-loc,
   .cot-sanpham {
     min-width: 0;
   }
-  /* Danh mục: một hàng vuốt ngang thay vì 4 hàng */
   .danh-sach-muc {
     flex-wrap: nowrap;
     overflow-x: auto;
@@ -233,7 +216,6 @@
   .muc-loc {
     flex-shrink: 0;
   }
-  /* Dòng "Lọc theo giá, ..." để bấm mở / đóng phần lọc */
   .loc-them > summary {
     display: block;
     margin-top: 16px;

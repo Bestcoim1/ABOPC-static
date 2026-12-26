@@ -13,7 +13,6 @@
 <body id="dau-trang">
   <a class="bo-qua" href="#noi-dung">Đến nội dung chính</a>
 
-  <!-- ===== ĐẦU TRANG (giống nhau ở mọi trang) ===== -->
   <header class="dau-trang">
     <div class="khung">
       <div class="dau-trang-tren">
@@ -21,7 +20,6 @@
           <img src="../images/brand/abo-logo.svg" alt="ABOPC - về trang chủ">
         </a>
 
-        <!-- Ô tìm kiếm: là một form, bấm "Tìm" sẽ mở trang Sản phẩm kèm từ khoá -->
         <form class="tim-kiem" action="../san-pham/danh-sach-san-pham.html" method="get">
           <label class="an-di" for="tu-khoa">Tìm kiếm sản phẩm</label>
           <input class="o-tim" id="tu-khoa" type="search" name="q" placeholder="Tìm linh kiện, thương hiệu, mẫu mã...">
@@ -42,7 +40,6 @@
             <img class="icon" src="../images/icons/xam/shopping-cart.svg" alt=""><b class="con-so" id="so-gio-hang"></b>
           </a>
 
-          <!-- Menu điện thoại: thẻ <details> tự mở / đóng khi bấm -->
           <details class="menu-dien-thoai" name="dieu-huong">
             <summary class="nut-icon" title="Menu"><img class="icon" src="../images/icons/xam/menu.svg" alt=""></summary>
             <nav class="bang-dien-thoai" aria-label="Điều hướng trên điện thoại">
@@ -80,7 +77,6 @@
         </div>
       </div>
 
-      <!-- Menu ngang (chỉ hiện trên máy tính) -->
       <nav class="menu-ngang" aria-label="Điều hướng chính">
         <a href="../index.html">Trang chủ</a>
 
@@ -142,14 +138,12 @@
 
   <main class="noi-dung" id="noi-dung">
     <div class="khung vung-trang" data-bai="1">
-      <!-- Đường dẫn -->
       <nav class="duong-dan" aria-label="Đường dẫn">
         <a href="../index.html">Trang chủ</a><span class="gach">/</span>
         <a href="cong-dong.html">Cộng đồng</a><span class="gach">/</span>
         <span>Khung thép đỏ hai tầng, nguồn SFX nằm dưới</span>
       </nav>
 
-      <!-- ===== BÀI VIẾT: ảnh lớn bên trái, thông tin bên phải ===== -->
       <div class="bai-viet">
         <div class="bai-viet-anh">
           <img src="../images/cong-dong/khung-thep-do.jpg" alt="Khung thép đỏ hai tầng, nguồn SFX nằm dưới">
@@ -168,7 +162,6 @@
             <a class="nut nut-vien" href="#danh-gia">Chấm điểm</a>
           </div>
 
-          <!-- Bảng cấu hình -->
           <h2 class="tieu-de-nho">Cấu hình</h2>
           <table class="bang-cau-hinh">
             <tbody>
@@ -183,7 +176,6 @@
         </div>
       </div>
 
-      <!-- ===== PHẦN DƯỚI: nội dung + bình luận (trái), đánh giá (phải) ===== -->
       <div class="bo-cuc-cong-dong">
         <div>
           <div class="hop-noi-dung">
@@ -193,7 +185,6 @@
             <p>Khó nhất là đi dây: mình tự bọc lại toàn bộ dây nguồn bằng lưới đỏ đen cho hợp màu khung. Hai bé Minecraft là "bảo vệ" của dàn máy.</p>
           </div>
 
-          <!-- Bình luận: JavaScript thêm bình luận mới vào cuối danh sách -->
           <div class="hop-noi-dung" id="binh-luan">
             <h2 class="tieu-de-nho">Bình luận <span id="so-binh-luan">(3)</span></h2>
             <div class="ds-binh-luan" id="ds-binh-luan">
@@ -230,7 +221,6 @@
         </div>
 
         <aside class="cot-phu">
-          <!-- Điểm đánh giá: các vạch dài theo tỉ lệ % (width viết thẳng trong HTML) -->
           <div class="hop-phu" id="danh-gia">
             <h2>Đánh giá bộ máy</h2>
             <p class="diem-to"><strong id="diem-tb">4,9</strong> / 5</p>
@@ -243,7 +233,6 @@
               <div class="dong-diem"><span>1 sao</span><div class="vach"><div style="width: 0%"></div></div><span>0</span></div>
             </div>
 
-            <!-- Chấm điểm: 5 ô radio, chọn 1 ô rồi bấm Gửi -->
             <form class="form-cham-diem" id="form-cham-diem" action="#">
               <p class="nhan-o">Bạn chấm bộ máy này mấy điểm?</p>
               <div class="hang-diem">
@@ -275,7 +264,6 @@
         </aside>
       </div>
 
-      <!-- ===== BÀI KHÁC ===== -->
       <div class="tieu-de-khu-cd">
         <h2>Bài khác trong cộng đồng</h2>
         <a class="lien-ket-do" href="cong-dong.html">Xem tất cả</a>
@@ -331,11 +319,9 @@
         </div>
       </div>
     </div>
-    <!-- Link về đầu trang: trỏ tới <body id="dau-trang"> -->
     <p class="len-dau khung"><a href="#dau-trang">Lên đầu trang</a></p>
   </main>
 
-  <!-- ===== CHÂN TRANG (giống nhau ở mọi trang) ===== -->
   <footer class="chan-trang">
     <div class="khung">
       <div class="chan-trang-cot">
@@ -383,7 +369,6 @@
     </div>
   </footer>
 
-  <!-- JavaScript (viết với sự hỗ trợ của AI, xem ghi chú đầu mỗi file trong thư mục js/) -->
   <script src="../js/du-lieu-san-pham.js"></script>
   <script src="../js/chung.js"></script>
   <script src="../js/cong-dong.js"></script>

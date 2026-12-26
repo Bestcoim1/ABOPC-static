@@ -1,10 +1,7 @@
-/* Form nhu cầu, hội thoại và cấu hình gợi ý */
-
 .hop-ghi-chu-ai {
   margin-top: 20px;
 }
 
-/* 2 cột: form 300px bên trái, khung chat bên phải */
 .bo-cuc-ai {
   display: grid;
   grid-template-columns: 300px 1fr;
@@ -13,7 +10,6 @@
   margin-top: 8px;
 }
 
-/* Form nhu cầu */
 .hop-nhu-cau {
   padding: 20px;
   background-color: #ffffff;
@@ -43,7 +39,6 @@
   width: 100%;
 }
 
-/* Khung chat: đầu khung - danh sách tin - gợi ý nhanh - ô nhập */
 .khung-chat {
   display: flex;
   flex-direction: column;
@@ -71,7 +66,6 @@
   padding: 6px 12px;
 }
 
-/* Danh sách tin nhắn cuộn riêng, cao tối đa 620px */
 .ds-tin {
   height: 620px;
   padding: 20px 18px;
@@ -99,12 +93,10 @@
 .bong-bong .the-goi-y + p {
   margin-top: 10px;
 }
-/* Tin của trợ lý: nằm trái, nền trắng viền sẫm */
 .tin-ai .bong-bong {
   background-color: #ffffff;
   border: 1px solid #3a2f2b;
 }
-/* Tin của người dùng: nằm phải, nền đỏ chữ trắng */
 .tin-nguoi {
   align-items: flex-end;
 }
@@ -112,13 +104,11 @@
   color: #ffffff;
   background-color: #c92525;
 }
-/* "Trợ lý đang soạn câu trả lời..." */
 .dang-soan .bong-bong {
   font-style: italic;
   color: #6d625b;
 }
 
-/* Thẻ cấu hình gợi ý bên trong tin nhắn */
 .the-goi-y {
   margin-top: 12px;
   padding: 14px;
@@ -186,7 +176,6 @@
   color: #b52020;
 }
 
-/* Kết quả kiểm tra nhanh: nhãn chữ "Vừa" xanh, "Lưu ý" vàng */
 .ds-kiem-tra {
   margin-top: 12px;
   list-style: none;
@@ -220,12 +209,10 @@
 .the-goi-y .hang-nut-trai .nut {
   margin-bottom: 6px;
 }
-/* .nut-nho đặt màu chữ tối, nên nút đỏ ở đây phải ghi lại chữ trắng */
 .the-goi-y .nut-do {
   color: #ffffff;
 }
 
-/* Câu hỏi gợi ý nhanh */
 .goi-y-nhanh {
   display: flex;
   flex-wrap: wrap;
@@ -236,7 +223,6 @@
   margin: 0 8px 8px 0;
 }
 
-/* Ô nhập + nút Gửi trên cùng một hàng */
 .o-gui-tin {
   display: flex;
   padding: 8px 18px 0;

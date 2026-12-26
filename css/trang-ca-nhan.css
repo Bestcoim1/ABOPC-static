@@ -1,5 +1,3 @@
-/* Hồ sơ, đơn gần đây và hoạt động cộng đồng */
-
 .luoi-tai-khoan {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
@@ -14,7 +12,7 @@
 }
 .hop-lien-ket:hover {
   border-color: #1c1512;
-  box-shadow: 5px 5px 0 #c92525; /* bóng đặc lệch 5px, không mờ */
+  box-shadow: 5px 5px 0 #c92525;
 }
 .hop-lien-ket strong {
   display: block;
@@ -26,7 +24,6 @@
   color: #6d625b;
 }
 
-/* Dải đầu hồ sơ: nền tối, chữ trắng */
 .bia-ho-so {
   color: #ffffff;
   background-color: #1c1512;
@@ -37,7 +34,6 @@
   align-items: flex-start;
   padding: 28px;
 }
-/* Ảnh đại diện là chữ cái đầu trong ô vuông; màu nền do người dùng chọn (JavaScript đặt) */
 .anh-chu-cai {
   flex-shrink: 0;
   width: 88px;
@@ -91,7 +87,6 @@
 .bia-nut .nut {
   margin-bottom: 10px;
 }
-/* Nút viền trên nền tối */
 .nut-vien-toi {
   color: #ffffff;
   background-color: transparent;
@@ -100,7 +95,6 @@
 .nut-vien-toi:hover {
   border-color: #ffffff;
 }
-/* 4 số liệu: Grid 4 cột, có đường kẻ giữa các ô */
 .bia-so-lieu {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr 1fr;
@@ -123,7 +117,6 @@
   color: #c9bfb8;
 }
 
-/* 2 cột: menu 220px dính khi cuộn + nội dung */
 .bo-cuc-ca-nhan {
   display: grid;
   grid-template-columns: 220px 1fr;
@@ -133,7 +126,7 @@
 }
 .menu-ca-nhan {
   position: sticky;
-  top: 129px;            /* 109px đầu trang + 20px */
+  top: 129px;
   background-color: #ffffff;
   border: 1px solid #3a2f2b;
 }
@@ -153,13 +146,12 @@
   border-left-color: #c92525;
 }
 
-/* Mỗi khối nội dung */
 .khoi-ca-nhan {
   margin-bottom: 24px;
   padding: 22px;
   background-color: #ffffff;
   border: 1px solid #3a2f2b;
-  scroll-margin-top: 129px;   /* bấm menu thì khối không bị đầu trang che */
+  scroll-margin-top: 129px;
 }
 .dau-khoi {
   display: flex;
@@ -187,7 +179,6 @@
   margin: 0;
 }
 
-/* Bảng đơn gần đây */
 .bang-don-gan-day {
   width: 100%;
   font-size: 14px;
@@ -221,7 +212,6 @@
   background-color: #e6f5ea;
 }
 
-/* Bài đăng của tôi: thẻ nhỏ ảnh trái chữ phải, 2 cột */
 .luoi-bai-ca-nhan {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -250,7 +240,6 @@
   color: #6d625b;
 }
 
-/* Danh sách hoạt động: nhãn loại - nội dung - ngày */
 .ds-hoat-dong {
   list-style: none;
 }
@@ -298,7 +287,6 @@
   color: #6d625b;
 }
 
-/* Chọn màu ảnh đại diện: ô radio ẩn, nhãn là ô màu có chữ trắng */
 .chon-mau {
   margin-bottom: 14px;
   padding: 0;
@@ -332,8 +320,6 @@
   color: #1e7a3c;
 }
 
-/* Trang cá nhân trên máy tính bảng / điện thoại */
-
 .form-ho-so .o-nhap.loi {
   border-color: #c92525;
 }
@@ -346,7 +332,6 @@
   .bo-cuc-ca-nhan {
     grid-template-columns: 1fr;
   }
-  /* Menu mục thành một hàng cuộn ngang */
   .menu-ca-nhan {
     position: static;
     display: flex;
@@ -399,7 +384,7 @@
   }
   .bang-don-gan-day th:nth-child(2),
   .bang-don-gan-day td:nth-child(2) {
-    display: none;        /* ẩn cột ngày cho đỡ chật */
+    display: none;
   }
   .ngay-hoat-dong {
     display: none;

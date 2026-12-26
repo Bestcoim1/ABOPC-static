@@ -11,7 +11,6 @@
 <body>
   <a class="bo-qua" href="#noi-dung">Đến nội dung chính</a>
 
-  <!-- ===== ĐẦU TRANG (giống nhau ở mọi trang) ===== -->
   <header class="dau-trang">
     <div class="khung">
       <div class="dau-trang-tren">
@@ -19,7 +18,6 @@
           <img src="images/brand/abo-logo.svg" alt="ABOPC - về trang chủ">
         </a>
 
-        <!-- Ô tìm kiếm: là một form, bấm "Tìm" sẽ mở trang Sản phẩm kèm từ khoá -->
         <form class="tim-kiem" action="san-pham/danh-sach-san-pham.html" method="get">
           <label class="an-di" for="tu-khoa">Tìm kiếm sản phẩm</label>
           <input class="o-tim" id="tu-khoa" type="search" name="q" placeholder="Tìm linh kiện, thương hiệu, mẫu mã...">
@@ -40,7 +38,6 @@
             <img class="icon" src="images/icons/xam/shopping-cart.svg" alt=""><b class="con-so" id="so-gio-hang"></b>
           </a>
 
-          <!-- Menu điện thoại: thẻ <details> tự mở / đóng khi bấm -->
           <details class="menu-dien-thoai" name="dieu-huong">
             <summary class="nut-icon" title="Menu"><img class="icon" src="images/icons/xam/menu.svg" alt=""></summary>
             <nav class="bang-dien-thoai" aria-label="Điều hướng trên điện thoại">
@@ -78,7 +75,6 @@
         </div>
       </div>
 
-      <!-- Menu ngang (chỉ hiện trên máy tính) -->
       <nav class="menu-ngang" aria-label="Điều hướng chính">
         <a href="index.html">Trang chủ</a>
 
@@ -139,15 +135,11 @@
   </header>
 
   <main class="noi-dung" id="noi-dung">
-    <!-- TRANG LỖI 404: đường dẫn sai hoặc trang không còn.
-         Khi đưa web lên máy chủ (ví dụ GitHub Pages), máy chủ tự trả về file 404.html
-         mỗi khi người dùng mở một địa chỉ không có thật. -->
     <div class="trang-404">
       <p class="so-404">404</p>
       <h1>Không tìm thấy trang</h1>
       <p>Đường dẫn có thể bị gõ sai, hoặc trang đã được chuyển sang địa chỉ khác.</p>
 
-      <!-- Ô tìm kiếm ngay trên trang lỗi: người dùng tìm tiếp mà không phải quay lại -->
       <form class="tim-404" action="san-pham/danh-sach-san-pham.html" method="get">
         <label class="an-di" for="tu-khoa-404">Tìm sản phẩm</label>
         <input class="o-nhap" id="tu-khoa-404" type="search" name="q" placeholder="Bạn đang tìm sản phẩm nào?">
@@ -159,7 +151,6 @@
         <a class="nut nut-vien" href="san-pham/danh-sach-san-pham.html">Xem tất cả sản phẩm</a>
       </div>
 
-      <!-- Các trang hay dùng -->
       <div class="lien-ket-404">
         <h2>Có thể bạn đang tìm</h2>
         <div class="luoi-lien-ket-404">
@@ -174,7 +165,6 @@
     </div>
   </main>
 
-  <!-- ===== CHÂN TRANG (giống nhau ở mọi trang) ===== -->
   <footer class="chan-trang">
     <div class="khung">
       <div class="chan-trang-cot">
@@ -222,7 +212,6 @@
     </div>
   </footer>
 
-  <!-- JavaScript (viết với sự hỗ trợ của AI, xem ghi chú đầu mỗi file trong thư mục js/) -->
   <script src="js/du-lieu-san-pham.js"></script>
   <script src="js/chung.js"></script>
 </body>

@@ -11,7 +11,6 @@
 <body>
   <a class="bo-qua" href="#noi-dung">Đến nội dung chính</a>
 
-  <!-- Đầu trang gọn: chỉ có logo, giúp người mua tập trung vào việc đặt hàng -->
   <header class="dau-trang gon">
     <div class="khung">
       <div class="dau-trang-tren">
@@ -28,16 +27,13 @@
       <h1 class="tieu-de-trang">Thanh toán</h1>
       <p class="mo-ta-trang">Điền thông tin nhận hàng. Đơn hàng là mô phỏng, thanh toán khi nhận hàng (COD).</p>
 
-      <!-- JavaScript hiện thông báo này nếu giỏ hàng đang trống -->
       <p class="hop-canh-bao" id="canh-bao-trong" hidden>Giỏ hàng của bạn đang trống. <a href="../san-pham/danh-sach-san-pham.html">Mua linh kiện</a> trước khi thanh toán.</p>
 
       <div class="gio-hai-cot">
 
-        <!-- ===== FORM THÔNG TIN NHẬN HÀNG ===== -->
         <form class="form-thanh-toan" id="form-thanh-toan" action="#" method="post" novalidate>
           <fieldset>
             <legend>1. Thông tin người nhận</legend>
-            <!-- Hiện khi JavaScript đã điền sẵn thông tin giao hàng của lần đặt trước -->
             <p class="da-dien-san" id="da-dien-san" hidden>
               Đã điền sẵn thông tin giao hàng lần trước.
               <button type="button" id="xoa-thong-tin-luu">Xoá thông tin đã lưu</button>
@@ -100,7 +96,6 @@
           <button class="nut nut-do nut-rong nut-dat" type="submit">Đặt hàng</button>
         </form>
 
-        <!-- ===== TÓM TẮT ĐƠN (JavaScript điền) ===== -->
         <div class="hop-tong">
           <h2>Đơn hàng của bạn</h2>
           <div class="tom-tat-don" id="tom-tat-don">
@@ -113,13 +108,11 @@
         </div>
       </div>
 
-      <!-- Hộp báo đặt hàng thành công (ẩn cho tới khi đặt xong) -->
       <div class="hop-thanh-cong" id="dat-thanh-cong" hidden>
         <h2>Đặt hàng thành công!</h2>
         <p>Mã đơn của bạn: <strong id="ma-don-moi"></strong></p>
         <p>Hãy lưu lại mã đơn và email để tra cứu tiến trình giao hàng.</p>
 
-        <!-- Điều gì xảy ra tiếp theo: 4 bước giống thanh tiến trình ở trang Tra cứu đơn -->
         <div class="buoc-tiep-theo">
           <h3>Điều gì xảy ra tiếp theo?</h3>
           <ol>
@@ -142,7 +135,6 @@
     Đồ án · Giao dịch mô phỏng, không phải giao dịch bán hàng thật
   </footer>
 
-  <!-- JavaScript (viết với sự hỗ trợ của AI, xem ghi chú đầu mỗi file trong thư mục js/) -->
   <script src="../js/du-lieu-san-pham.js"></script>
   <script src="../js/chung.js"></script>
   <script src="../js/thanh-toan.js"></script>

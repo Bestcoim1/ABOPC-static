@@ -1,16 +1,14 @@
-/* Danh sách yêu thích và bảng so sánh sản phẩm */
-
 .luoi-yeu-thich {
   margin-top: 28px;
 }
 .cuon-ngang {
   margin-top: 28px;
-  overflow-x: auto;        /* bảng rộng thì cuộn ngang trên điện thoại */
+  overflow-x: auto;
 }
 .bang-so-sanh {
   width: 100%;
   min-width: 640px;
-  border-collapse: collapse;   /* gộp viền các ô */
+  border-collapse: collapse;
   background-color: #ffffff;
   font-size: 14px;
 }

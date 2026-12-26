@@ -1,6 +1,3 @@
-/* Thanh chọn công cụ, xây dựng cấu hình và kiểm tra tương thích */
-
-/* Thanh 3 tab công cụ ngay dưới đầu trang */
 .thanh-cong-cu {
   padding: 10px 0;
   background-color: #fefaf4;
@@ -32,9 +29,6 @@
   border-color: #f1c9c2;
 }
 
-
-/* ================= CẤU HÌNH + TƯƠNG THÍCH ================= */
-
 .cong-cu-hai-cot {
   display: grid;
   grid-template-columns: 1fr 340px;
@@ -43,7 +37,6 @@
   margin-top: 28px;
 }
 
-/* Một ô linh kiện */
 .o-linh-kien {
   display: flex;
   align-items: center;
@@ -55,7 +48,7 @@
 }
 .o-linh-kien:hover {
   border-color: #1c1512;
-  box-shadow: 5px 5px 0 #c92525; /* bóng đặc lệch 5px, không mờ */
+  box-shadow: 5px 5px 0 #c92525;
 }
 .o-linh-kien.da-chon {
   border-color: #17663a;
@@ -81,7 +74,6 @@
   border-radius: 4px;
 }
 
-/* Hộp tóm tắt */
 .hop-tom-tat {
   position: sticky;
   top: 125px;
@@ -146,7 +138,6 @@
   color: #6d625b;
 }
 
-/* Kết quả kiểm tra tương thích */
 .ba-o-dem {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
@@ -215,11 +206,6 @@
   font-size: 13px;
 }
 
-/* ================= POP-UP CHỌN LINH KIỆN (xây dựng cấu hình và kiểm tra tương thích) =================
-   Khi bật JavaScript, ô <select> được thay bằng nút "Chọn ..." và cửa sổ <dialog>.
-   Khi tắt JavaScript, các khối dưới đây bị ẩn (thuộc tính hidden), select vẫn dùng được. */
-
-/* --- Khối trong từng ô linh kiện --- */
 .nut-chon {
   min-height: 40px;
   padding: 8px 14px;
@@ -265,22 +251,19 @@
   flex-shrink: 0;
 }
 .nut-da-chon .nut {
-  min-width: 40px;         /* nút không bị bóp nhỏ khi thiếu chỗ */
+  min-width: 40px;
   margin-left: 6px;
 }
 
-/* --- Cửa sổ pop-up --- */
 .popup-linh-kien {
   width: 960px;
   max-width: 94%;
-  margin: auto;            /* căn giữa màn hình */
+  margin: auto;
   padding: 0;
   background-color: #ffffff;
   border: none;
   border-radius: 4px;
 }
-/* Pop-up mở ra: phóng từ 97% lên 100% và hiện dần (opacity 0 -> 1) trong 0,2 giây.
-   [open] = thuộc tính trình duyệt tự thêm khi pop-up đang mở */
 @keyframes popup-hien {
   from { opacity: 0; transform: scale(0.97); }
   to   { opacity: 1; transform: scale(1); }
@@ -288,7 +271,6 @@
 .popup-linh-kien[open] {
   animation: popup-hien 0.2s ease-out;
 }
-/* Lớp nền tối phía sau pop-up (trình duyệt tự tạo khi dùng showModal) */
 .popup-linh-kien::backdrop {
   background-color: rgba(28, 21, 18, 0.55);
 }
@@ -320,7 +302,6 @@
   outline-color: #ffffff;
 }
 
-/* Thân pop-up: 2 cột bộ lọc 220px | kết quả */
 .popup-than {
   display: grid;
   grid-template-columns: 220px 1fr;
@@ -328,10 +309,9 @@
   max-height: 75vh;
 }
 
-/* Cột bộ lọc */
 .popup-loc {
   padding: 16px;
-  overflow-y: auto;        /* cuộn riêng khi dài */
+  overflow-y: auto;
   font-size: 13px;
   background-color: #fefaf4;
   border-right: 1px solid #e8e3e0;
@@ -370,7 +350,6 @@
   text-align: left;
 }
 
-/* Cột kết quả */
 .popup-ket-qua {
   display: flex;
   flex-direction: column;
@@ -401,7 +380,7 @@
 }
 .danh-sach-popup {
   flex: 1;
-  overflow-y: auto;        /* danh sách dài thì cuộn trong khung */
+  overflow-y: auto;
   border-top: 1px solid #e8e3e0;
 }
 .popup-trong {
@@ -411,7 +390,6 @@
   text-align: center;
 }
 
-/* Một dòng sản phẩm trong pop-up */
 .dong-popup {
   display: flex;
   align-items: center;
@@ -489,7 +467,6 @@
   }
 }
 
-/* Máy tính bảng / điện thoại: pop-up gần đầy màn hình, bộ lọc nằm trên danh sách */
 @media (max-width: 767px) {
   .popup-linh-kien {
     max-width: 96%;
@@ -517,7 +494,6 @@
   .danh-sach-popup {
     overflow-y: visible;
   }
-  /* Khối đã chọn xuống 2 hàng: (ảnh + tên) rồi (giá + nút) */
   .linh-kien-da-chon {
     flex-wrap: wrap;
   }

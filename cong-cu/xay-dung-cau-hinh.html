@@ -11,7 +11,6 @@
 <body>
   <a class="bo-qua" href="#noi-dung">Đến nội dung chính</a>
 
-  <!-- ===== ĐẦU TRANG (giống nhau ở mọi trang) ===== -->
   <header class="dau-trang">
     <div class="khung">
       <div class="dau-trang-tren">
@@ -19,7 +18,6 @@
           <img src="../images/brand/abo-logo.svg" alt="ABOPC - về trang chủ">
         </a>
 
-        <!-- Ô tìm kiếm: là một form, bấm "Tìm" sẽ mở trang Sản phẩm kèm từ khoá -->
         <form class="tim-kiem" action="../san-pham/danh-sach-san-pham.html" method="get">
           <label class="an-di" for="tu-khoa">Tìm kiếm sản phẩm</label>
           <input class="o-tim" id="tu-khoa" type="search" name="q" placeholder="Tìm linh kiện, thương hiệu, mẫu mã...">
@@ -40,7 +38,6 @@
             <img class="icon" src="../images/icons/xam/shopping-cart.svg" alt=""><b class="con-so" id="so-gio-hang"></b>
           </a>
 
-          <!-- Menu điện thoại: thẻ <details> tự mở / đóng khi bấm -->
           <details class="menu-dien-thoai" name="dieu-huong">
             <summary class="nut-icon" title="Menu"><img class="icon" src="../images/icons/xam/menu.svg" alt=""></summary>
             <nav class="bang-dien-thoai" aria-label="Điều hướng trên điện thoại">
@@ -78,7 +75,6 @@
         </div>
       </div>
 
-      <!-- Menu ngang (chỉ hiện trên máy tính) -->
       <nav class="menu-ngang" aria-label="Điều hướng chính">
         <a href="../index.html">Trang chủ</a>
 
@@ -153,9 +149,6 @@
       <p class="mo-ta-trang">Chọn linh kiện của bạn. Cấu hình được tự động lưu trên trình duyệt này.</p>
 
       <div class="cong-cu-hai-cot">
-        <!-- Danh sách 8 nhóm linh kiện.
-             Khi TẮT JavaScript: mỗi nhóm là một ô chọn <select> bình thường.
-             Khi BẬT JavaScript: ô select bị ẩn, thay bằng nút "Chọn ..." mở cửa sổ pop-up bên dưới. -->
         <div class="danh-sach-linh-kien">
           <div class="o-linh-kien">
             <div class="o-linh-kien-chu">
@@ -166,7 +159,6 @@
                   <option value="1">Intel Core i9-14900K — 15.040.000 ₫</option>
                   <option value="7">AMD Ryzen 9 7950X3D — 14.020.000 ₫</option>
               </select>
-              <!-- Khối này chỉ hiện khi có JavaScript (thay cho ô select ở trên) -->
               <div class="khung-chon" data-khung="cpu" hidden>
                 <button class="nut nut-do nut-chon" type="button" data-mo-popup="cpu">Chọn CPU</button>
                 <div class="linh-kien-da-chon" hidden>
@@ -193,7 +185,6 @@
                   <option value="2">NVIDIA GeForce RTX 4080 Super — 25.500.000 ₫</option>
                   <option value="8">MSI GeForce RTX 4070 Ti Gaming X — 20.400.000 ₫</option>
               </select>
-              <!-- Khối này chỉ hiện khi có JavaScript (thay cho ô select ở trên) -->
               <div class="khung-chon" data-khung="gpu" hidden>
                 <button class="nut nut-do nut-chon" type="button" data-mo-popup="gpu">Chọn GPU</button>
                 <div class="linh-kien-da-chon" hidden>
@@ -220,7 +211,6 @@
                   <option value="3">ASUS ROG Strix B650E-F Gaming — 7.390.000 ₫</option>
                   <option value="9">Gigabyte X670 AORUS Elite AX — 6.630.000 ₫</option>
               </select>
-              <!-- Khối này chỉ hiện khi có JavaScript (thay cho ô select ở trên) -->
               <div class="khung-chon" data-khung="main" hidden>
                 <button class="nut nut-do nut-chon" type="button" data-mo-popup="main">Chọn Bo mạch chủ</button>
                 <div class="linh-kien-da-chon" hidden>
@@ -247,7 +237,6 @@
                   <option value="4">Corsair Vengeance DDR5 32GB — 3.310.000 ₫</option>
                   <option value="10">G.Skill Trident Z5 RGB 64GB — 6.370.000 ₫</option>
               </select>
-              <!-- Khối này chỉ hiện khi có JavaScript (thay cho ô select ở trên) -->
               <div class="khung-chon" data-khung="ram" hidden>
                 <button class="nut nut-do nut-chon" type="button" data-mo-popup="ram">Chọn RAM</button>
                 <div class="linh-kien-da-chon" hidden>
@@ -274,7 +263,6 @@
                   <option value="5">Samsung 990 Pro 2TB NVMe — 4.840.000 ₫</option>
                   <option value="11">WD Black SN850X 1TB NVMe — 2.290.000 ₫</option>
               </select>
-              <!-- Khối này chỉ hiện khi có JavaScript (thay cho ô select ở trên) -->
               <div class="khung-chon" data-khung="ssd" hidden>
                 <button class="nut nut-do nut-chon" type="button" data-mo-popup="ssd">Chọn SSD</button>
                 <div class="linh-kien-da-chon" hidden>
@@ -301,7 +289,6 @@
                   <option value="12">Corsair RM850x 850W 80+ Gold — 3.570.000 ₫</option>
                   <option value="16">Seasonic Prime TX-1000 1000W — 7.390.000 ₫</option>
               </select>
-              <!-- Khối này chỉ hiện khi có JavaScript (thay cho ô select ở trên) -->
               <div class="khung-chon" data-khung="psu" hidden>
                 <button class="nut nut-do nut-chon" type="button" data-mo-popup="psu">Chọn PSU</button>
                 <div class="linh-kien-da-chon" hidden>
@@ -328,7 +315,6 @@
                   <option value="6">Lian Li O11 Dynamic EVO — 3.820.000 ₫</option>
                   <option value="15">Fractal Design North Charcoal — 3.570.000 ₫</option>
               </select>
-              <!-- Khối này chỉ hiện khi có JavaScript (thay cho ô select ở trên) -->
               <div class="khung-chon" data-khung="case" hidden>
                 <button class="nut nut-do nut-chon" type="button" data-mo-popup="case">Chọn Vỏ máy</button>
                 <div class="linh-kien-da-chon" hidden>
@@ -355,7 +341,6 @@
                   <option value="13">NZXT Kraken Elite 360 RGB — 7.140.000 ₫</option>
                   <option value="14">be quiet! Dark Rock Pro 5 — 2.550.000 ₫</option>
               </select>
-              <!-- Khối này chỉ hiện khi có JavaScript (thay cho ô select ở trên) -->
               <div class="khung-chon" data-khung="cooler" hidden>
                 <button class="nut nut-do nut-chon" type="button" data-mo-popup="cooler">Chọn Tản nhiệt</button>
                 <div class="linh-kien-da-chon" hidden>
@@ -375,7 +360,6 @@
           </div>
         </div>
 
-        <!-- Hộp tóm tắt bên phải -->
         <div class="hop-tom-tat">
           <h2>Tóm tắt cấu hình</h2>
           <p class="mo-ta-nho"><span id="so-da-chon">0</span> / 8 linh kiện đã chọn</p>
@@ -400,10 +384,6 @@
       </div>
     </div>
 
-    <!-- ===== CỬA SỔ POP-UP CHỌN LINH KIỆN =====
-         Thẻ <dialog> là cửa sổ có sẵn trong HTML: mở bằng JavaScript (showModal),
-         tự che phần trang phía sau và tự đóng khi bấm phím Esc.
-         Bên trái: bộ lọc. Bên phải: ô tìm, sắp xếp và danh sách sản phẩm. -->
     <dialog class="popup-linh-kien" id="popup-linh-kien" aria-labelledby="tieu-de-popup">
       <div class="popup-dau">
         <h2 id="tieu-de-popup">Chọn linh kiện</h2>
@@ -411,7 +391,6 @@
       </div>
 
       <div class="popup-than">
-        <!-- Cột trái: bộ lọc -->
         <div class="popup-loc">
           <p class="popup-loc-tieu-de">Lọc sản phẩm theo</p>
 
@@ -426,7 +405,6 @@
 
           <fieldset class="nhom-loc-popup">
             <legend>Hãng sản xuất</legend>
-            <!-- JavaScript điền các ô tick theo hãng của từng danh mục -->
             <div id="loc-hang-popup"></div>
           </fieldset>
 
@@ -438,7 +416,6 @@
           <button class="nut-chu" type="button" id="xoa-loc-popup">Xoá bộ lọc</button>
         </div>
 
-        <!-- Cột phải: tìm kiếm + danh sách -->
         <div class="popup-ket-qua">
           <div class="popup-thanh-tim">
             <label class="an-di" for="tim-popup">Tìm trong danh mục</label>
@@ -458,7 +435,6 @@
       </div>
     </dialog>
 
-    <!-- Khuôn một dòng sản phẩm trong pop-up (JavaScript sao chép rồi điền chữ) -->
     <template id="khuon-dong-popup">
       <li class="dong-popup">
         <img class="dong-popup-anh" src="" alt="">
@@ -474,7 +450,6 @@
     </template>
   </main>
 
-  <!-- ===== CHÂN TRANG (giống nhau ở mọi trang) ===== -->
   <footer class="chan-trang">
     <div class="khung">
       <div class="chan-trang-cot">
@@ -522,7 +497,6 @@
     </div>
   </footer>
 
-  <!-- JavaScript (viết với sự hỗ trợ của AI, xem ghi chú đầu mỗi file trong thư mục js/) -->
   <script src="../js/du-lieu-san-pham.js"></script>
   <script src="../js/chung.js"></script>
   <script src="../js/cau-hinh.js"></script>

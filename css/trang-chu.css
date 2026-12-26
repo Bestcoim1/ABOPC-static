@@ -1,35 +1,8 @@
-/*
-  =====================================================================
-  CSS RIÊNG CỦA TRANG CHỦ (index.html)
-  =====================================================================
-  Nội dung:
-    1. Banner (banner trượt + 5 banner nhỏ)
-    2. Dải thông tin hỗ trợ
-    3. Tiêu đề mỗi khu vực
-    4. Danh mục
-    5. Sản phẩm nổi bật (thẻ sản phẩm nằm ở chung.css)
-    6. Ba công cụ
-    7. Chọn theo nhu cầu
-    8. Khuyến mãi
-    9. Thương hiệu
-   10. Responsive
-
-  KỸ THUẬT:
-    - Ảnh nền banner: thẻ <img> đặt position: absolute phủ kín khung,
-      object-fit: cover để ảnh lấp đầy mà không bị méo.
-    - Lớp phủ (.lop-phu): một div màu tối trong suốt nằm giữa ảnh và chữ,
-      giúp chữ trắng dễ đọc. Thứ tự lớp dùng z-index: ảnh 0 < lớp phủ 1 < chữ 2.
-    - Grid chia cột: banner 2 phần + 1 phần, danh mục 8 cột, thương hiệu 5 cột.
-*/
-
-/* ============ 1. BANNER ============ */
-
 .khu-banner {
   padding-top: 20px;
   padding-bottom: 28px;
 }
 
-/* Hàng trên: banner trượt rộng 2 phần, cột phải rộng 1 phần */
 .banner-tren {
   display: grid;
   grid-template-columns: 2fr 1fr;
@@ -37,14 +10,12 @@
   height: 436px;
 }
 
-/* Cột phải: 2 banner chồng lên nhau */
 .cot-phai {
   display: grid;
   grid-template-rows: 1fr 1fr;
   gap: 12px;
 }
 
-/* Hàng dưới: 3 banner bằng nhau */
 .banner-duoi {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
@@ -52,12 +23,11 @@
   margin-top: 12px;
 }
 
-/* Khung chung của mọi banner */
 .banner {
-  position: relative;      /* làm mốc cho ảnh nền và lớp phủ */
+  position: relative;
   display: flex;
   align-items: center;
-  overflow: hidden;        /* cắt phần ảnh thừa ra ngoài góc bo */
+  overflow: hidden;
   color: #fff8ec;
   background-color: #111d24;
   border-radius: 0;
@@ -81,13 +51,12 @@
   width: 100%;
   height: 100%;
   z-index: 1;
-  /* tối ở bên trái (chỗ có chữ), trong dần sang bên phải */
   background: linear-gradient(90deg, rgba(23, 20, 17, 0.96), rgba(23, 20, 17, 0.79) 48%, rgba(23, 20, 17, 0.13));
 }
 
 .banner-chu {
   position: relative;
-  z-index: 2;              /* chữ nằm trên cùng */
+  z-index: 2;
   padding: 20px;
 }
 
@@ -116,14 +85,12 @@
   text-decoration: underline;
 }
 
-/* Màu chữ nhấn của từng banner */
 .chu-vang       { color: #ffdb92; }
 .chu-xanh       { color: #d7eee9; }
 .chu-xanh-duong { color: #a3d4ff; }
 .chu-xanh-la    { color: #bbec8b; }
 .chu-xanh-ngoc  { color: #95e6ec; }
 
-/* Banner sản phẩm hàng dưới */
 .banner-sp {
   height: 240px;
 }
@@ -153,7 +120,6 @@
   background-color: #fff8ec;
 }
 
-/* ----- Banner trượt ----- */
 .banner-truot {
   display: flex;
   flex-direction: column;
@@ -165,11 +131,9 @@
 
 .khung-slide {
   position: relative;
-  flex: 1;                 /* chiếm hết chiều cao còn lại phía trên thanh chọn */
+  flex: 1;
 }
 
-/* Mỗi slide phủ kín khung. Mặc định ẩn, chỉ slide có class "hien" mới hiện.
-   JavaScript chuyển class "hien" sang slide khác khi bấm nút. */
 .slide {
   position: absolute;
   top: 0;
@@ -182,7 +146,6 @@
   display: flex;
 }
 
-/* Slide 1: banner Build PC */
 .slide-chinh {
   align-items: center;
   overflow: hidden;
@@ -233,7 +196,6 @@
   border-radius: 0;
 }
 
-/* Slide 2–5: ảnh sản phẩm + một dòng chữ bên dưới */
 .slide-anh {
   flex-direction: column;
   justify-content: center;
@@ -244,12 +206,9 @@
   width: 100%;
   flex: 1;
   min-height: 0;
-  /* "cover": ảnh phủ kín khung như slide 1, không còn dải đen hai bên.
-     Phần bị cắt chỉ là mép trên/dưới (nền), chữ và sản phẩm nằm giữa ảnh nên vẫn đủ. */
   object-fit: cover;
   object-position: center;
 }
-/* Ảnh RTX 4080 rất dài: khi khung hẹp lại thì giữ phía bên trái (chỗ có chữ) */
 .slide-anh img.anh-giu-trai {
   object-position: left center;
 }
@@ -263,11 +222,10 @@
 }
 .slide-chu span {
   flex-shrink: 0;
-  white-space: nowrap;     /* "Xem sản phẩm →" luôn nằm trên một dòng */
+  white-space: nowrap;
   color: #ffdb92;
 }
 
-/* Nút mũi tên trái / phải (nằm ở hai đầu thanh chọn) */
 .mui-ten {
   position: absolute;
   bottom: -52px;
@@ -289,7 +247,6 @@
   right: 8px;
 }
 
-/* Thanh 5 nút chọn slide */
 .thanh-chon {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
@@ -316,9 +273,6 @@
   background-color: #c92525;
   border-bottom: 3px solid #480609;
 }
-
-
-/* ============ 2. DẢI THÔNG TIN HỖ TRỢ ============ */
 
 .dai-ho-tro {
   margin-bottom: 24px;
@@ -354,9 +308,6 @@
   color: #625f5e;
 }
 
-
-/* ============ 3. TIÊU ĐỀ MỖI KHU VỰC ============ */
-
 .khu-vuc {
   padding: 24px 0 32px;
 }
@@ -367,7 +318,7 @@
 }
 .tieu-de-khu {
   display: flex;
-  justify-content: space-between;   /* tiêu đề bên trái, "Xem tất cả" bên phải */
+  justify-content: space-between;
   align-items: flex-end;
   margin-bottom: 18px;
 }
@@ -376,7 +327,7 @@
   font-weight: 650;
   line-height: 1.35;
   letter-spacing: -0.9px;
-  border-left: 6px solid #c92525; /* vạch đỏ trước tiêu đề */
+  border-left: 6px solid #c92525;
   padding-left: 12px;
 }
 .tieu-de-khu p {
@@ -391,12 +342,9 @@
   color: #625f5e;
 }
 
-
-/* ============ 4. DANH MỤC ============ */
-
 .luoi-danh-muc {
   display: grid;
-  grid-template-columns: repeat(8, 1fr);   /* 8 cột bằng nhau */
+  grid-template-columns: repeat(8, 1fr);
   gap: 10px;
 }
 .danh-muc {
@@ -409,7 +357,7 @@
 .danh-muc:hover {
   background-color: #fcece6;
   border-color: #1c1512;
-  box-shadow: 5px 5px 0 #c92525; /* bóng đặc lệch 5px, không mờ */
+  box-shadow: 5px 5px 0 #c92525;
 }
 .danh-muc-anh {
   width: 96px;
@@ -434,12 +382,9 @@
   color: #625f5e;
 }
 
-
-/* ============ 5. SẢN PHẨM NỔI BẬT ============ */
-
 .thanh-loc {
   display: flex;
-  overflow-x: auto;        /* nhiều nút thì cuộn ngang */
+  overflow-x: auto;
 }
 .nut-loc {
   flex-shrink: 0;
@@ -465,7 +410,6 @@
   font-size: 12px;
   color: #625f5e;
 }
-/* Trang chủ: thẻ gọn hơn trang danh sách (ảnh thấp hơn, ẩn loại và mã sản phẩm) */
 .nen-be .sanpham-loai,
 .nen-be .ma-sp {
   display: none;
@@ -479,9 +423,6 @@
 .nen-be .sanpham-chu {
   padding: 12px 12px 14px;
 }
-
-
-/* ============ 6. BA CÔNG CỤ ============ */
 
 .khu-cong-cu {
   padding: 40px 0;
@@ -502,7 +443,7 @@
 }
 .cong-cu:hover {
   border-color: #1c1512;
-  box-shadow: 5px 5px 0 #c92525; /* bóng đặc lệch 5px, không mờ */
+  box-shadow: 5px 5px 0 #c92525;
 }
 .cong-cu-dau {
   background-color: #fdf3ea;
@@ -540,9 +481,6 @@
   color: #625f5e;
 }
 
-
-/* ============ 7. CHỌN THEO NHU CẦU ============ */
-
 .nhu-cau {
   padding-top: 12px;
   padding-bottom: 32px;
@@ -578,9 +516,6 @@
   font-weight: 400;
   color: #6d625b;
 }
-
-
-/* ============ 8. KHUYẾN MÃI ============ */
 
 .hop-khuyen-mai {
   display: flex;
@@ -641,7 +576,7 @@
 }
 .sp-giam:hover {
   border-color: #1c1512;
-  box-shadow: 5px 5px 0 #c92525; /* bóng đặc lệch 5px, không mờ */
+  box-shadow: 5px 5px 0 #c92525;
 }
 .sp-giam-anh {
   width: 64px;
@@ -672,9 +607,6 @@
   color: #625f5e;
 }
 
-
-/* ============ 9. THƯƠNG HIỆU ============ */
-
 .luoi-hang {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
@@ -693,20 +625,15 @@
   color: #b52020;
 }
 
-
-/* ============ 10. RESPONSIVE ============ */
-
-/* Dưới 1280px: sản phẩm nổi bật còn 2 cột (4 thẻ = 2 hàng) */
 @media (max-width: 1279px) {
   .khu-vuc .luoi-sanpham {
     grid-template-columns: 1fr 1fr;
   }
 }
 
-/* Máy tính bảng (dưới 1024px) */
 @media (max-width: 1023px) {
   .banner-tren {
-    grid-template-columns: 1fr;   /* banner trượt chiếm hết chiều ngang */
+    grid-template-columns: 1fr;
     height: auto;
   }
   .banner-truot {
@@ -742,7 +669,6 @@
   }
 }
 
-/* Điện thoại (dưới 768px) */
 @media (max-width: 767px) {
   .dai-ho-tro-luoi {
     grid-template-columns: 1fr 1fr;
@@ -826,12 +752,10 @@
   }
 }
 
-/* Điện thoại nhỏ (dưới 640px) */
 @media (max-width: 639px) {
   .khu-vuc .luoi-sanpham {
     grid-template-columns: 1fr 1fr;
   }
-  /* Banner trượt: thanh chọn lên trên, mũi tên nằm giữa */
   .banner-truot {
     height: auto;
   }
@@ -840,7 +764,6 @@
     height: 380px;
     order: 2;
   }
-  /* Thanh chọn slide: thành một hàng vuốt ngang, chữ 11px cho dễ đọc */
   .thanh-chon {
     display: flex;
     gap: 4px;
@@ -857,7 +780,7 @@
     bottom: auto;
   }
   .slide-chinh {
-    align-items: flex-start;   /* chữ nằm trên, ảnh nằm dưới */
+    align-items: flex-start;
   }
   .slide-chinh .banner-anh {
     top: auto;
@@ -874,14 +797,12 @@
   .slide-chinh .banner-chu {
     padding: 28px 24px;
   }
-  /* Slide ảnh sản phẩm trên điện thoại: ảnh giữ đúng tỉ lệ ở trên cùng,
-     bên dưới là tên sản phẩm + nút, không còn khoảng đen trống phía trên ảnh */
   .slide-anh {
     justify-content: flex-start;
   }
   .slide-anh img {
     flex: none;
-    aspect-ratio: 16 / 9;    /* cả 4 ảnh cùng một khổ, ảnh RTX 4080 không bị nhỏ xíu */
+    aspect-ratio: 16 / 9;
     object-fit: cover;
   }
   .slide-chu {
@@ -902,7 +823,6 @@
     background-color: #fff8ec;
     border-radius: 3px;
   }
-  /* Các banner nhỏ: xếp thành hàng ngang, vuốt để xem */
   .cot-phai,
   .banner-duoi {
     display: flex;

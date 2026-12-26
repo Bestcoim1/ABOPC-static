@@ -1,5 +1,3 @@
-/* Khung quản trị, tổng quan, bảng dữ liệu và thêm sửa sản phẩm */
-
 .nen-quan-tri {
   background-color: #f7f2ec;
 }
@@ -8,7 +6,6 @@
   min-height: 100vh;
 }
 
-/* Cột menu bên trái */
 .cot-menu {
   width: 240px;
   flex-shrink: 0;
@@ -55,10 +52,9 @@
   color: #b52020;
 }
 
-/* Cột nội dung */
 .cot-quan-tri {
   flex: 1;
-  min-width: 0;            /* để bảng rộng không đẩy tràn trang */
+  min-width: 0;
   padding: 28px 32px;
 }
 .duong-dan-quan-tri {
@@ -78,11 +74,10 @@
   margin-bottom: 20px;
   font-size: 26px;
   font-weight: 700;
-  border-left: 6px solid #c92525; /* vạch đỏ trước tiêu đề */
+  border-left: 6px solid #c92525;
   padding-left: 12px;
 }
 
-/* 4 thẻ số liệu */
 .luoi-the-so {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr 1fr;
@@ -106,7 +101,6 @@
   font-size: 24px;
 }
 
-/* Hộp chứa bảng */
 .hop-quan-tri {
   padding: 20px;
   background-color: #ffffff;
@@ -168,15 +162,15 @@
   color: #b52020;
   background-color: #fdeeee;
 }
-.nhan-trang-thai.cho {      /* màu cam: đang chờ xử lý */
+.nhan-trang-thai.cho {
   color: #805300;
   background-color: #fff7e3;
 }
-.nhan-trang-thai.moi {      /* màu xanh dương: mới */
+.nhan-trang-thai.moi {
   color: #1f4f99;
   background-color: #edf3fc;
 }
-.nhan-trang-thai.vip {      /* màu đỏ đậm: khách VIP */
+.nhan-trang-thai.vip {
   color: #ffffff;
   background-color: #c92525;
 }
@@ -185,11 +179,6 @@
   letter-spacing: 2px;
 }
 
-/* =====================================================================
-   PHẦN THÊM (13/12): người dùng, đầu trang, biểu đồ, form sản phẩm, đăng nhập
-   ===================================================================== */
-
-/* Hộp "Quản trị viên" ở cuối cột menu */
 .hop-nguoi-dung {
   display: flex;
   align-items: center;
@@ -204,7 +193,6 @@
   font-weight: 600;
 }
 
-/* Hàng tiêu đề: chữ bên trái, nút bên phải (Flexbox) */
 .dau-trang-quan-tri {
   display: flex;
   flex-wrap: wrap;
@@ -219,7 +207,6 @@
   margin-left: 8px;
 }
 
-/* Thẻ số liệu: dòng chữ nhỏ bên dưới con số */
 .the-so .chu-mo {
   display: block;
 }
@@ -227,7 +214,6 @@
   grid-template-columns: 1fr 1fr 1fr;
 }
 
-/* Tổng quan: 2 cột, biểu đồ rộng gấp đôi hộp "Cần chú ý" (Grid) */
 .hai-cot-quan-tri {
   display: grid;
   grid-template-columns: 2fr 1fr;
@@ -235,7 +221,6 @@
   margin-bottom: 20px;
 }
 
-/* Biểu đồ cột: các cột xếp ngang, đáy thẳng hàng nhờ align-items: flex-end */
 .bieu-do {
   display: flex;
   align-items: flex-end;
@@ -261,7 +246,7 @@
   border-radius: 3px 3px 0 0;
 }
 .thanh-cao {
-  background-color: #c92525;   /* ngày cao nhất tô đỏ đậm */
+  background-color: #c92525;
 }
 .cot-bieu-do p {
   margin-top: 6px;
@@ -269,7 +254,6 @@
   color: #6d625b;
 }
 
-/* Danh sách "Cần chú ý" */
 .danh-sach-chu-y li {
   display: flex;
   align-items: center;
@@ -291,7 +275,6 @@
   text-decoration: underline;
 }
 
-/* Thanh tìm kiếm phía trên bảng */
 .thanh-loc {
   display: flex;
   flex-wrap: wrap;
@@ -303,7 +286,6 @@
   margin-right: 16px;
 }
 
-/* Form thêm / sửa sản phẩm: cột chính + cột phụ 300px (Grid) */
 .form-san-pham {
   display: grid;
   grid-template-columns: 1fr 300px;
@@ -373,7 +355,6 @@
   color: #17663a;
 }
 
-/* Màn hình vừa (máy tính bảng): các khối 2 cột xếp thành 1 cột */
 @media (max-width: 1023px) {
   .hai-cot-quan-tri,
   .form-san-pham {
@@ -381,7 +362,6 @@
   }
 }
 
-/* Màn hình nhỏ: menu lên trên, các mục nằm ngang */
 @media (max-width: 767px) {
   .khung-quan-tri {
     display: block;
@@ -416,7 +396,7 @@
     font-size: 18px;
   }
   .hop-nguoi-dung {
-    display: none;          /* điện thoại: bỏ hộp người dùng cho gọn */
+    display: none;
   }
   .luoi-the-so.ba-cot {
     grid-template-columns: 1fr;

@@ -11,7 +11,6 @@
 <body>
   <a class="bo-qua" href="#noi-dung">Đến nội dung chính</a>
 
-  <!-- Đầu trang gọn: chỉ có logo, giúp người mua tập trung vào việc đặt hàng -->
   <header class="dau-trang gon">
     <div class="khung">
       <div class="dau-trang-tren">
@@ -26,7 +25,6 @@
   <main class="noi-dung gon" id="noi-dung">
     <div class="khung vung-trang">
 
-      <!-- Khi giỏ trống (mặc định). JavaScript sẽ ẩn hộp này nếu giỏ có hàng. -->
       <div class="hop-trong" id="gio-trong">
         <h1>Giỏ hàng trống</h1>
         <p>Có vẻ bạn chưa thêm sản phẩm nào. Khám phá linh kiện và bắt đầu lắp ráp ngay.</p>
@@ -36,13 +34,10 @@
         </div>
       </div>
 
-      <!-- Khi giỏ có hàng: thuộc tính hidden làm phần này ẩn đi cho đến khi JavaScript bỏ nó -->
       <div class="trang-gio" id="gio-co-hang" hidden>
         <h1 class="tieu-de-trang">Giỏ hàng</h1>
         <p class="mo-ta-trang"><span id="so-mon">0</span> sản phẩm trong giỏ</p>
 
-        <!-- CẢNH BÁO ĐỎ: có món hết hàng hoặc đặt nhiều hơn số còn trong kho.
-             Phải sửa xong mới thanh toán được. -->
         <div class="canh-bao canh-bao-do" id="canh-bao-kho" role="alert" hidden>
           <div class="canh-bao-chu">
             <strong>Giỏ hàng cần sửa trước khi thanh toán</strong>
@@ -51,7 +46,6 @@
           <button class="nut nut-do" type="button" id="nut-tu-sua">Sửa giúp tôi</button>
         </div>
 
-        <!-- CẢNH BÁO VÀNG: giá đã thay đổi so với lúc bỏ vào giỏ. Vẫn thanh toán được. -->
         <div class="canh-bao canh-bao-vang" id="canh-bao-gia" hidden>
           <div class="canh-bao-chu">
             <strong>Giá một số sản phẩm đã thay đổi</strong>
@@ -60,28 +54,23 @@
           <button class="nut nut-vien" type="button" id="nut-da-hieu-gia">Đã hiểu</button>
         </div>
 
-        <!-- CẢNH BÁO VÀNG: sản phẩm đã ngừng bán nên được bỏ khỏi giỏ -->
         <div class="canh-bao canh-bao-vang" id="canh-bao-ngung-ban" hidden>
           <div class="canh-bao-chu" id="chu-canh-bao-ngung-ban"></div>
         </div>
 
         <div class="gio-hai-cot">
-          <!-- Danh sách sản phẩm trong giỏ (JavaScript điền vào) -->
           <div class="danh-sach-gio" id="danh-sach-gio"></div>
 
-          <!-- Hộp tổng tiền -->
           <div class="hop-tong">
             <h2>Tóm tắt đơn hàng</h2>
             <div class="dong-tien"><span>Tạm tính</span><span id="tam-tinh">0 ₫</span></div>
             <div class="dong-tien"><span>Phí giao hàng</span><span id="phi-giao">0 ₫</span></div>
-            <!-- Thanh "còn thiếu bao nhiêu để được miễn phí giao" (JavaScript cập nhật chữ và độ dài thanh) -->
             <div class="mien-phi-giao">
               <p class="ghi-chu-nho-hop" id="chu-mien-phi">Miễn phí giao hàng cho đơn từ 2.550.000 ₫.</p>
               <div class="thanh-tien-do"><div class="thanh-tien-do-chay" id="thanh-mien-phi"></div></div>
             </div>
             <div class="dong-tien dong-tong"><span>Tổng cộng</span><span id="tong-cong">0 ₫</span></div>
             <a class="nut nut-do nut-rong" id="nut-thanh-toan" href="thanh-toan.html">Tiến hành thanh toán</a>
-            <!-- Nút khoá: hiện thay cho nút trên khi giỏ còn lỗi về kho -->
             <button class="nut nut-do nut-rong" id="nut-thanh-toan-khoa" type="button" disabled hidden>Chưa thể thanh toán</button>
             <p class="bao-loi-hop" id="ly-do-khoa" hidden>Sửa các mục báo đỏ trong giỏ để tiếp tục.</p>
             <a class="nut nut-vien nut-rong" href="../san-pham/danh-sach-san-pham.html">Tiếp tục mua sắm</a>
@@ -91,8 +80,6 @@
       </div>
     </div>
 
-    <!-- HỘP XÁC NHẬN XOÁ CẢ GIỎ: thẻ <dialog> mở bằng JavaScript (showModal).
-         Thay cho hộp confirm() mặc định của trình duyệt để cùng phong cách với trang. -->
     <dialog class="hop-xac-nhan" id="hop-xoa-gio" aria-labelledby="tieu-de-xoa-gio">
       <h2 id="tieu-de-xoa-gio">Xoá toàn bộ giỏ hàng?</h2>
       <p>Mọi sản phẩm trong giỏ sẽ bị bỏ ra. Bạn vẫn có thể bấm "Hoàn tác" ngay sau đó.</p>
@@ -102,7 +89,6 @@
       </div>
     </dialog>
 
-    <!-- KHUÔN MỘT DÒNG TRONG GIỎ: JavaScript sao chép cho mỗi sản phẩm -->
     <template id="khuon-dong-gio">
       <div class="dong-gio">
         <img class="dong-gio-anh" src="" alt="">
@@ -110,7 +96,6 @@
           <p class="dong-gio-loai"></p>
           <a class="dong-gio-ten" href="#"></a>
           <p class="dong-gio-gia"></p>
-          <!-- Dòng báo lỗi của riêng món này (hết hàng, vượt kho, giá đổi) -->
           <p class="dong-gio-bao" hidden></p>
         </div>
         <div class="chon-so-luong">
@@ -129,7 +114,6 @@
     Đồ án · Giao dịch mô phỏng, không phải giao dịch bán hàng thật
   </footer>
 
-  <!-- JavaScript (viết với sự hỗ trợ của AI, xem ghi chú đầu mỗi file trong thư mục js/) -->
   <script src="../js/du-lieu-san-pham.js"></script>
   <script src="../js/chung.js"></script>
   <script src="../js/gio-hang.js"></script>
